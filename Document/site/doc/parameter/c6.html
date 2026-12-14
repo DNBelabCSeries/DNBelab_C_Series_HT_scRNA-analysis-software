@@ -1976,6 +1976,22 @@ no_bam,false
 </tbody>
 </table>
 <h3 id="guide-csv-schema">Guide 参考表 (<code>guides.csv</code>) 格式规范<a class="headerlink" href="#guide-csv-schema" title="Permanent link">&para;</a></h3>
+<p>Guide 参考表是一个独立的 CSV 文件。第一行为表头，之后每行记录一条 Guide，各列用英文逗号分隔。上方配置示例中的 <code>ref,/rawdata/guides.csv</code> 指向这份文件。若文件名为 <code>guide_reference.csv</code>，请将 <code>ref</code> 改为对应的实际路径。</p>
+<h4 id="guide-csv-example">文件示例<a class="headerlink" href="#guide-csv-example" title="Permanent link">&para;</a></h4>
+<p>必需列为 <code>id</code> 和 <code>sequence</code>。本例增加了 <code>target_gene_name</code> 列，用于标记阴性对照和区分靶基因。</p>
+<div class="highlight"><pre><span></span><code>id,sequence,target_gene_name
+F8_1,TCTCCAATGAAGCTTGACGG,Non-Targeting
+F8_2,TAATAGCGGGTCAGGCACCG,Non-Targeting
+F8_3,AGGTACATGAGACCCAACAA,Non-Targeting
+Cxcl1_1,CAGCGCAGCTCATTGGCGAT,Cxcl1
+Cxcl1_2,ACTTCGGTTTGGGTGCAGTG,Cxcl1
+Cxcl1_3,CTTGAGGTGAATCCCAGCCA,Cxcl1
+Cxcl10_1,ACTCACATGATCTCAACACG,Cxcl10
+Cxcl10_2,CAGCGGACCGTCCTTGCGAG,Cxcl10
+Cxcl10_3,ACTGCATCCATATCGATGAC,Cxcl10
+</code></pre></div>
+<p>示例中共有 9 条 Guide。前 3 条是阴性对照，<code>Non-Targeting</code> 填在 <strong><code>target_gene_name</code> 列</strong>，对应的 <code>id</code> 分别为 <code>F8_1</code>、<code>F8_2</code> 和 <code>F8_3</code>。后 6 条分别对应 <code>Cxcl1</code> 和 <code>Cxcl10</code>，每个基因各有 3 条 Guide。同一基因的多条 Guide 共用靶基因名称，每条 Guide 各占一行，并使用独立的 <code>id</code>。</p>
+<h4 id="guide-csv-fields">字段说明<a class="headerlink" href="#guide-csv-fields" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>必需列</strong>：<code>id,sequence</code>（<code>id</code> 唯一且不可使用保留字 <code>None</code>、<code>Ignore</code>、<code>Non-Targeting</code>；<code>sequence</code> 为正向 <code>A/C/G/T/N</code> 序列）。</li>
 <li><strong>可选列</strong>：</li>

@@ -1976,6 +1976,22 @@ no_bam,false
 </tbody>
 </table>
 <h3 id="guide-csv-schema">Guide Reference CSV (<code>guides.csv</code>) Schema<a class="headerlink" href="#guide-csv-schema" title="Permanent link">&para;</a></h3>
+<p>The guide reference is a separate comma-delimited file. The first row contains column names, followed by one row per guide. The example above uses <code>ref,/rawdata/guides.csv</code>. If you save the file as <code>guide_reference.csv</code>, update <code>ref</code> to match its path.</p>
+<h4 id="guide-csv-example">Example with nine guides<a class="headerlink" href="#guide-csv-example" title="Permanent link">&para;</a></h4>
+<p>Only <code>id</code> and <code>sequence</code> are required. This example adds <code>target_gene_name</code> to identify controls and group guides by target gene.</p>
+<div class="highlight"><pre><span></span><code>id,sequence,target_gene_name
+F8_1,TCTCCAATGAAGCTTGACGG,Non-Targeting
+F8_2,TAATAGCGGGTCAGGCACCG,Non-Targeting
+F8_3,AGGTACATGAGACCCAACAA,Non-Targeting
+Cxcl1_1,CAGCGCAGCTCATTGGCGAT,Cxcl1
+Cxcl1_2,ACTTCGGTTTGGGTGCAGTG,Cxcl1
+Cxcl1_3,CTTGAGGTGAATCCCAGCCA,Cxcl1
+Cxcl10_1,ACTCACATGATCTCAACACG,Cxcl10
+Cxcl10_2,CAGCGGACCGTCCTTGCGAG,Cxcl10
+Cxcl10_3,ACTGCATCCATATCGATGAC,Cxcl10
+</code></pre></div>
+<p>Each of the nine guides has a unique <code>id</code>. The first three rows use <code>Non-Targeting</code> in <strong><code>target_gene_name</code></strong>, while their IDs remain <code>F8_1</code>, <code>F8_2</code>, and <code>F8_3</code>. The other six rows describe three guides each for <code>Cxcl1</code> and <code>Cxcl10</code>. Guides for the same gene share a gene name but have distinct IDs and sequences.</p>
+<h4 id="guide-csv-fields">Column definitions<a class="headerlink" href="#guide-csv-fields" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>Required columns</strong>: <code>id,sequence</code> (<code>id</code> must be unique and cannot use reserved words <code>None</code>, <code>Ignore</code>, or <code>Non-Targeting</code>; <code>sequence</code> must be forward <code>A/C/G/T/N</code>).</li>
 <li><strong>Optional columns</strong>:</li>
