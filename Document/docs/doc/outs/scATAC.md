@@ -221,7 +221,7 @@ raw/filtered peak 矩阵同时提供 H5。矩阵默认统计 cutsite；cell call
     *   **下游元数据对接**: 可直接作为 Signac、ArchR 或 Scanpy 对象的细胞元数据（Cell Metadata / `adata.obs`）。
 *   **说明**: `peak_region_fragments` 与 `peak_region_cutsites` 分别记录片段数与切割端点计数；仅配套工具输出该端点统计时才有值，缺失不应视作 0。
 
-`totalFrags` 为包含重复支持的片段读段对数，`fragments` 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例以核内片段为分母；Targeting 散点图则以全部唯一 `fragments` 为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 `.tbi` 索引。ATAC 聚类对象位于处理中间目录，不作为 `outs/analysis/` 文件包发布。
+`totalFrags` 为包含重复支持的片段读段对数，`fragments` 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例及小提琴图/Targeting 散点图统一以细胞核唯一片段（剔除线粒体和叶绿体片段）为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 `.tbi` 索引。ATAC 聚类对象位于处理中间目录，不作为 `outs/analysis/` 文件包发布。
 
 #### *_scATAC_report.html
 

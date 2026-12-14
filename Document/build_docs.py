@@ -133,7 +133,7 @@ def main():
             config['site_dir'] = str(work / version / 'site')
             config['copyright'] = ('Copyright &copy; 2026 MGI Tech Bioinformatics.<br>'
                                    'Documentation ' + version + (' · Archived / 历史版本' if version == '3.1'
-                                   else ' · Updated 2026-10-23'))
+                                   else ' · Updated 2026-12-13'))
             if version == '3.1':
                 legacy_config = yaml.safe_load((source / 'mkdocs.yml').read_text())
                 config['nav'] = legacy_config['nav']

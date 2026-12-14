@@ -950,67 +950,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="通用输出规范与交付架构">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. 标准输出目录层级
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. 特征与表达矩阵格式规范
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. 细胞识别与元数据过滤统一法则
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. 质控指标汇总表格式
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-bam" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. 比对 BAM 与索引自适应规则
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1018,17 +957,6 @@
     <span class="md-ellipsis">
       
         各组学核心特性与避坑速查
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        常用操作指引
       
     </span>
   </a>
@@ -1526,67 +1454,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="通用输出规范与交付架构">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. 标准输出目录层级
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. 特征与表达矩阵格式规范
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. 细胞识别与元数据过滤统一法则
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. 质控指标汇总表格式
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-bam" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. 比对 BAM 与索引自适应规则
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1594,17 +1461,6 @@
     <span class="md-ellipsis">
       
         各组学核心特性与避坑速查
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        常用操作指引
       
     </span>
   </a>
@@ -1669,36 +1525,51 @@
 <hr />
 <h2 id="_2">通用输出规范与交付架构<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>dnbc4tools 在所有组学流程中遵循统一的数据交付规范与目录组织标准：</p>
-<h3 id="1">1. 标准输出目录层级<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>独立单组学流程</strong>：统一写入 <code>&lt;outdir&gt;/&lt;name&gt;/outs/</code>，根目录下包含最终交付的表达矩阵、质控汇总表、BAM（若启用）与 HTML 交互式报告。</li>
-<li><strong>多组学流程 (Multi)</strong>：在 <code>outs/</code> 根目录交付跨组学联合报告 <code>&lt;name&gt;_multi_report.html</code>，并将各组学解耦归档于独立的子目录中（如 <code>rna/</code>、<code>atac/</code>、<code>vdj-t/</code>、<code>vdj-b/</code>），各子目录完全兼容单组学规范。</li>
-<li><strong>C6 多样本流程</strong>：组合报告为 <code>outs/&lt;name&gt;_multi_report.html</code>；全局矩阵与 <code>singlecell.csv.gz</code> 位于 <code>outs/rna/</code>，各样本输出位于 <code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>。</li>
-</ul>
-<h3 id="2">2. 特征与表达矩阵格式规范<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
-<p>所有单细胞定量矩阵均同步提供主流格式，可按下游工具选择相应格式：</p>
-<ul>
-<li><strong>MEX 矩阵</strong>：RNA 包含 <code>matrix.mtx.gz</code>、<code>barcodes.tsv.gz</code>、<code>features.tsv.gz</code>；ATAC 使用 <code>peaks.bed.gz</code>，不能假设存在 RNA 的 <code>features.tsv.gz</code>。ATAC 应分别读取矩阵、条形码和峰坐标，示例见<a href="../io.html">结果读取指南</a>。</li>
-<li><strong>H5 压缩格式</strong>（<code>*.h5</code>）：单文件封装稀疏矩阵与元数据，R 语言可通过 <code>Seurat::Read10X_h5()</code>、Python 可通过 <code>scanpy.read_10x_h5()</code> 极速加载。</li>
-<li><strong>H5AD 格式</strong>（<code>*.h5ad</code>）：RNA/C6 的计数矩阵与 RNA 下游分析对象是不同文件。计数导出不含聚类，保存的下游分析应读取 <code>analysis/QC_Cluster.h5ad</code>；ATAC 不在 <code>outs/</code> 交付计数 H5AD。</li>
-</ul>
-<h3 id="3">3. 细胞识别与元数据过滤统一法则<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
-<ul>
-<li>RNA/ATAC/C6 生成的 <code>singlecell.csv</code> 或 <code>singlecell.csv.gz</code> 记录了测序下机全量候选微珠/液滴的质控明细（包含游离背景与零分子行）。</li>
-<li><strong>细胞筛选</strong>：RNA/ATAC/C6 的 singlecell 表使用 <code>is_cell_barcode</code>（<code>1</code> 或 <code>True</code>）；VDJ Contig 表使用 <code>is_cell</code>，且同一细胞可有多行，应过滤后按条形码去重统计细胞数。</li>
-</ul>
-<h3 id="4">4. 质控指标汇总表格式<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
-<ul>
-<li><code>metrics_summary.xls</code> 虽采用 <code>.xls</code> 后缀以便在桌面表格软件中直接双击预览，<strong>但底层实质为标准的制表符分隔纯文本（TSV）</strong>。</li>
-<li><strong>代码加载规范</strong>：在 R 中请使用 <code>read.delim("metrics_summary.xls", check.names = FALSE)</code>（切勿使用 <code>readxl::read_excel</code>）；在 Python 中请使用 <code>pd.read_csv("metrics_summary.xls", sep="\t")</code>。</li>
-</ul>
-<h3 id="5-bam">5. 比对 BAM 与索引自适应规则<a class="headerlink" href="#5-bam" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>交付开关</strong>：scRNA、scATAC 与 C6 CRISPR 默认均输出比对 BAM（RNA/ATAC 可使用 <code>--no_bam</code> 跳过；CRISPR 可在 <code>[crispr]</code> 中设置 <code>no_bam,true</code> 跳过）。</li>
-<li><strong>BAM 索引</strong>：原生写出工具在参考序列最大长度超过 <code>2^29</code>（536,870,912）bp 时选择 CSI，否则选择 BAI。仅含表头的零结果 RNA BAM 可不带索引；Oligo BAM 不要求有坐标索引。</li>
-<li><strong>C6 BAM 输出</strong>：<code>[rna] no_bam</code> 默认为 <code>false</code>；设置 <code>no_bam,true</code> 会跳过逐样本、未分配和 Oligo BAM 及其索引。</li>
-<li><strong>BAM 标签</strong>：RNA/C6 的 cDNA 记录可包含 <code>UB</code> 等 UMI 标签，ATAC 不使用 RNA UMI 标签。可用 <code>CB</code> 筛选带合并细胞标识的记录；未匹配、未比对和 Oligo 记录的标签集合不同。</li>
-</ul>
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">1. 标准输出目录层级</span>
+<span class="qs-guide-kicker">规范 01 · 目录结构</span>
+<span class="qs-guide-body">
+• <strong>独立单组学</strong>：统一写入 <code>&lt;outdir&gt;/&lt;name&gt;/outs/</code>，含表达矩阵、质控表、BAM（若启用）与 HTML 报告。<br>
+• <strong>多组学 (Multi)</strong>：根目录交付 <code>&lt;name&gt;_multi_report.html</code>，各组学解耦归档于 <code>rna/</code>、<code>atac/</code>、<code>vdj-t/</code>、<code>vdj-b/</code>。<br>
+• <strong>C6 多样本</strong>：组合报告为 <code>outs/&lt;name&gt;_multi_report.html</code>；全局矩阵位于 <code>outs/rna/</code>，逐样本位于 <code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>。
+</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">2. 特征与表达矩阵格式规范</span>
+<span class="qs-guide-kicker">规范 02 · 定量矩阵</span>
+<span class="qs-guide-body">
+• <strong>MEX 矩阵</strong>：RNA 含 <code>matrix.mtx.gz</code>、<code>barcodes.tsv.gz</code>、<code>features.tsv.gz</code>；ATAC 使用 <code>peaks.bed.gz</code>，读取示例见 <a href="../io.html">结果读取指南</a>。<br>
+• <strong>H5 格式 (<code>*.h5</code>)</strong>：单文件封装，R 用 <code>Seurat::Read10X_h5()</code>、Python 用 <code>scanpy.read_10x_h5()</code> 极速加载。<br>
+• <strong>H5AD 格式 (<code>*.h5ad</code>)</strong>：计数导出不含聚类，下游分析对象请读取 <code>analysis/QC_Cluster.h5ad</code>；ATAC 不交付计数 H5AD。
+</span>
+</div>
+<div class="qs-guide-card" id="3" markdown="0">
+<span class="qs-guide-title">3. 细胞识别与元数据过滤法则</span>
+<span class="qs-guide-kicker">规范 03 · 细胞筛选</span>
+<span class="qs-guide-body">
+• <code>singlecell.csv</code> / <code>singlecell.csv.gz</code> 记录全量候选微珠/液滴（含背景与零分子行）。<br>
+• <strong>统一筛选</strong>：RNA/ATAC/C6 使用 <code>is_cell_barcode</code>（<code>1</code> 或 <code>True</code>）；VDJ Contig 表使用 <code>is_cell</code> 并按条形码去重统计细胞数。
+</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">4. 质控指标汇总表格式</span>
+<span class="qs-guide-kicker">规范 04 · 指标汇总</span>
+<span class="qs-guide-body">
+• <code>metrics_summary.xls</code> 虽采用 <code>.xls</code> 后缀便于表格软件预览，<strong>底层实质为制表符分隔纯文本（TSV）</strong>。<br>
+• <strong>读取规范</strong>：R 用 <code>read.delim("metrics_summary.xls", check.names = FALSE)</code>（勿用 <code>readxl</code>）；Python 用 <code>pd.read_csv("metrics_summary.xls", sep="\t")</code>。
+</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">5. 比对 BAM 与索引自适应规则</span>
+<span class="qs-guide-kicker">规范 05 · BAM 与索引</span>
+<span class="qs-guide-body">
+• <strong>交付开关</strong>：scRNA、scATAC 与 C6 CRISPR 默认均输出 BAM（RNA/ATAC 可用 <code>--no_bam</code> 跳过；CRISPR 可在 <code>[crispr]</code> 设 <code>no_bam,true</code>）；C6 RNA <code>[rna] no_bam</code> 默认 <code>false</code>。<br>
+• <strong>索引与标签</strong>：参考最长序列超 <code>2^29</code> bp 时自动选 CSI，否则选 BAI；cDNA 记录含 <code>UB</code> 等 UMI 标签，<code>CB</code> 标识合并细胞。
+</span>
+</div>
+</div>
+
 <hr />
 <h2 id="_3">各组学核心特性与避坑速查<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>不同组学在数据结构与生物学机制上存在特有考量，下表汇总了各模态最关键的注意事项，点击可直达对应文档的详细说明：</p>
@@ -1738,13 +1609,6 @@
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="_4">常用操作指引<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<ul>
-<li>想要了解在 R 和 Python 中的具体代码加载示例？请参阅 <a href="../io.html">在 R / Python 中读取结果</a>。</li>
-<li>想要了解 3.1 升至 3.2 版本的输出文件变迁？请参阅 <a href="../migration.html">升级前后的文件变化</a>。</li>
-<li>运行过程中遇到输出文件缺失或报错？请参阅 <a href="../troubleshooting.html">运行与排错</a>。</li>
-</ul>
 
 
 
@@ -1780,7 +1644,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

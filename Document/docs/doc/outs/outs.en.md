@@ -43,32 +43,50 @@ Find output directories, file fields, and web report metrics by module. Independ
 
 dnbc4tools follows unified data delivery standards and directory organization across all omics workflows:
 
-### 1. Standard Output Directory Hierarchy
-- **Independent Single-Modality Workflows**: Output directly to `<outdir>/<name>/outs/`, housing delivered matrices, metric summary tables, BAM alignments (if enabled), and HTML interactive reports.
-- **Multi-Omics Workflows (Multi)**: Deliver a combined cross-modality report `<name>_multi_report.html` in the root `outs/` directory, while decoupling each modality into dedicated subdirectories (`rna/`, `atac/`, `vdj-t/`, `vdj-b/`) fully compatible with single-modality standards.
-- **C6 Multiplexed Workflows**: The combined report is `outs/<name>_multi_report.html`; pooled matrices and `singlecell.csv.gz` are under `outs/rna/`, and per-sample outputs are under `outs/rna/per_sample_outs/<sample>/`.
-
-### 2. Feature & Expression Matrix Formats
-
-All single-cell quantification matrices are delivered simultaneously in mainstream standard formats:
-
-- **MEX Matrices**: RNA uses `matrix.mtx.gz`, `barcodes.tsv.gz`, and `features.tsv.gz`. ATAC uses `peaks.bed.gz` instead of `features.tsv.gz`; read its matrix, barcodes, and peak coordinates explicitly rather than assuming an RNA feature file is present. See the [loading guide](../io.md).
-- **H5 Format** (`*.h5`): Single-file binary sparse matrix with metadata, loaded rapidly in R via `Seurat::Read10X_h5()` and in Python via `scanpy.read_10x_h5()`.
-- **H5AD Format** (`*.h5ad`): RNA/C6 count matrices and RNA analysis objects are separate files. Count exports do not include clustering; use `analysis/QC_Cluster.h5ad` for saved downstream analysis. ATAC does not publish a count H5AD under `outs/`.
-
-### 3. Unified Cell Calling & Metadata Filtering Rule
-- `singlecell.csv` (or `singlecell.csv.gz`) records metrics across all candidate droplets/beads, including ambient noise and zero-UMI rows.
-- **Universal Rule**: In downstream analysis, **always filter authentic cells using `is_cell_barcode`** (selecting rows where value is `1` or `True`). Never use the total row count of the table as the delivered cell count.
-
-### 4. Metric Summary File Format
-- `metrics_summary.xls` uses the `.xls` extension for convenient double-click inspection in spreadsheet software, but its underlying format is **standard tab-separated text (TSV)**.
-- **Programmatic Reading**: In R, use `read.delim("metrics_summary.xls", check.names = FALSE)` (do not use `readxl::read_excel`); in Python, use `pd.read_csv("metrics_summary.xls", sep="\t")`.
-
-### 5. Alignment BAM & Adaptive Indexing Rules
-- **Delivery Flags**: scRNA, scATAC, and C6 CRISPR all generate BAM by default (skip RNA/ATAC with `--no_bam`, or set `no_bam,true` under `[crispr]` to skip CRISPR BAM).
-- **BAM Indexes**: The native writer selects CSI when the maximum reference length exceeds `2^29` bases (536,870,912); otherwise it selects BAI. Header-only zero-result RNA BAMs may lack an index. Oligo BAMs are not required to have a coordinate index.
-- **C6 BAM Output**: `[rna] no_bam` defaults to `false`. Set `no_bam,true` to skip per-sample, unassigned, and oligo BAM files and their indexes.
-- **BAM Tags**: RNA/C6 cDNA records may carry UMI tags such as `UB`; ATAC does not use RNA UMI tags. Use `CB` to select records with a merged-cell identifier; tags on unmatched, unmapped, or oligo records differ.
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">1. Standard Output Hierarchy</span>
+<span class="qs-guide-kicker">Rule 01 · Directory Layout</span>
+<span class="qs-guide-body">
+• <strong>Single-Modality</strong>: Writes to <code>&lt;outdir&gt;/&lt;name&gt;/outs/</code> with matrices, metrics, optional BAMs, and interactive HTML reports.<br>
+• <strong>Multi-Omics (Multi)</strong>: Delivers <code>&lt;name&gt;_multi_report.html</code> in <code>outs/</code> and decouples modalities into <code>rna/</code>, <code>atac/</code>, <code>vdj-t/</code>, <code>vdj-b/</code>.<br>
+• <strong>C6 Multiplexed</strong>: Combined report at <code>outs/&lt;name&gt;_multi_report.html</code>; pooled matrices in <code>outs/rna/</code> and per-sample outputs in <code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>.
+</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">2. Matrix Format Standards</span>
+<span class="qs-guide-kicker">Rule 02 · Matrices</span>
+<span class="qs-guide-body">
+• <strong>MEX</strong>: RNA uses <code>matrix.mtx.gz</code>, <code>barcodes.tsv.gz</code>, <code>features.tsv.gz</code>; ATAC uses <code>peaks.bed.gz</code> (see <a href="../io.html">loading guide</a>).<br>
+• <strong>H5 (<code>*.h5</code>)</strong>: Single-file sparse matrix loaded rapidly via <code>Seurat::Read10X_h5()</code> or <code>scanpy.read_10x_h5()</code>.<br>
+• <strong>H5AD (<code>*.h5ad</code>)</strong>: Count exports exclude clustering; read <code>analysis/QC_Cluster.h5ad</code> for downstream analysis. ATAC omits count H5AD.
+</span>
+</div>
+<div class="qs-guide-card" id="3" markdown="0">
+<span class="qs-guide-title">3. Cell Calling &amp; Filtering</span>
+<span class="qs-guide-kicker">Rule 03 · Cell Calling</span>
+<span class="qs-guide-body">
+• <code>singlecell.csv</code> / <code>singlecell.csv.gz</code> logs all candidate droplets/beads including ambient noise and zero-UMI rows.<br>
+• <strong>Universal Rule</strong>: Filter RNA/ATAC/C6 cells via <code>is_cell_barcode</code> (<code>1</code> or <code>True</code>); filter VDJ contigs via <code>is_cell</code> and deduplicate by barcode.
+</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">4. Metric Summary Format</span>
+<span class="qs-guide-kicker">Rule 04 · Metrics</span>
+<span class="qs-guide-body">
+• <code>metrics_summary.xls</code> uses the <code>.xls</code> suffix for spreadsheet preview, but is actually <strong>tab-separated plain text (TSV)</strong>.<br>
+• <strong>Loading</strong>: Use <code>read.delim("metrics_summary.xls", check.names = FALSE)</code> in R (never <code>readxl</code>) and <code>pd.read_csv("metrics_summary.xls", sep="\t")</code> in Python.
+</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-title">5. BAM &amp; Adaptive Indexing</span>
+<span class="qs-guide-kicker">Rule 05 · BAM &amp; Index</span>
+<span class="qs-guide-body">
+• <strong>Delivery Flags</strong>: scRNA, scATAC, and C6 CRISPR all generate BAM by default (skip with <code>--no_bam</code> or <code>[crispr] no_bam,true</code>); C6 <code>[rna] no_bam</code> defaults to <code>false</code>.<br>
+• <strong>Indexes &amp; Tags</strong>: Selects CSI when max contig exceeds <code>2^29</code> bases, else BAI; cDNA carries UMI tags like <code>UB</code> and merged-cell <code>CB</code>.
+</span>
+</div>
+</div>
 
 ---
 
@@ -83,11 +101,3 @@ Different modalities involve specific biological mechanisms and data structures.
 | **scVDJ** | • Primary downstream entry point is `filtered_contig_annotations.csv` (excluding non-productive and ambient noise).<br>• AIRR standard file (`airr_annotations.tsv`) loads directly into `scRepertoire`/`immunarch`.<br>• `--beadstrans` maps cell identifiers for RNA association; contig tables remain one-to-many per cell. | [scVDJ Assembly & Annotation](scVDJ.md#vdj-assembly-and-annotation-files) |
 | **C6 Multiplexed** | • The pooled matrix under `outs/rna/` retains raw counts and does not include joint clustering/UMAP.<br>• Demultiplexed outputs live in `outs/rna/per_sample_outs/<sample>/`; when `[crispr]` is enabled, separate guide matrices and perturbation DE outputs are written to `outs/crispr/`.<br>• Preserve barcode suffixes to prevent cross-sample collisions. | [C6 Deliverables Guide](c6.md#detailed-deliverables) |
 | **Multi-Omics (Multi)** | • Modularized directories (`rna/`, `atac/`, `vdj-t/`, `vdj-b/`) enable standalone analysis and cross-modality studies.<br>• `logs/run_manifest.json` tracks execution and resume cache status. | [Multi-Omics Detailed Outputs](multi.md#detailed-file-description) |
-
----
-
-## Common Operational Guides
-
-- For practical code recipes in R and Python, see [Import in R / Python](../io.md).
-- For output format changes from 3.1 to 3.2, see [File Changes After Upgrading](../migration.md).
-- For troubleshooting missing files or errors, see [Troubleshooting](../troubleshooting.md).

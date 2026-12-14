@@ -2,7 +2,7 @@
 
 Single-Cell Multi-omics Integrated Analysis Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 The Multi-omics workflow unifies orchestration and generates combined reports; ATAC is analyzed independently and summarized, while RNA and VDJ support cell association analysis. A single configuration file coordinates all sub-pipelines and generates combined reports for cross-omics inspection.
 
@@ -23,7 +23,7 @@ The Multi-omics workflow unifies orchestration and generates combined reports; A
 | **Combined Report** | Generates combined HTML report supporting cross-omics browsing and comparison |
 | **Flexible Configuration** | Supports arbitrary module combinations (single / dual / all modules) |
 
-## Input Configuration <a id="input-configuration"></a>
+## Input Configuration {#input-configuration}
 
 ### Configuration File Structure
 
@@ -123,7 +123,7 @@ $dnbc4tools multi run \
 
 </div>
 
-## Main Pipeline <a id="main-pipeline"></a>
+## Main Pipeline {#main-pipeline}
 
 ### Execution Flow
 
@@ -403,7 +403,7 @@ Analysis finished successfully!
 >
 > The C6 multiplexed single-cell RNA analysis pipeline has been moved to its own dedicated chapter. Please refer to the [C6 Pipeline Guide](c6.md).
 
-## Results <a id="results"></a>
+## Results {#results}
 
 ### Output Directory Structure
 
@@ -431,8 +431,8 @@ After completion, results are organized under `<outdir>/<name>/`:
 | File/Directory | Description |
 | :--- | :--- |
 | `outs/<sample>_multi_report.html` | Multi-omics combined report displaying core QC and analysis charts from all modules |
-| `outs/rna/` | RNA module standard outputs (matrix, statistics, module report, etc.) |
-| `outs/atac/` | ATAC module standard outputs (fragment files, peaks, module report, etc.) |
+| `outs/rna/` | RNA module standard outputs (MEX / H5 / H5AD matrices, statistics, module report, etc.) |
+| `outs/atac/` | ATAC module standard outputs (fragment files, peak MEX / H5 matrices, module report, etc.) |
 | `outs/vdj-t/` / `outs/vdj-b/` | VDJ module standard outputs (clonotypes, annotations, module report, etc.) |
 | `logs/run_manifest.json` | Module runtime status summary including return codes, runtime, and reuse status |
 

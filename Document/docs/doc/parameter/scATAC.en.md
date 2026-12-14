@@ -10,7 +10,7 @@ This document describes the parameters, default behaviors, and usage patterns fo
 
 ## Main Analysis Workflow (run) <a id="主分析流程-run"></a>
 
-### Usage <a id="usage"></a>
+### Usage {#usage}
 
 ```bash
 dnbc4tools atac run \
@@ -65,7 +65,8 @@ Filtering Settings:
   --frags_cutoff <INT>       Additional minimum total unique fragments for called cells [default: 0, disabled]. Cell
   calling and other configured QC filters still apply.
   --tss_cutoff <FLOAT>       Minimum TSS proportion threshold to retain a cell [default: 0.0] (e.g., `0.2`).
-  --jaccard_cutoff <FLOAT>   Jaccard similarity threshold in [0,1] for bead merging (e.g., `0.02`).
+  --jaccard_cutoff <FLOAT>   Jaccard similarity threshold in [0,1] for bead merging, or 'auto' for Otsu thresholding
+                             [default: auto] (e.g., `0.02`).
   --merge_cutoff <INT>       Minimum unique fragments per bead for initial bead-merge candidates [default: 500].
   Lowering it admits weaker evidence and can change merging and the filtered peak-calling
   input.
@@ -111,6 +112,17 @@ Choose one input mode: directory-based (`--fastqs`) or explicit files (`--fastq1
 | `--tss_cutoff` | Float | `0.0` (disabled) | Minimum TSS proportion threshold to retain a cell; `0` disables this filter (e.g., `0.2`) |
 | `--jaccard_cutoff` | Float \| `auto` | `auto` | Jaccard similarity threshold for bead merging (`auto` estimated via OTSU algorithm, clamped at 0.02 if estimated below 0.02; or manual 0–1 float value) |
 | `--merge_cutoff` | Integer | `500` | Minimum unique fragments per bead for initial bead-merge candidates |
+
+#### Advanced peak calling and matrix settings
+
+These options are accepted by `atac run` but omitted from the default help. In a Multi CSV, use the same names without `--` in `[atac]`.
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--peak_fragments` | Choice | `all` | Use all fragments for peak calling or select `filtered` to use fragments from qualifying beads. |
+| `--peak_signal` | Choice | `cutsite` | Supply MACS3 with insertion sites (`cutsite`) or whole fragments (`fragment`). |
+| `--peak_snr_filter` | Flag | Off | Apply an additional signal-to-noise filter after peak calling. |
+| `--matrix_count_mode` | Choice | `cutsite` | Count insertion sites or use `fragment` to count fragments in the peak matrix. This setting is independent of `--peak_signal`. |
 
 #### Library Chemistry & Read Structure
 
@@ -276,11 +288,14 @@ Advanced Settings:
 genomeDir/
 ├── fasta/
 │   ├── genome.fa          # Unified FASTA sequence
-│   ├── genome.chrom.sizes # Chromosome lengths
+│   ├── genome.fa.fai      # FASTA index file
 │   └── genome.index       # Chromap index
 ├── genes/
-│   ├── genes.gtf          # Standardized GTF annotation
-│   └── tss.bed            # TSS annotation BED file
+│   └── genes.gtf          # Standardized GTF annotation
+├── regions/
+│   ├── chrom.sizes        # Chromosome lengths
+│   ├── tss.bed            # TSS annotation BED file
+│   └── promoter.bed       # Promoter region BED file
 └── ref.json               # Reference metadata and validation
 ```
 
@@ -288,13 +303,32 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "human_chrM,mouse_chrM",
-  "chloroplast": null,
-  "genome": "/database/scATAC/human_and_mouse/fasta/genome.fa",
-  "genomeDir": "/database/scATAC/human_and_mouse",
-  "gtf": "/database/scATAC/human_and_mouse/genes/genes.gtf",
   "species": "human_and_mouse",
-  "version": "3.2"
+  "input_fasta_files": [
+    "human.fa",
+    "mouse.fa"
+  ],
+  "input_gtf_files": [
+    "human.gtf",
+    "mouse.gtf"
+  ],
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "index": "fasta/genome.index",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "chrmt": "human_chrM,mouse_chrM",
+  "chloroplast": "None",
+  "chromeSize": "regions/chrom.sizes",
+  "tss": "regions/tss.bed",
+  "promoter": "regions/promoter.bed",
+  "version": "3.2",
+  "blacklist": "None",
+  "genomesize": "4570000000",
+  "species_genomesize": {
+    "human": "hs",
+    "mouse": "mm"
+  }
 }
 ```
 

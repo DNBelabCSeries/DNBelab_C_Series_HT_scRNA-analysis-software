@@ -2,7 +2,7 @@
 
 Single-Cell RNA Sequencing Data Analysis Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 This document provides a complete guide on how to use dnbc4tools for single-cell RNA sequencing data analysis.
 
@@ -16,7 +16,7 @@ This document provides a complete guide on how to use dnbc4tools for single-cell
 <strong>Usage Note:</strong> <code>$dnbc4tools</code> represents the executable path and must be replaced with the actual installation path. The backslash <code>\</code> is used to split a command across multiple lines for readability.
 </div>
 
-## File Preparation <a id="file-preparation"></a>
+## File Preparation {#file-preparation}
 
 Two types of FASTQ files are required for the analysis:
 
@@ -27,7 +27,7 @@ Two types of FASTQ files are required for the analysis:
 
 > **Note**: Ensure that the FASTQ files are of good quality and record their paths for subsequent analysis.
 
-## Reference Data <a id="reference-data"></a>
+## Reference Data {#reference-data}
 
 ### Reference Database Input Files
 
@@ -97,9 +97,15 @@ IG_V_gene       145
 
 #### Correct GTF File
 
-If a GTF file has incomplete content, the main analysis pipeline may fail due to incomplete annotations. This function can automatically fill in missing information in gene and transcript entries to ensure the pipeline runs smoothly.
+If a GTF file has incomplete content, the main analysis pipeline may fail due to incomplete annotations. `--action check` supports check-only validation (omit `--output`, optionally with `--fasta` to verify contig names and coordinate bounds) as well as automatic repair when `--output` is specified:
 
 ```shell
+# Check-only validation (with optional FASTA consistency check)
+$dnbc4tools tools mkgtf \
+  --action check \
+  --ingtf genes.gtf \
+  --fasta genome.fa
+
 # Correct GTF file
 $dnbc4tools tools mkgtf \
   --action check \
@@ -225,18 +231,20 @@ The `ref.json` file records the main information of the database.
 
 ```json
 {
-    "chrmt": "chrM",
-    "genome": "/opt/database/Homo_sapiens/fasta/genome.fa",
-    "genomeDir": "/opt/database/Homo_sapiens/star",
-    "gtf": "/opt/database/Homo_sapiens/genes/genes.gtf",
+    "species": "Homo_sapiens",
     "input_fasta_files": [
         "genome.fa"
     ],
     "input_gtf_files": [
         "genes.filter.gtf"
     ],
-    "mtgenes": "/opt/database/Homo_sapiens/star/mtgene.list",
-    "species": "Homo_sapiens",
+    "genome": "fasta/genome.fa",
+    "genome_sha256": "<sha256>",
+    "gtf": "genes/genes.gtf",
+    "gtf_sha256": "<sha256>",
+    "genomeDir": "star",
+    "chrmt": "chrM",
+    "mtgenes": "star/mtgene.list",
     "version": "3.2"
 }
 ```
@@ -268,7 +276,7 @@ The following information will be printed during runtime:
 Analysis Complete
 ```
 
-## Main Pipeline <a id="main-pipeline"></a>
+## Main Pipeline {#main-pipeline}
 
 The main pipeline can be used in two ways:
 
@@ -429,7 +437,7 @@ The `sample.tsv` file is tab-separated (`\t`) and contains three columns:
 | 2 | cDNA Library Sequencing Data | Paired FASTQs, `R1;R2` format, multiple files per read separated by commas `,` |
 | 3 | Oligo Library Sequencing Data | Paired FASTQs, `R1;R2` format, multiple files per read separated by commas `,` |
 
-> **Note**: Multiple FASTQ files within one end should be separated by commas, and R1/R2 files by semicolons.
+> **Note**: Multiple FASTQ files within one end should be separated by commas, and R1/R2 files by semicolons. Comment lines starting with `#` are ignored by default.
 
 ```tsv
 sample1	/data/cDNA1_R1.fq.gz;/data/cDNA1_R2.fq.gz	/data/oligo1_R1.fq.gz,/data/oligo4_R1.fq.gz;/data/oligo1_R2.fq.gz,/data/oligo4_R2.fq.gz
@@ -454,18 +462,20 @@ $cat sample1.sh
 
 You can then execute these scripts to run the main analysis.
 
-## Results Interpretation <a id="results-interpretation"></a>
+## Results Interpretation {#results-interpretation}
 
-Upon completion, `outs` (outputs) and `logs` directories will be generated. The `outs` directory is structured as follows:
+Upon completion, `outs` (outputs) and `logs` directories will be generated. The example shows the main outputs with BAM enabled. Use `--no_bam` to skip BAM files and indexes. The index may use `.csi` instead of `.bai`. The Oligo BAM requires an Oligo library.
 
-```
-.
+```text
+outs/
 ├── analysis/
 │   ├── cluster.csv
 │   ├── marker.csv
 │   └── QC_Cluster.h5ad
 ├── anno_decon_sorted.bam
 ├── anno_decon_sorted.bam.bai
+├── oligo.records.bam
+├── filtered_feature_bc_matrix.h5
 ├── filtered_feature_bc_matrix.h5ad
 ├── filtered_feature_bc_matrix/
 │   ├── barcodes.tsv.gz
@@ -476,6 +486,9 @@ Upon completion, `outs` (outputs) and `logs` directories will be generated. The 
 │   ├── barcodes.tsv.gz
 │   ├── features.tsv.gz
 │   └── matrix.mtx.gz
+├── raw_feature_bc_matrix.h5
 ├── *_scRNA_report.html
 └── singlecell.csv
 ```
+
+> **Output details** See the [scRNA output guide](../outs/scRNA.md) for file formats and report metrics.

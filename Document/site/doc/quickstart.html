@@ -2170,6 +2170,21 @@ Sample_02,BC02;BC03
 <ul>
 <li>声明 <code>[samples]</code> 后会自动启用 C6 流程（<code>darkreaction</code> 默认 <code>auto</code>），<code>no_bam</code> 默认为 <code>false</code>（此处设为 <code>true</code> 以跳过 BAM 输出、节省存储与运行时间）；同一样本合并多个条形码用分号 <code>;</code> 分隔，可按需在 <code>[samples]</code> 增加 <code>expectcells</code>、<code>forcecells</code>、<code>minumi</code> 列覆盖。详见 <a href="parameter/c6.html">C6 参数说明</a>。</li>
 </ul>
+<p><strong>可选扩展：联合分析 CRISPR 扰动文库</strong></p>
+<p>如需同时分析 C6 CRISPR 扰动捕获文库，在 <code>sample.config.csv</code> 的 <code>[libraries]</code> 中追加 <code>crispr</code> 文库路径，并添加 <code>[crispr]</code> 分段指定 guide 参考表（<code>guides.csv</code>）：</p>
+<div class="highlight"><pre><span></span><code>[libraries]
+fastqs,feature_types
+/test/data/c6_pooled_data,rna
+/test/data/c6_crispr_data,crispr
+
+[crispr]
+ref,/test/data/guides.csv
+min_crispr_umi,3
+no_bam,false
+</code></pre></div>
+<ul>
+<li><code>guides.csv</code> 的列字段、pattern 写法与靶基因（<code>target_gene_id</code> / <code>Non-Targeting</code>）填写规则请参阅 <a href="parameter/c6.html#guide-csv-schema">Guide 参考表 (guides.csv) 格式规范</a>，更多选项见 <a href="parameter/c6.html#crispr-settings">CRISPR 参数说明</a>。</li>
+</ul>
 </div>
 <div class="qs-step">
 <div class="qs-step-title" id="c6-run">
@@ -2192,26 +2207,11 @@ Sample_02,BC02;BC03
 <li><strong>物理文库总矩阵</strong>：<code>rna/filtered_feature_bc_matrix/</code>（及 <code>.h5</code> / <code>.h5ad</code>）保留合并原始计数。</li>
 </ul>
 <p>详见 <a href="outs/c6.html">C6 输出详解</a> 与 <a href="io.html#c6-analysis">在 R / Python 中读取结果</a>。</p>
-<details>
-<summary>可选扩展：在 C6 中联合分析 CRISPR 扰动文库</summary>
-<p>在 <code>sample.config.csv</code> 的 <code>[libraries]</code> 中追加 <code>crispr</code> 文库路径，并添加 <code>[crispr]</code> 分段指定 guide 参考表（<code>guides.csv</code>）即可：</p>
-<div class="highlight"><pre><span></span><code>[libraries]
-fastqs,feature_types
-/test/data/c6_pooled_data,rna
-/test/data/c6_crispr_data,crispr
-
-[crispr]
-ref,/test/data/guides.csv
-min_crispr_umi,3
-no_bam,false
-</code></pre></div>
-<p>详见 <a href="parameter/c6.html#crispr-settings">C6 与 CRISPR 参数说明</a>。</p>
-</details>
 </div>
 </div>
 <hr />
 <h2 id="_5">批量分析脚本生成 <a id="batch-script-generation"></a><a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>适用于批量处理大量独立单样本：根据 TSV 样本清单在<strong>当前工作目录</strong>为每个样本生成独立的 <code>.sh</code> 执行脚本（不自动启动计算），便于提交 Slurm / SGE 等集群队列。</p>
+<p>适用于批量处理大量独立单样本：根据 TSV 样本清单在<strong>当前工作目录</strong>为每个样本生成独立的 <code>.sh</code> 执行脚本（不自动启动计算；以 <code>#</code> 开头的注释行默认不读取），便于提交 Slurm / SGE 等集群队列。</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">RNA 批量脚本</label><label for="__tabbed_6_2">ATAC 批量脚本</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2280,7 +2280,7 @@ Sample2 sample2_R1.fq.gz;sample2_R2.fq.gz
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

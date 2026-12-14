@@ -10,7 +10,7 @@ This document explains the parameter definitions, default behaviors, and standar
 
 ## Main Analysis Workflow (run) <a id="主分析流程-run"></a>
 
-### Usage <a id="usage"></a>
+### Usage {#usage}
 
 ```bash
 dnbc4tools vdj run \

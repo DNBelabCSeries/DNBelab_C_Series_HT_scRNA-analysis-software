@@ -43,12 +43,40 @@ Find commands, configuration specifications, and default parameter settings by m
 
 ## Entry Point Recommendations
 
-- **Individual Sample Analysis**: For an independent library, run the corresponding module command directly (e.g., `rna run`, `atac run`, `vdj run`).
-- **Batch Script Generation**: `rna multi` and `atac multi` generate independent shell scripts for each sample based on a tab-separated list; verify scripts before launching.
-- **Multi-Omics and Multiplexing**: Use `multi run` exclusively. Configure via a CSV file: declare `[rna]`, `[atac]`, `[vdj-*]` sections for multi-modal assays, and add `[samples]` for C6 probe demultiplexing.
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Entry 01 · Single</span>
+<span class="qs-guide-title">Individual Sample Analysis</span>
+<span class="qs-guide-body">For an independent library, run the corresponding module command directly (e.g., <code>rna run</code>, <code>atac run</code>, <code>vdj run</code>).</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Entry 02 · Batch</span>
+<span class="qs-guide-title">Batch Script Generation</span>
+<span class="qs-guide-body"><code>rna multi</code> and <code>atac multi</code> generate standalone per-sample shell scripts in the working directory from a TSV list; verify before launching.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Entry 03 · Multi / C6</span>
+<span class="qs-guide-title">Multi-Omics &amp; Multiplexing</span>
+<span class="qs-guide-body">Use <code>multi run</code> with a sectioned CSV: declare <code>[rna]</code>, <code>[atac]</code>, <code>[vdj-*]</code> for multi-modal assays, and add <code>[samples]</code> (plus optional <code>[crispr]</code>) for C6.</span>
+</div>
+</div>
 
 ## Key Configuration Principles
 
-- **Default Values**: Omitted options adopt recommended pipeline defaults. Note that not all options accept the explicit literal string `auto`.
-- **Parameter Types**: CLI boolean switches are flags that take no values (e.g., `--no_bam`, `--end5`), whereas in Multi CSV files, boolean values must be explicitly written as `true` or `false`.
-- **Precedence & Overrides**: In multi-sample and multi-omics runs, when sample-level overrides conflict with global settings, the inheritance rules defined in each module's parameter documentation apply.
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Rule 01 · Defaults</span>
+<span class="qs-guide-title">Default Values</span>
+<span class="qs-guide-body">Omitted options adopt recommended pipeline defaults. Note that not all options accept the explicit literal string <code>auto</code>.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Rule 02 · Types</span>
+<span class="qs-guide-title">Parameter Types</span>
+<span class="qs-guide-body">CLI boolean switches are flags that take no values (e.g., <code>--no_bam</code>, <code>--end5</code>), whereas Multi CSV booleans must be explicitly written as <code>true</code> or <code>false</code>.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Rule 03 · Precedence</span>
+<span class="qs-guide-title">Precedence &amp; Overrides</span>
+<span class="qs-guide-body">In multi-sample and multi-omics runs, when sample-level overrides conflict with global settings, the inheritance rules defined in each module's parameter page apply.</span>
+</div>
+</div>

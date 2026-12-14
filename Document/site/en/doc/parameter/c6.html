@@ -1778,9 +1778,8 @@
 <p>A standard C6 configuration file contains three essential sections: <code>[rna]</code> (global RNA and experiment-level settings), <code>[libraries]</code> (paths to input sequencing data), and <code>[samples]</code> (mapping of sample names to Sample Barcodes).</p>
 <h3 id="minimal-configuration">Minimal Configuration Example <a id="minimal-configuration-example"></a><a class="headerlink" href="#minimal-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>[rna]
-genomeDir,/database/scRNA/Human
-chemistry,scRNAC6
-darkreaction,auto
+genomeDir,/database/scRNA/Homo_sapiens
+no_bam,true
 
 [libraries]
 fastqs,feature_types
@@ -1788,11 +1787,11 @@ fastqs,feature_types
 
 [samples]
 sample_id,probe_barcode_ids
-S1,BC01
-S2,BC02;BC03
+Sample_1,BC01
+Sample_2,BC02;BC03
 </code></pre></div>
 <blockquote>
-<p><strong>Optional BAM output setting</strong>: This example uses the default <code>[rna] no_bam,false</code>, generating per-sample BAMs, unassigned BAM, and oligo BAM with their applicable indexes. To save disk space, add <code>no_bam,true</code> to <code>[rna]</code>; BAM files and their indexes will then be omitted.</p>
+<p><strong>BAM output</strong> This example sets <code>no_bam,true</code> in <code>[rna]</code> to skip RNA and Oligo BAM files and their indexes. Omit this line to generate them by default.</p>
 </blockquote>
 <hr />
 <h2 id="libraries-specification"><code>[libraries]</code> Specification<a class="headerlink" href="#libraries-specification" title="Permanent link">&para;</a></h2>
@@ -1912,7 +1911,7 @@ Sample_B,BC02;BC03,5000,,1000
 <tr>
 <td style="text-align: left;"><code>no_bam</code></td>
 <td style="text-align: left;"><code>false</code></td>
-<td style="text-align: left;">When true, skips all BAM generation (sample BAMs, unassigned BAM, and oligo BAM) to conserve disk space and execution time</td>
+<td style="text-align: left;">When true, skips RNA module BAM output (sample BAMs, unassigned BAM, and oligo BAM) to conserve disk space and execution time</td>
 </tr>
 </tbody>
 </table>
@@ -2020,7 +2019,7 @@ no_bam,false
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

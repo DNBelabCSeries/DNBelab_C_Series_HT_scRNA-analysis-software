@@ -583,6 +583,24 @@ Sample_02,BC02;BC03
 
 * 声明 `[samples]` 后会自动启用 C6 流程（`darkreaction` 默认 `auto`），`no_bam` 默认为 `false`（此处设为 `true` 以跳过 BAM 输出、节省存储与运行时间）；同一样本合并多个条形码用分号 `;` 分隔，可按需在 `[samples]` 增加 `expectcells`、`forcecells`、`minumi` 列覆盖。详见 [C6 参数说明](parameter/c6.md)。
 
+**可选扩展：联合分析 CRISPR 扰动文库**
+
+如需同时分析 C6 CRISPR 扰动捕获文库，在 `sample.config.csv` 的 `[libraries]` 中追加 `crispr` 文库路径，并添加 `[crispr]` 分段指定 guide 参考表（`guides.csv`）：
+
+```csv
+[libraries]
+fastqs,feature_types
+/test/data/c6_pooled_data,rna
+/test/data/c6_crispr_data,crispr
+
+[crispr]
+ref,/test/data/guides.csv
+min_crispr_umi,3
+no_bam,false
+```
+
+* `guides.csv` 的列字段、pattern 写法与靶基因（`target_gene_id` / `Non-Targeting`）填写规则请参阅 [Guide 参考表 (guides.csv) 格式规范](parameter/c6.md#guide-csv-schema)，更多选项见 [CRISPR 参数说明](parameter/c6.md#crispr-settings)。
+
 </div>
 <div class="qs-step" markdown="block">
 
@@ -608,27 +626,6 @@ $dnbc4tools multi run \
 
 详见 [C6 输出详解](outs/c6.md) 与 [在 R / Python 中读取结果](io.md#c6-analysis)。
 
-<details markdown="block">
-<summary>可选扩展：在 C6 中联合分析 CRISPR 扰动文库</summary>
-
-在 `sample.config.csv` 的 `[libraries]` 中追加 `crispr` 文库路径，并添加 `[crispr]` 分段指定 guide 参考表（`guides.csv`）即可：
-
-```csv
-[libraries]
-fastqs,feature_types
-/test/data/c6_pooled_data,rna
-/test/data/c6_crispr_data,crispr
-
-[crispr]
-ref,/test/data/guides.csv
-min_crispr_umi,3
-no_bam,false
-```
-
-详见 [C6 与 CRISPR 参数说明](parameter/c6.md#crispr-settings)。
-
-</details>
-
 </div>
 </div>
 
@@ -636,7 +633,7 @@ no_bam,false
 
 ## 批量分析脚本生成 <a id="batch-script-generation"></a>
 
-适用于批量处理大量独立单样本：根据 TSV 样本清单在**当前工作目录**为每个样本生成独立的 `.sh` 执行脚本（不自动启动计算），便于提交 Slurm / SGE 等集群队列。
+适用于批量处理大量独立单样本：根据 TSV 样本清单在**当前工作目录**为每个样本生成独立的 `.sh` 执行脚本（不自动启动计算；以 `#` 开头的注释行默认不读取），便于提交 Slurm / SGE 等集群队列。
 
 === "RNA 批量脚本"
 

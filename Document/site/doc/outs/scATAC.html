@@ -2107,7 +2107,7 @@
 </li>
 <li><strong>说明</strong>: <code>peak_region_fragments</code> 与 <code>peak_region_cutsites</code> 分别记录片段数与切割端点计数；仅配套工具输出该端点统计时才有值，缺失不应视作 0。</li>
 </ul>
-<p><code>totalFrags</code> 为包含重复支持的片段读段对数，<code>fragments</code> 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例以核内片段为分母；Targeting 散点图则以全部唯一 <code>fragments</code> 为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 <code>.tbi</code> 索引。ATAC 聚类对象位于处理中间目录，不作为 <code>outs/analysis/</code> 文件包发布。</p>
+<p><code>totalFrags</code> 为包含重复支持的片段读段对数，<code>fragments</code> 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例及小提琴图/Targeting 散点图统一以细胞核唯一片段（剔除线粒体和叶绿体片段）为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 <code>.tbi</code> 索引。ATAC 聚类对象位于处理中间目录，不作为 <code>outs/analysis/</code> 文件包发布。</p>
 <h4 id="_scatac_reporthtml">*_scATAC_report.html<a class="headerlink" href="#_scatac_reporthtml" title="Permanent link">&para;</a></h4>
 <p>采用 HTML 网页格式的交互式综合分析报告。</p>
 <ul>
@@ -2530,7 +2530,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

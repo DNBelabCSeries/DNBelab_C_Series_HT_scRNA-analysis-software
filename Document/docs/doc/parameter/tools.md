@@ -34,10 +34,12 @@ Basic Settings:
   --action <STR>   Operation type: 'mkgtf' (filter by gene types), 'stats' (count statistics), 'check' (validate
                    format) [default: mkgtf] (e.g., `stats`).
   --ingtf <FILE>   Path to input GTF annotation file (required) (e.g., `genes.gtf`).
-  --output <FILE>  Path to output file (required unless --action stats). If omitted for "stats", statistics are
-                   printed to stdout.
+  --output <FILE>  Path to output file (required for --action mkgtf; optional for --action check and --action stats). If
+                   omitted for "check", validates without writing; if omitted for "stats", prints to stdout.
 
 Analysis Settings:
+  --fasta <FILE>   Optional reference FASTA (plain or .gz) for --action check to verify contig names and coordinate
+                   bounds.
   --include <STR>  Comma-separated list of gene types to include. Supports wildcards (e.g., 'IG_*' will match
                    'IG_V_gene', 'IG_C_gene'). [default: protein_coding,lncRNA,lincRNA,antisense,IG_*,TR_*].
   --type <STR>     Attribute name for gene type classification (e.g., gene_biotype, gene_type).
@@ -46,7 +48,8 @@ Analysis Settings:
 Usage Examples:
   Statistics:   dnbc4tools tools mkgtf --action stats --ingtf genes.gtf
   Filtering:    dnbc4tools tools mkgtf --ingtf genes.gtf --output filtered.gtf --include 'protein_coding,lncRNA'
-  Validation:   dnbc4tools tools mkgtf --action check --ingtf genes.gtf --output corrected.gtf
+  Check only:   dnbc4tools tools mkgtf --action check --ingtf genes.gtf [--fasta genome.fa]
+  Repair:       dnbc4tools tools mkgtf --action check --ingtf genes.gtf --output corrected.gtf
 ```
 
 </details>
@@ -56,8 +59,9 @@ Usage Examples:
 | 参数 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
 | `--ingtf` | 文件路径 | **必需** | 输入的标准 GTF 注释文件路径（不支持 GFF/GFF3 格式） |
-| `--output` | 文件路径 | 条件必需 | 处理结果输出文件路径（`--action mkgtf` 和 `check` 模式必需；`stats` 模式可省略并输出至标准输出） |
-| `--action` | 选项 | `mkgtf` | 操作模式：`mkgtf`（按基因类型过滤）、`stats`（类型分布统计）、`check`（格式自检与修复） |
+| `--output` | 文件路径 | 条件必需 | 处理结果输出文件路径（`--action mkgtf` 必需；`check` 与 `stats` 可省略：`check` 省略时执行仅校验模式，`stats` 省略时输出至标准输出） |
+| `--action` | 选项 | `mkgtf` | 操作模式：`mkgtf`（按基因类型过滤）、`stats`（类型分布统计）、`check`（格式自检与可选修复） |
+| `--fasta` | 文件路径 | 无 | 仅在 `--action check` 模式下可用；提供参考 FASTA（明文或 `.gz`）以核验染色体/contig 名称及坐标越界 |
 | `--include` | 字符串 | 预设类型集 | 仅在 `mkgtf` 模式下生效。要保留的基因生物学类型列表（逗号分隔，支持通配符 `*`） |
 | `--type` | 字符串 | `auto` | GTF 属性中用于标识基因类型的键名（如 `gene_biotype`、`gene_type`） |
 | `--feature` | 字符串 | `gene` | 从 GTF 中提取的目标层级（通常为 `gene`；若无 gene 行可设为 `transcript`） |
@@ -91,9 +95,13 @@ dnbc4tools tools mkgtf --action stats --ingtf genes.gtf
 
 #### 3. 校验与修复模式 (`--action check`)
 
-检查 GTF 文件规范性，自动修复缺失的父级特征（如缺少 `gene` 行但有 `transcript` 行时自动推导补齐）：
+检查 GTF 文件规范性；省略 `--output` 时进入**仅校验模式**（支持搭配 `--fasta` 检查 contig 名称与坐标越界，不写出文件），指定 `--output` 时则自动修复缺失的父级特征（如缺少 `gene` 行但有 `transcript` 行时自动推导补齐）：
 
 ```bash
+# 仅校验 GTF（可选附带 FASTA 一致性检查）
+dnbc4tools tools mkgtf --action check --ingtf raw_genes.gtf --fasta genome.fa
+
+# 校验并写出修复后的 GTF
 dnbc4tools tools mkgtf --action check --ingtf raw_genes.gtf --output corrected.gtf
 ```
 

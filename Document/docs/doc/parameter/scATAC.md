@@ -65,7 +65,8 @@ Filtering Settings:
   --frags_cutoff <INT>       Additional minimum total unique fragments for called cells [default: 0, disabled]. Cell
   calling and other configured QC filters still apply.
   --tss_cutoff <FLOAT>       Minimum TSS proportion threshold to retain a cell [default: 0.0] (e.g., `0.2`).
-  --jaccard_cutoff <FLOAT>   Jaccard similarity threshold in [0,1] for bead merging (e.g., `0.02`).
+  --jaccard_cutoff <FLOAT>   Jaccard similarity threshold in [0,1] for bead merging, or 'auto' for Otsu thresholding
+                             [default: auto] (e.g., `0.02`).
   --merge_cutoff <INT>       Minimum unique fragments per bead for initial bead-merge candidates [default: 500].
   Lowering it admits weaker evidence and can change merging and the filtered peak-calling
   input.
@@ -111,6 +112,17 @@ Analysis Settings:
 | `--tss_cutoff` | 浮点数 | `0.0` (关闭) | 最低 TSS 区域片段比例过滤阈值；`0` 表示关闭此过滤（如 `0.2`） |
 | `--jaccard_cutoff` | 浮点数 \| `auto` | `auto` | 微珠（beads）合并的 Jaccard 相似度阈值（`auto` 基于 OTSU 算法估计，自动计算低于 0.02 时按 0.02 截断过滤；或手动输入 0–1 浮点数） |
 | `--merge_cutoff` | 整数 | `500` | 参与 Jaccard 合并的微珠所需最低唯一 fragments 数量门槛 |
+
+#### 寻峰与矩阵计数高级选项
+
+`atac run` 支持以下选项，默认帮助中未列出。使用 Multi 配置时，在 `[atac]` 中填写去掉 `--` 前缀的参数名。
+
+| 参数 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `--peak_fragments` | 选项 | `all` | 默认使用全部片段寻峰。选择 `filtered` 时，仅使用通过微珠筛选的片段。 |
+| `--peak_signal` | 选项 | `cutsite` | 选择输入 MACS3 的信号。可用切割位点（`cutsite`）或完整片段（`fragment`）。 |
+| `--peak_snr_filter` | 开关 | 关闭 | 启用后，在寻峰结束时按信噪比进一步筛选峰。 |
+| `--matrix_count_mode` | 选项 | `cutsite` | 峰矩阵默认按切割位点计数。选择 `fragment` 时按片段计数。此项与寻峰信号 `--peak_signal` 独立设置。 |
 
 #### 文库化学与测序结构参数
 
@@ -279,11 +291,14 @@ Advanced Settings:
 genomeDir/
 ├── fasta/
 │   ├── genome.fa          # 处理整合后的基因组序列
-│   ├── genome.chrom.sizes # 染色体长度表
+│   ├── genome.fa.fai      # FASTA 索引文件
 │   └── genome.index       # Chromap 索引文件
 ├── genes/
-│   ├── genes.gtf          # 标准化提取后的基因注释
-│   └── tss.bed            # TSS 位点注释 BED 文件
+│   └── genes.gtf          # 标准化提取后的基因注释
+├── regions/
+│   ├── chrom.sizes        # 染色体长度表
+│   ├── tss.bed            # TSS 位点注释 BED 文件
+│   └── promoter.bed       # 启动子区域注释 BED 文件
 └── ref.json               # 数据库元信息与校验配置
 ```
 
@@ -291,13 +306,32 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "human_chrM,mouse_chrM",
-  "chloroplast": null,
-  "genome": "/database/scATAC/human_and_mouse/fasta/genome.fa",
-  "genomeDir": "/database/scATAC/human_and_mouse",
-  "gtf": "/database/scATAC/human_and_mouse/genes/genes.gtf",
   "species": "human_and_mouse",
-  "version": "3.2"
+  "input_fasta_files": [
+    "human.fa",
+    "mouse.fa"
+  ],
+  "input_gtf_files": [
+    "human.gtf",
+    "mouse.gtf"
+  ],
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "index": "fasta/genome.index",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "chrmt": "human_chrM,mouse_chrM",
+  "chloroplast": "None",
+  "chromeSize": "regions/chrom.sizes",
+  "tss": "regions/tss.bed",
+  "promoter": "regions/promoter.bed",
+  "version": "3.2",
+  "blacklist": "None",
+  "genomesize": "4570000000",
+  "species_genomesize": {
+    "human": "hs",
+    "mouse": "mm"
+  }
 }
 ```
 

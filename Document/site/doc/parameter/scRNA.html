@@ -2365,27 +2365,26 @@ Advanced<span class="w"> </span>Settings:
 </code></pre></div>
 <p><strong>单物种 <code>ref.json</code> 示例：</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/star"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"genome.fa"</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"input_gtf_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"genes.gtf"</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/star/mtgene.list"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star/mtgene.list"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>双物种 <code>ref.json</code> 示例：</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/star"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_and_mouse"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"human.fa"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"mouse.fa"</span>
@@ -2394,8 +2393,13 @@ Advanced<span class="w"> </span>Settings:
 <span class="w">    </span><span class="s2">"human.gtf"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"mouse.gtf"</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/star/mtgene.list"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_and_mouse"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star/mtgene.list"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2534,7 +2538,7 @@ SampleB /data/B_cDNA_L1_R1.fq.gz,/data/B_cDNA_L2_R1.fq.gz;/data/B_cDNA_L1_R2.fq.
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

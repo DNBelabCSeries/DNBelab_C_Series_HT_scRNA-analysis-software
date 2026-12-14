@@ -1708,7 +1708,7 @@
 
 <h1 id="dnbelab-c-series-ht-scatac-analysis-pipeline">DNBelab C Series HT scATAC Analysis Pipeline<a class="headerlink" href="#dnbelab-c-series-ht-scatac-analysis-pipeline" title="Permanent link">&para;</a></h1>
 <p>Single-Cell ATAC Sequencing Data Analysis Guide</p>
-<h2 id="overview">Overview <a id="overview"></a><a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>This document provides a detailed guide for analyzing single-cell ATAC sequencing data using dnbc4tools.</p>
 <p><strong>Workflow</strong>: Raw Data → Quality Control → Alignment → Bead Merging → Peak Calling → Cell Identification → Dimensionality Reduction &amp; Clustering → Analysis Report</p>
 <div align="center" style="margin: 1.5em 0;">
@@ -1717,7 +1717,7 @@
 <div class="doc-callout doc-callout-info">
 <p><strong>Usage Note:</strong> <code>$dnbc4tools</code> represents the executable path and must be replaced with the actual installation path. The backslash <code>\</code> is used to split a command across multiple lines for readability.</p>
 </div>
-<h2 id="file-preparation">File Preparation <a id="file-preparation"></a><a class="headerlink" href="#file-preparation" title="Permanent link">&para;</a></h2>
+<h2 id="file-preparation">File Preparation<a class="headerlink" href="#file-preparation" title="Permanent link">&para;</a></h2>
 <p>The analysis requires FASTQ files:</p>
 <table>
 <thead>
@@ -1736,7 +1736,7 @@
 <blockquote>
 <p><strong>Note</strong>: Ensure that the FASTQ files are of good quality and record their paths for subsequent analysis.</p>
 </blockquote>
-<h2 id="reference-data">Reference Data <a id="reference-data"></a><a class="headerlink" href="#reference-data" title="Permanent link">&para;</a></h2>
+<h2 id="reference-data">Reference Data<a class="headerlink" href="#reference-data" title="Permanent link">&para;</a></h2>
 <h3 id="reference-database-input-files">Reference Database Input Files<a class="headerlink" href="#reference-database-input-files" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1827,8 +1827,10 @@
 <span class="w">        </span><span class="s2">"genes.gtf"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.index"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"chloroplast"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"chromeSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/chrom.sizes"</span><span class="p">,</span>
@@ -1836,7 +1838,10 @@
 <span class="w">    </span><span class="nt">"promoter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/promoter.bed"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"blacklist"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"genomesize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span>
+<span class="w">    </span><span class="nt">"genomesize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"species_genomesize"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Mus_musculus"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Note</strong>: Building the reference database can be time-consuming, depending on the genome size and computational resources. The main analysis pipeline is compatible with older database versions.</p>
@@ -1864,7 +1869,7 @@
 ...done
 Analysis<span class="w"> </span>Complete
 </code></pre></div>
-<h2 id="main-pipeline">Main Pipeline <a id="main-pipeline"></a><a class="headerlink" href="#main-pipeline" title="Permanent link">&para;</a></h2>
+<h2 id="main-pipeline">Main Pipeline<a class="headerlink" href="#main-pipeline" title="Permanent link">&para;</a></h2>
 <p>The main pipeline can be used in two ways:</p>
 <ul>
 <li><strong>Single-sample analysis</strong>: Run <code>dnbc4tools atac run</code> directly for a complete analysis of one ATAC library.</li>
@@ -1993,7 +1998,7 @@ Analysis<span class="w"> </span>Complete
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note</strong>: Multiple FASTQ files within one end should be separated by commas (<code>,</code>), and R1/R2 files by semicolons (<code>;</code>).</p>
+<p><strong>Note</strong>: Multiple FASTQ files within one end should be separated by commas (<code>,</code>), and R1/R2 files by semicolons (<code>;</code>). Comment lines starting with <code>#</code> are ignored by default.</p>
 </blockquote>
 <div class="highlight"><pre><span></span><code>sample1 /data/sample1_R1.fq.gz;/data/sample1_R2.fq.gz
 sample2 /data/sample2_R1.fq.gz;/data/sample2_R2.fq.gz
@@ -2009,14 +2014,17 @@ sample3.sh
 /opt/software/dnbc4tools3.2/dnbc4tools<span class="w"> </span>atac<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>sample1<span class="w"> </span>--fastq1<span class="w"> </span>/data/sample1_R1.fq.gz<span class="w"> </span>--fastq2<span class="w"> </span>/data/sample1_R2.fq.gz<span class="w"> </span>--genomeDir<span class="w"> </span>/opt/database/Mus_musculus<span class="w"> </span>--threads<span class="w"> </span><span class="m">10</span>
 </code></pre></div>
 <p>You can then execute these scripts to run the main analysis.</p>
-<h2 id="results-interpretation">Results Interpretation <a id="results-interpretation"></a><a class="headerlink" href="#results-interpretation" title="Permanent link">&para;</a></h2>
-<p>Upon completion, <code>outs</code> (outputs) and <code>logs</code> directories will be generated.</p>
-<div class="highlight"><pre><span></span><code>.
+<h2 id="results-interpretation">Results Interpretation<a class="headerlink" href="#results-interpretation" title="Permanent link">&para;</a></h2>
+<p>Upon completion, <code>outs</code> (outputs) and <code>logs</code> directories will be generated. The example shows the main outputs with BAM enabled. Use <code>--no_bam</code> to skip BAM files and indexes. The index may use <code>.csi</code> instead of <code>.bai</code>.</p>
+<div class="highlight"><pre><span></span><code>outs/
 ├── *_scATAC_report.html
 ├── filtered_peak_bc_matrix/
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
+├── filtered_peak_bc_matrix.h5
+├── filtered.fragments.tsv.gz
+├── filtered.fragments.tsv.gz.tbi
 ├── fragments.tsv.gz
 ├── fragments.tsv.gz.tbi
 ├── metrics_summary.xls
@@ -2024,8 +2032,14 @@ sample3.sh
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
-└── singlecell.csv
+├── raw_peak_bc_matrix.h5
+├── singlecell.csv
+├── alignment.fragments.sorted.tagged.bam
+└── alignment.fragments.sorted.tagged.bam.bai
 </code></pre></div>
+<blockquote>
+<p><strong>Output details</strong> See the <a href="../outs/scATAC.html">scATAC output guide</a> for file formats and report metrics.</p>
+</blockquote>
 
 
 
@@ -2061,7 +2075,7 @@ sample3.sh
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

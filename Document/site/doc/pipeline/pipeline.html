@@ -1498,11 +1498,23 @@
 </div>
 
 <h2 id="_2">流程选择建议<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>独立单组学</strong>：独立测序的文库直接进入对应单组学流程（<code>scRNA</code>、<code>scATAC</code> 或 <code>scVDJ</code>）。VDJ 可选使用 RNA <code>singlecell.csv</code> 进行微珠映射和细胞过滤；省略 <code>--beadstrans</code> 时自动启用 <code>keep_all_cells</code>。</li>
-<li><strong>普通多组学 (Multi)</strong>：同一批样本同时测了 RNA、ATAC 或 VDJ，使用单个 CSV 配置文件统一调度各模块并生成组合报告。</li>
-<li><strong>C6 多样本 RNA（及 CRISPR）</strong>：使用 Sample Barcode 混合建库的测序数据，通过含 <code>[samples]</code> 的配置文件（默认 <code>read_order,R2R1</code>）自动完成拆分、逐样本独立定量与报告交付；若搭配 C6 CRISPR 扰动捕获文库，追加 <code>[crispr]</code> 分段即可联动完成 Protospacer calling 与 sSeq 敲低分析。</li>
-</ul>
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">场景 01 · 单组学</span>
+<span class="qs-guide-title">独立单组学</span>
+<span class="qs-guide-body">独立测序的文库直接进入对应流程（<code>scRNA</code>、<code>scATAC</code> 或 <code>scVDJ</code>）。VDJ 可选通过 <code>--beadstrans</code> 关联 RNA <code>singlecell.csv</code>；省略时自动启用 <code>keep_all_cells</code>。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">场景 02 · 多模态</span>
+<span class="qs-guide-title">普通多组学 (Multi)</span>
+<span class="qs-guide-body">同一样本同时测序了 RNA、ATAC 或 VDJ 时，使用单份分段式 CSV 配置文件通过 <code>multi run</code> 统一调度各模块并生成跨组学组合报告。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">场景 03 · 混样 / 扰动</span>
+<span class="qs-guide-title">C6 多样本 RNA（及 CRISPR）</span>
+<span class="qs-guide-body">使用 Sample Barcode 混合建库的数据，在配置中加入 <code>[samples]</code>（默认 <code>read_order,R2R1</code>）即可自动拆分与逐样本交付；搭配 CRISPR 文库时追加 <code>[crispr]</code> 分段即可联动完成 calling 与敲低分析。</span>
+</div>
+</div>
 
 
 
@@ -1538,7 +1550,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

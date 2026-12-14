@@ -43,12 +43,40 @@
 
 ## 入口选择建议
 
-- **独立单样本分析**：独立文库直接使用对应模块的 `run` 命令（如 `rna run`、`atac run`、`vdj run`）。
-- **批量脚本生成**：`rna multi` 与 `atac multi` 用于根据制表符分隔列表一次性生成各样本的独立执行脚本；生成确认无误后再调度执行。
-- **多组学及多样本混合**：统一使用 `multi run` 命令。根据需求编写 CSV 配置文件：多模态实验声明 `[rna]`、`[atac]`、`[vdj-*]` 等区块；C6 实验追加 `[samples]` 区块进行条形码分配。
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">入口 01 · 单样本</span>
+<span class="qs-guide-title">独立单样本分析</span>
+<span class="qs-guide-body">独立文库直接使用对应模块的 <code>run</code> 命令（如 <code>rna run</code>、<code>atac run</code>、<code>vdj run</code>）即可启动端到端分析。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">入口 02 · 批量脚本</span>
+<span class="qs-guide-title">批量脚本生成</span>
+<span class="qs-guide-body"><code>rna multi</code> 与 <code>atac multi</code> 依据制表符清单在当前目录批量生成独立 <code>.sh</code> 脚本，核对无误后再投递集群。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">入口 03 · 联合 / 混样</span>
+<span class="qs-guide-title">多组学及多样本混合</span>
+<span class="qs-guide-body">统一使用 <code>multi run</code>：多模态实验在 CSV 中声明 <code>[rna]</code>、<code>[atac]</code>、<code>[vdj-*]</code>；C6 混样实验追加 <code>[samples]</code>（及可选 <code>[crispr]</code>）。</span>
+</div>
+</div>
 
 ## 参数配置核心原则
 
-- **默认值机制**：省略的可选参数均采用推荐默认值，但注意并非所有参数都接受显式传入字符串 `auto`。
-- **参数类型规范**：CLI 命令行中的布尔开关（flag）无需传值（如 `--no_bam`、`--end5`）；而在 Multi CSV 配置文件中，布尔值需明确写作 `true` 或 `false`。
-- **优先级与覆盖**：在多样本或多组学流程中，样本级特定配置与全局设置冲突时，以具体参数页面的分段继承与覆盖规则为准。
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">原则 01 · 默认值</span>
+<span class="qs-guide-title">默认值机制</span>
+<span class="qs-guide-body">省略的可选参数均采用推荐默认值，但注意并非所有参数都接受显式传入字符串 <code>auto</code>。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">原则 02 · 类型规范</span>
+<span class="qs-guide-title">参数类型规范</span>
+<span class="qs-guide-body">CLI 命令行中的布尔开关（如 <code>--no_bam</code>、<code>--end5</code>）无需传值；而在 Multi CSV 配置中，布尔值须明确写作 <code>true</code> 或 <code>false</code>。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">原则 03 · 覆盖规则</span>
+<span class="qs-guide-title">优先级与覆盖</span>
+<span class="qs-guide-body">在多样本或多组学流程中，样本级特定配置与全局设置冲突时，以具体参数页面的分段继承与覆盖规则为准。</span>
+</div>
+</div>

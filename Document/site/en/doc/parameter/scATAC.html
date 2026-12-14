@@ -1770,7 +1770,7 @@
 <p><strong>Tip:</strong> Parameter specifications are based on current command-line help outputs. Examples can be used directly as templates.</p>
 </blockquote>
 <h2 id="main-analysis-workflow-run">Main Analysis Workflow (run) <a id="主分析流程-run"></a><a class="headerlink" href="#main-analysis-workflow-run" title="Permanent link">&para;</a></h2>
-<h3 id="usage">Usage <a id="usage"></a><a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>sample1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--fastqs<span class="w"> </span>/data/atac<span class="w"> </span><span class="se">\</span>
@@ -1820,7 +1820,8 @@ Filtering<span class="w"> </span>Settings:
 <span class="w">  </span>--frags_cutoff<span class="w"> </span>&lt;INT&gt;<span class="w">       </span>Additional<span class="w"> </span>minimum<span class="w"> </span>total<span class="w"> </span>unique<span class="w"> </span>fragments<span class="w"> </span><span class="k">for</span><span class="w"> </span>called<span class="w"> </span>cells<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>disabled<span class="o">]</span>.<span class="w"> </span>Cell
 <span class="w">  </span>calling<span class="w"> </span>and<span class="w"> </span>other<span class="w"> </span>configured<span class="w"> </span>QC<span class="w"> </span>filters<span class="w"> </span>still<span class="w"> </span>apply.
 <span class="w">  </span>--tss_cutoff<span class="w"> </span>&lt;FLOAT&gt;<span class="w">       </span>Minimum<span class="w"> </span>TSS<span class="w"> </span>proportion<span class="w"> </span>threshold<span class="w"> </span>to<span class="w"> </span>retain<span class="w"> </span>a<span class="w"> </span>cell<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="m">0</span>.0<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">0</span>.2<span class="sb">`</span><span class="o">)</span>.
-<span class="w">  </span>--jaccard_cutoff<span class="w"> </span>&lt;FLOAT&gt;<span class="w">   </span>Jaccard<span class="w"> </span>similarity<span class="w"> </span>threshold<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">[</span><span class="m">0</span>,1<span class="o">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>bead<span class="w"> </span>merging<span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">0</span>.02<span class="sb">`</span><span class="o">)</span>.
+<span class="w">  </span>--jaccard_cutoff<span class="w"> </span>&lt;FLOAT&gt;<span class="w">   </span>Jaccard<span class="w"> </span>similarity<span class="w"> </span>threshold<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">[</span><span class="m">0</span>,1<span class="o">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>bead<span class="w"> </span>merging,<span class="w"> </span>or<span class="w"> </span><span class="s1">'auto'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>Otsu<span class="w"> </span>thresholding
+<span class="w">                             </span><span class="o">[</span>default:<span class="w"> </span>auto<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">0</span>.02<span class="sb">`</span><span class="o">)</span>.
 <span class="w">  </span>--merge_cutoff<span class="w"> </span>&lt;INT&gt;<span class="w">       </span>Minimum<span class="w"> </span>unique<span class="w"> </span>fragments<span class="w"> </span>per<span class="w"> </span>bead<span class="w"> </span><span class="k">for</span><span class="w"> </span>initial<span class="w"> </span>bead-merge<span class="w"> </span>candidates<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="m">500</span><span class="o">]</span>.
 <span class="w">  </span>Lowering<span class="w"> </span>it<span class="w"> </span>admits<span class="w"> </span>weaker<span class="w"> </span>evidence<span class="w"> </span>and<span class="w"> </span>can<span class="w"> </span>change<span class="w"> </span>merging<span class="w"> </span>and<span class="w"> </span>the<span class="w"> </span>filtered<span class="w"> </span>peak-calling
 <span class="w">  </span>input.
@@ -1945,6 +1946,44 @@ If different sequencing batches of the same library batch exhibit differing dark
 <td style="text-align: left;">Integer</td>
 <td style="text-align: left;"><code>500</code></td>
 <td style="text-align: left;">Minimum unique fragments per bead for initial bead-merge candidates</td>
+</tr>
+</tbody>
+</table>
+<h4 id="advanced-peak-calling-and-matrix-settings">Advanced peak calling and matrix settings<a class="headerlink" href="#advanced-peak-calling-and-matrix-settings" title="Permanent link">&para;</a></h4>
+<p>These options are accepted by <code>atac run</code> but omitted from the default help. In a Multi CSV, use the same names without <code>--</code> in <code>[atac]</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--peak_fragments</code></td>
+<td style="text-align: left;">Choice</td>
+<td style="text-align: left;"><code>all</code></td>
+<td style="text-align: left;">Use all fragments for peak calling or select <code>filtered</code> to use fragments from qualifying beads.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--peak_signal</code></td>
+<td style="text-align: left;">Choice</td>
+<td style="text-align: left;"><code>cutsite</code></td>
+<td style="text-align: left;">Supply MACS3 with insertion sites (<code>cutsite</code>) or whole fragments (<code>fragment</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--peak_snr_filter</code></td>
+<td style="text-align: left;">Flag</td>
+<td style="text-align: left;">Off</td>
+<td style="text-align: left;">Apply an additional signal-to-noise filter after peak calling.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--matrix_count_mode</code></td>
+<td style="text-align: left;">Choice</td>
+<td style="text-align: left;"><code>cutsite</code></td>
+<td style="text-align: left;">Count insertion sites or use <code>fragment</code> to count fragments in the peak matrix. This setting is independent of <code>--peak_signal</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2196,22 +2235,44 @@ Advanced<span class="w"> </span>Settings:
 <div class="highlight"><pre><span></span><code>genomeDir/
 ├── fasta/
 │   ├── genome.fa          # Unified FASTA sequence
-│   ├── genome.chrom.sizes # Chromosome lengths
+│   ├── genome.fa.fai      # FASTA index file
 │   └── genome.index       # Chromap index
 ├── genes/
-│   ├── genes.gtf          # Standardized GTF annotation
-│   └── tss.bed            # TSS annotation BED file
+│   └── genes.gtf          # Standardized GTF annotation
+├── regions/
+│   ├── chrom.sizes        # Chromosome lengths
+│   ├── tss.bed            # TSS annotation BED file
+│   └── promoter.bed       # Promoter region BED file
 └── ref.json               # Reference metadata and validation
 </code></pre></div>
 <p><strong>Dual-Species <code>ref.json</code> Example:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"chloroplast"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scATAC/human_and_mouse/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scATAC/human_and_mouse"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scATAC/human_and_mouse/genes/genes.gtf"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_and_mouse"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
+<span class="w">  </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"human.fa"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"mouse.fa"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"input_gtf_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"human.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"mouse.gtf"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.index"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chloroplast"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chromeSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/chrom.sizes"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/tss.bed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"promoter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/promoter.bed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blacklist"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genomesize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4570000000"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"species_genomesize"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"human"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hs"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mouse"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
@@ -2332,7 +2393,7 @@ Sample2 /data/S2_L01_R1.fq.gz;/data/S2_L01_R2.fq.gz
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

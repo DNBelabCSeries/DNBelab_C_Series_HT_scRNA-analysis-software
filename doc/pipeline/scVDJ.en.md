@@ -2,7 +2,7 @@
 
 Single-Cell VDJ Sequencing Data Analysis Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 This document provides a detailed guide for analyzing single-cell VDJ sequencing data using dnbc4tools.
 
@@ -18,7 +18,7 @@ This document provides a detailed guide for analyzing single-cell VDJ sequencing
 
 Two modes are supported: provide `--beadstrans` to use an RNA cell table for bead mapping and RNA-based cell filtering; or omit it to run VDJ without an RNA cell table. When omitted, `keep_all_cells` is enabled automatically, so assembled barcodes are not filtered by RNA cell calls and must not be treated as an RNA-confirmed cell set.
 
-## File Preparation <a id="file-preparation"></a>
+## File Preparation {#file-preparation}
 
 ### 5' Transcriptome Analysis
 
@@ -72,7 +72,7 @@ CELL4010_N1,555308,4268,22554,1,AGAGAGTCGCAGCAAGCGAC
 
 For a command without an RNA table, see the [standalone VDJ example](../quickstart.en.md#vdj-without-rna). The workflow image and RNA commands above illustrate the RNA-associated mode.
 
-## Main Pipeline <a id="main-pipeline"></a>
+## Main Pipeline {#main-pipeline}
 
 The VDJ pipeline optionally uses a matched RNA cell table. Its main steps are:
 
@@ -220,7 +220,7 @@ VDJ          | custom sequence structure
 
 A successful run will end with `Analysis Finished`.
 
-## Results Interpretation <a id="results-interpretation"></a>
+## Results Interpretation {#results-interpretation}
 
 Upon completion, `outs` (outputs) and `logs` directories will be generated. The `outs` directory includes:
 
@@ -240,3 +240,5 @@ Upon completion, `outs` (outputs) and `logs` directories will be generated. The 
 ├── filtered_contig.fasta.fai
 └── metrics_summary.xls
 ```
+
+> **Output details** See the [scVDJ output guide](../outs/scVDJ.en.md) for file formats and report metrics.

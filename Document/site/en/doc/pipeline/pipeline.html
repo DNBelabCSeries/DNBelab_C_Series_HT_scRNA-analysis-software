@@ -1498,11 +1498,23 @@
 </div>
 
 <h2 id="workflow-selection">Workflow Selection<a class="headerlink" href="#workflow-selection" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Independent Single-Omics</strong>: Run the respective pipeline directly (<code>scRNA</code>, <code>scATAC</code>, or <code>scVDJ</code>). VDJ accepts an optional RNA <code>singlecell.csv</code> for bead mapping and cell filtering; omitting <code>--beadstrans</code> automatically enables <code>keep_all_cells</code>.</li>
-<li><strong>Multi-omics (Multi)</strong>: When RNA, ATAC, or VDJ data are generated for the same batch, use a single CSV file to orchestrate modules and generate combined reports.</li>
-<li><strong>C6 Multiplexed RNA (&amp; CRISPR)</strong>: For pooled libraries with Sample Barcodes, configure <code>[samples]</code> (default <code>read_order,R2R1</code>) to automate demultiplexing and per-sample deliverables; add <code>[crispr]</code> when pairing with a C6 CRISPR guide capture library for protospacer calling and sSeq perturbation DE.</li>
-</ul>
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Case 01 · Single-Omics</span>
+<span class="qs-guide-title">Independent Single-Omics</span>
+<span class="qs-guide-body">Run the respective pipeline directly (<code>scRNA</code>, <code>scATAC</code>, or <code>scVDJ</code>). VDJ accepts an optional RNA <code>singlecell.csv</code> via <code>--beadstrans</code>; omitting it automatically enables <code>keep_all_cells</code>.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Case 02 · Multi-Modal</span>
+<span class="qs-guide-title">Multi-omics (Multi)</span>
+<span class="qs-guide-body">When RNA, ATAC, or VDJ data are generated for the same sample, use a single sectioned CSV file with <code>multi run</code> to orchestrate modules and generate a combined report.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Case 03 · Multiplexed</span>
+<span class="qs-guide-title">C6 Multiplexed RNA (&amp; CRISPR)</span>
+<span class="qs-guide-body">For pooled Sample Barcode libraries, configure <code>[samples]</code> (default <code>read_order,R2R1</code>) to automate demultiplexing and per-sample delivery; add <code>[crispr]</code> for joint protospacer calling and sSeq perturbation DE.</span>
+</div>
+</div>
 
 
 
@@ -1538,7 +1550,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

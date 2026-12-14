@@ -2,7 +2,7 @@
 
 **Installation guides and resources for historical versions of the DNBelab C Series™ HT Single-Cell Analysis Software**
 
-## v3.x Series <a id="v3x-series"></a>
+## v3.x Series {#v3x-series}
 
 <table>
   <thead>
@@ -21,7 +21,7 @@
   </tbody>
 </table>
 
-## v2.x Series <a id="v2x-series"></a>
+## v2.x Series {#v2x-series}
 
 The following v2.x versions are available for projects requiring reproducibility with previous stable pipelines.
 
@@ -47,7 +47,7 @@ The following v2.x versions are available for projects requiring reproducibility
   </tbody>
 </table>
 
-## v1.x Series <a id="v1x-series"></a>
+## v1.x Series {#v1x-series}
 
 Legacy versions from the v1.x series are archived. Please refer to the GitHub repository for access.
 

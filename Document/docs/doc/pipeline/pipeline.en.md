@@ -37,6 +37,20 @@ Choose a workflow based on your assay and sequencing design.
 
 ## Workflow Selection
 
-- **Independent Single-Omics**: Run the respective pipeline directly (`scRNA`, `scATAC`, or `scVDJ`). VDJ accepts an optional RNA `singlecell.csv` for bead mapping and cell filtering; omitting `--beadstrans` automatically enables `keep_all_cells`.
-- **Multi-omics (Multi)**: When RNA, ATAC, or VDJ data are generated for the same batch, use a single CSV file to orchestrate modules and generate combined reports.
-- **C6 Multiplexed RNA (& CRISPR)**: For pooled libraries with Sample Barcodes, configure `[samples]` (default `read_order,R2R1`) to automate demultiplexing and per-sample deliverables; add `[crispr]` when pairing with a C6 CRISPR guide capture library for protospacer calling and sSeq perturbation DE.
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Case 01 · Single-Omics</span>
+<span class="qs-guide-title">Independent Single-Omics</span>
+<span class="qs-guide-body">Run the respective pipeline directly (<code>scRNA</code>, <code>scATAC</code>, or <code>scVDJ</code>). VDJ accepts an optional RNA <code>singlecell.csv</code> via <code>--beadstrans</code>; omitting it automatically enables <code>keep_all_cells</code>.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Case 02 · Multi-Modal</span>
+<span class="qs-guide-title">Multi-omics (Multi)</span>
+<span class="qs-guide-body">When RNA, ATAC, or VDJ data are generated for the same sample, use a single sectioned CSV file with <code>multi run</code> to orchestrate modules and generate a combined report.</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">Case 03 · Multiplexed</span>
+<span class="qs-guide-title">C6 Multiplexed RNA (&amp; CRISPR)</span>
+<span class="qs-guide-body">For pooled Sample Barcode libraries, configure <code>[samples]</code> (default <code>read_order,R2R1</code>) to automate demultiplexing and per-sample delivery; add <code>[crispr]</code> for joint protospacer calling and sSeq perturbation DE.</span>
+</div>
+</div>

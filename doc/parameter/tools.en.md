@@ -34,10 +34,12 @@ Basic Settings:
   --action <STR>   Operation type: 'mkgtf' (filter by gene types), 'stats' (count statistics), 'check' (validate
                    format) [default: mkgtf] (e.g., `stats`).
   --ingtf <FILE>   Path to input GTF annotation file (required) (e.g., `genes.gtf`).
-  --output <FILE>  Path to output file (required unless --action stats). If omitted for "stats", statistics are
-                   printed to stdout.
+  --output <FILE>  Path to output file (required for --action mkgtf; optional for --action check and --action stats). If
+                   omitted for "check", validates without writing; if omitted for "stats", prints to stdout.
 
 Analysis Settings:
+  --fasta <FILE>   Optional reference FASTA (plain or .gz) for --action check to verify contig names and coordinate
+                   bounds.
   --include <STR>  Comma-separated list of gene types to include. Supports wildcards (e.g., 'IG_*' will match
                    'IG_V_gene', 'IG_C_gene'). [default: protein_coding,lncRNA,lincRNA,antisense,IG_*,TR_*].
   --type <STR>     Attribute name for gene type classification (e.g., gene_biotype, gene_type).
@@ -46,7 +48,8 @@ Analysis Settings:
 Usage Examples:
   Statistics:   dnbc4tools tools mkgtf --action stats --ingtf genes.gtf
   Filtering:    dnbc4tools tools mkgtf --ingtf genes.gtf --output filtered.gtf --include 'protein_coding,lncRNA'
-  Validation:   dnbc4tools tools mkgtf --action check --ingtf genes.gtf --output corrected.gtf
+  Check only:   dnbc4tools tools mkgtf --action check --ingtf genes.gtf [--fasta genome.fa]
+  Repair:       dnbc4tools tools mkgtf --action check --ingtf genes.gtf --output corrected.gtf
 ```
 
 </details>
@@ -56,8 +59,9 @@ Usage Examples:
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--ingtf` | File path | **Required** | Path to the input standard GTF annotation file (GFF/GFF3 not supported) |
-| `--output` | File path | Conditional | Path to output file (required for `mkgtf` and `check`; prints to stdout for `stats`) |
-| `--action` | Choice | `mkgtf` | Operation mode: `mkgtf` (filter by type), `stats` (count distribution), `check` (validate & fix) |
+| `--output` | File path | Conditional | Path to output file (required for `mkgtf`; optional for `check` and `stats` — omitting `--output` runs `check` in validate-only mode or prints `stats` to stdout) |
+| `--action` | Choice | `mkgtf` | Operation mode: `mkgtf` (filter by type), `stats` (count distribution), `check` (validate & optional repair) |
+| `--fasta` | File path | None | Supported only with `--action check`; optional reference FASTA (plain or `.gz`) to verify contig names and coordinate bounds |
 | `--include` | String | Default set | Comma-separated gene biotypes to retain (supports wildcards `*`, e.g., `IG_*`) |
 | `--type` | String | `auto` | Attribute key in GTF defining gene type classification (e.g., `gene_biotype`, `gene_type`) |
 | `--feature` | String | `gene` | Target feature level in GTF (usually `gene`; fallback to `transcript` if absent) |
@@ -91,9 +95,13 @@ dnbc4tools tools mkgtf --action stats --ingtf genes.gtf
 
 #### 3. Validation & Repair Mode (`--action check`)
 
-Validates GTF integrity and automatically reconstructs missing parent features (e.g., inferring missing `gene` rows from existing `transcript` entries):
+Validates GTF integrity; omitting `--output` runs **check-only validation** (optionally with `--fasta` to check contig names and coordinate bounds without writing a file), while specifying `--output` automatically reconstructs missing parent features (e.g., inferring missing `gene` rows from existing `transcript` entries):
 
 ```bash
+# Check-only validation (with optional FASTA consistency check)
+dnbc4tools tools mkgtf --action check --ingtf raw_genes.gtf --fasta genome.fa
+
+# Validate and write repaired GTF
 dnbc4tools tools mkgtf --action check --ingtf raw_genes.gtf --output corrected.gtf
 ```
 

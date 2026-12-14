@@ -1658,7 +1658,7 @@
 </div>
 
 <hr />
-<h2 id="prerequisites">Prerequisites <a id="prerequisites"></a><a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <div class="doc-callout doc-callout-info">
 <p><strong>Before you begin:</strong></p>
 <ul style="margin-bottom: 0;">
@@ -1696,7 +1696,7 @@
 <li><strong>Explicit File Arguments Bypass Naming Restrictions</strong>: If files are provided via explicit flags (e.g., <code>--fastq1/--fastq2</code> or RNA <code>--cDNAfastq1/2</code>, <code>--oligofastq1/2</code>), file names do not need to follow these patterns, but the list ordering between paired reads must match strictly.</li>
 </ul>
 <hr />
-<h2 id="single-cell-rna-analysis">Single-Cell RNA Analysis <a id="single-cell-rna-analysis"></a><a class="headerlink" href="#single-cell-rna-analysis" title="Permanent link">&para;</a></h2>
+<h2 id="single-cell-rna-analysis">Single-Cell RNA Analysis<a class="headerlink" href="#single-cell-rna-analysis" title="Permanent link">&para;</a></h2>
 <p>Designed for standard single-sample 3′ or 5′ single-cell transcriptomic profiling and clustering.</p>
 <div class="qs-stepper">
 <div class="qs-step">
@@ -1805,7 +1805,7 @@ gzip<span class="w"> </span>-d<span class="w"> </span>gencode.vM23.primary_assem
 </div>
 </div>
 <hr />
-<h2 id="single-cell-atac-analysis">Single-Cell ATAC Analysis <a id="single-cell-atac-analysis"></a><a class="headerlink" href="#single-cell-atac-analysis" title="Permanent link">&para;</a></h2>
+<h2 id="single-cell-atac-analysis">Single-Cell ATAC Analysis<a class="headerlink" href="#single-cell-atac-analysis" title="Permanent link">&para;</a></h2>
 <p>Designed for single-cell chromatin accessibility analysis, peak calling, and quality control.</p>
 <div class="qs-stepper">
 <div class="qs-step">
@@ -1907,7 +1907,7 @@ gzip<span class="w"> </span>-d<span class="w"> </span>gencode.vM23.primary_assem
 </div>
 </div>
 <hr />
-<h2 id="single-cell-vdj-analysis">Single-Cell V(D)J Analysis <a id="single-cell-vdj-analysis"></a><a class="headerlink" href="#single-cell-vdj-analysis" title="Permanent link">&para;</a></h2>
+<h2 id="single-cell-vdj-analysis">Single-Cell V(D)J Analysis<a class="headerlink" href="#single-cell-vdj-analysis" title="Permanent link">&para;</a></h2>
 <p>Designed for de novo assembly of full-length TCR / BCR immune receptor sequences, annotation, and clonotype identification.</p>
 <div class="doc-callout doc-callout-warn">
 <p><strong>VDJ modes:</strong> Provide <code>--beadstrans</code> to use an RNA cell table for bead mapping and RNA-based filtering; omit it to run standalone (automatically enables <code>keep_all_cells</code>, without RNA cell filtering).</p>
@@ -2053,7 +2053,7 @@ gzip<span class="w"> </span>-d<span class="w"> </span>gencode.vM23.primary_assem
 </div>
 </div>
 <hr />
-<h2 id="integrated-multi-omics-analysis">Integrated Multi-Omics Analysis <a id="integrated-multi-omics-analysis"></a><a class="headerlink" href="#integrated-multi-omics-analysis" title="Permanent link">&para;</a></h2>
+<h2 id="integrated-multi-omics-analysis">Integrated Multi-Omics Analysis<a class="headerlink" href="#integrated-multi-omics-analysis" title="Permanent link">&para;</a></h2>
 <p>Coordinate RNA, ATAC, TCR, and BCR libraries for <strong>one biological sample</strong> from a single CSV configuration (for pooled C6 RNA, see <a href="#c6-multi-sample-analysis">C6 Multiplexed Analysis</a>).</p>
 <div class="admonition note">
 <p class="admonition-title">Scope of integration</p>
@@ -2170,6 +2170,21 @@ Sample_02,BC02;BC03
 <ul>
 <li>Declaring <code>[samples]</code> automatically enables the C6 pipeline (<code>darkreaction</code> defaults to <code>auto</code>), and <code>no_bam</code> defaults to <code>false</code> (set to <code>true</code> here to skip BAM output and save disk space and runtime). Separate multiple barcodes for one sample with <code>;</code>; optional <code>expectcells</code>, <code>forcecells</code>, and <code>minumi</code> columns can override per-sample calling. See <a href="parameter/c6.html">C6 parameters</a>.</li>
 </ul>
+<p><strong>Optional Extension: Joint C6 CRISPR Guide Capture Analysis</strong></p>
+<p>To jointly analyze a C6 CRISPR guide capture library, add a <code>crispr</code> library row under <code>[libraries]</code> and a <code>[crispr]</code> section pointing to your <code>guides.csv</code> reference in <code>sample.config.csv</code>:</p>
+<div class="highlight"><pre><span></span><code>[libraries]
+fastqs,feature_types
+/test/data/c6_pooled_data,rna
+/test/data/c6_crispr_data,crispr
+
+[crispr]
+ref,/test/data/guides.csv
+min_crispr_umi,3
+no_bam,false
+</code></pre></div>
+<ul>
+<li>See <a href="parameter/c6.html#guide-csv-schema">Guide Reference CSV (<code>guides.csv</code>) Schema</a> for column rules, custom <code>pattern</code> syntax, and target gene (<code>target_gene_id</code> / <code>Non-Targeting</code>) formatting, and <a href="parameter/c6.html#crispr-settings">CRISPR Parameters</a> for all <code>[crispr]</code> options.</li>
+</ul>
 </div>
 <div class="qs-step">
 <div class="qs-step-title" id="c6-run">
@@ -2192,26 +2207,11 @@ Sample_02,BC02;BC03
 <li><strong>Physical Library Pooled Matrix</strong>: <code>rna/filtered_feature_bc_matrix/</code> (and <code>.h5</code> / <code>.h5ad</code>) retains global raw counts.</li>
 </ul>
 <p>See <a href="outs/c6.html">C6 Output Details</a> and <a href="io.html#c6-analysis">Reading Results in R / Python</a>.</p>
-<details>
-<summary>Optional Extension: Joint C6 CRISPR Guide Capture Analysis</summary>
-<p>Add a <code>crispr</code> library row under <code>[libraries]</code> and a <code>[crispr]</code> section pointing to your <code>guides.csv</code> reference in <code>sample.config.csv</code>:</p>
-<div class="highlight"><pre><span></span><code>[libraries]
-fastqs,feature_types
-/test/data/c6_pooled_data,rna
-/test/data/c6_crispr_data,crispr
-
-[crispr]
-ref,/test/data/guides.csv
-min_crispr_umi,3
-no_bam,false
-</code></pre></div>
-<p>See <a href="parameter/c6.html#crispr-settings">C6 &amp; CRISPR Parameters</a> for guide CSV schema and options.</p>
-</details>
 </div>
 </div>
 <hr />
-<h2 id="batch-script-generation">Batch Script Generation <a id="batch-script-generation"></a><a class="headerlink" href="#batch-script-generation" title="Permanent link">&para;</a></h2>
-<p>Generate standalone <code>.sh</code> execution scripts for each sample in the <strong>current working directory</strong> from a tab-delimited manifest (for Slurm / SGE scheduling; does not launch jobs automatically).</p>
+<h2 id="batch-script-generation">Batch Script Generation<a class="headerlink" href="#batch-script-generation" title="Permanent link">&para;</a></h2>
+<p>Generate standalone <code>.sh</code> execution scripts for each sample in the <strong>current working directory</strong> from a tab-delimited manifest (for Slurm / SGE scheduling; does not launch jobs automatically; comment lines starting with <code>#</code> are ignored by default).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">RNA Batch Scripts</label><label for="__tabbed_6_2">ATAC Batch Scripts</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2280,7 +2280,7 @@ Sample2 sample2_R1.fq.gz;sample2_R2.fq.gz
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

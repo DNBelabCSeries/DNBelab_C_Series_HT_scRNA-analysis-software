@@ -2011,10 +2011,12 @@ Basic<span class="w"> </span>Settings:
 <span class="w">  </span>--action<span class="w"> </span>&lt;STR&gt;<span class="w">   </span>Operation<span class="w"> </span>type:<span class="w"> </span><span class="s1">'mkgtf'</span><span class="w"> </span><span class="o">(</span>filter<span class="w"> </span>by<span class="w"> </span>gene<span class="w"> </span>types<span class="o">)</span>,<span class="w"> </span><span class="s1">'stats'</span><span class="w"> </span><span class="o">(</span>count<span class="w"> </span>statistics<span class="o">)</span>,<span class="w"> </span><span class="s1">'check'</span><span class="w"> </span><span class="o">(</span>validate
 <span class="w">                   </span>format<span class="o">)</span><span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>mkgtf<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span>stats<span class="sb">`</span><span class="o">)</span>.
 <span class="w">  </span>--ingtf<span class="w"> </span>&lt;FILE&gt;<span class="w">   </span>Path<span class="w"> </span>to<span class="w"> </span>input<span class="w"> </span>GTF<span class="w"> </span>annotation<span class="w"> </span>file<span class="w"> </span><span class="o">(</span>required<span class="o">)</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span>genes.gtf<span class="sb">`</span><span class="o">)</span>.
-<span class="w">  </span>--output<span class="w"> </span>&lt;FILE&gt;<span class="w">  </span>Path<span class="w"> </span>to<span class="w"> </span>output<span class="w"> </span>file<span class="w"> </span><span class="o">(</span>required<span class="w"> </span>unless<span class="w"> </span>--action<span class="w"> </span>stats<span class="o">)</span>.<span class="w"> </span>If<span class="w"> </span>omitted<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"stats"</span>,<span class="w"> </span>statistics<span class="w"> </span>are
-<span class="w">                   </span>printed<span class="w"> </span>to<span class="w"> </span>stdout.
+<span class="w">  </span>--output<span class="w"> </span>&lt;FILE&gt;<span class="w">  </span>Path<span class="w"> </span>to<span class="w"> </span>output<span class="w"> </span>file<span class="w"> </span><span class="o">(</span>required<span class="w"> </span><span class="k">for</span><span class="w"> </span>--action<span class="w"> </span>mkgtf<span class="p">;</span><span class="w"> </span>optional<span class="w"> </span><span class="k">for</span><span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>and<span class="w"> </span>--action<span class="w"> </span>stats<span class="o">)</span>.<span class="w"> </span>If
+<span class="w">                   </span>omitted<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"check"</span>,<span class="w"> </span>validates<span class="w"> </span>without<span class="w"> </span>writing<span class="p">;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span>omitted<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"stats"</span>,<span class="w"> </span>prints<span class="w"> </span>to<span class="w"> </span>stdout.
 
 Analysis<span class="w"> </span>Settings:
+<span class="w">  </span>--fasta<span class="w"> </span>&lt;FILE&gt;<span class="w">   </span>Optional<span class="w"> </span>reference<span class="w"> </span>FASTA<span class="w"> </span><span class="o">(</span>plain<span class="w"> </span>or<span class="w"> </span>.gz<span class="o">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>contig<span class="w"> </span>names<span class="w"> </span>and<span class="w"> </span>coordinate
+<span class="w">                   </span>bounds.
 <span class="w">  </span>--include<span class="w"> </span>&lt;STR&gt;<span class="w">  </span>Comma-separated<span class="w"> </span>list<span class="w"> </span>of<span class="w"> </span>gene<span class="w"> </span>types<span class="w"> </span>to<span class="w"> </span>include.<span class="w"> </span>Supports<span class="w"> </span>wildcards<span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="s1">'IG_*'</span><span class="w"> </span>will<span class="w"> </span>match
 <span class="w">                   </span><span class="s1">'IG_V_gene'</span>,<span class="w"> </span><span class="s1">'IG_C_gene'</span><span class="o">)</span>.<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>protein_coding,lncRNA,lincRNA,antisense,IG_*,TR_*<span class="o">]</span>.
 <span class="w">  </span>--type<span class="w"> </span>&lt;STR&gt;<span class="w">     </span>Attribute<span class="w"> </span>name<span class="w"> </span><span class="k">for</span><span class="w"> </span>gene<span class="w"> </span><span class="nb">type</span><span class="w"> </span>classification<span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span>gene_biotype,<span class="w"> </span>gene_type<span class="o">)</span>.
@@ -2023,7 +2025,8 @@ Analysis<span class="w"> </span>Settings:
 Usage<span class="w"> </span>Examples:
 <span class="w">  </span>Statistics:<span class="w">   </span>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>stats<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf
 <span class="w">  </span>Filtering:<span class="w">    </span>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span>--output<span class="w"> </span>filtered.gtf<span class="w"> </span>--include<span class="w"> </span><span class="s1">'protein_coding,lncRNA'</span>
-<span class="w">  </span>Validation:<span class="w">   </span>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span>--output<span class="w"> </span>corrected.gtf
+<span class="w">  </span>Check<span class="w"> </span>only:<span class="w">   </span>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="o">[</span>--fasta<span class="w"> </span>genome.fa<span class="o">]</span>
+<span class="w">  </span>Repair:<span class="w">       </span>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span>--output<span class="w"> </span>corrected.gtf
 </code></pre></div>
 </details>
 <h3 id="parameter-reference-tables">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables" title="Permanent link">&para;</a></h3>
@@ -2047,13 +2050,19 @@ Usage<span class="w"> </span>Examples:
 <td style="text-align: left;"><code>--output</code></td>
 <td style="text-align: left;">File path</td>
 <td style="text-align: left;">Conditional</td>
-<td style="text-align: left;">Path to output file (required for <code>mkgtf</code> and <code>check</code>; prints to stdout for <code>stats</code>)</td>
+<td style="text-align: left;">Path to output file (required for <code>mkgtf</code>; optional for <code>check</code> and <code>stats</code> — omitting <code>--output</code> runs <code>check</code> in validate-only mode or prints <code>stats</code> to stdout)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--action</code></td>
 <td style="text-align: left;">Choice</td>
 <td style="text-align: left;"><code>mkgtf</code></td>
-<td style="text-align: left;">Operation mode: <code>mkgtf</code> (filter by type), <code>stats</code> (count distribution), <code>check</code> (validate &amp; fix)</td>
+<td style="text-align: left;">Operation mode: <code>mkgtf</code> (filter by type), <code>stats</code> (count distribution), <code>check</code> (validate &amp; optional repair)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--fasta</code></td>
+<td style="text-align: left;">File path</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Supported only with <code>--action check</code>; optional reference FASTA (plain or <code>.gz</code>) to verify contig names and coordinate bounds</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--include</code></td>
@@ -2094,8 +2103,12 @@ Usage<span class="w"> </span>Examples:
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>stats<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf
 </code></pre></div>
 <h4 id="3-validation-repair-mode-action-check">3. Validation &amp; Repair Mode (<code>--action check</code>)<a class="headerlink" href="#3-validation-repair-mode-action-check" title="Permanent link">&para;</a></h4>
-<p>Validates GTF integrity and automatically reconstructs missing parent features (e.g., inferring missing <code>gene</code> rows from existing <code>transcript</code> entries):</p>
-<div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>--ingtf<span class="w"> </span>raw_genes.gtf<span class="w"> </span>--output<span class="w"> </span>corrected.gtf
+<p>Validates GTF integrity; omitting <code>--output</code> runs <strong>check-only validation</strong> (optionally with <code>--fasta</code> to check contig names and coordinate bounds without writing a file), while specifying <code>--output</code> automatically reconstructs missing parent features (e.g., inferring missing <code>gene</code> rows from existing <code>transcript</code> entries):</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Check-only validation (with optional FASTA consistency check)</span>
+dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>--ingtf<span class="w"> </span>raw_genes.gtf<span class="w"> </span>--fasta<span class="w"> </span>genome.fa
+
+<span class="c1"># Validate and write repaired GTF</span>
+dnbc4tools<span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span>--action<span class="w"> </span>check<span class="w"> </span>--ingtf<span class="w"> </span>raw_genes.gtf<span class="w"> </span>--output<span class="w"> </span>corrected.gtf
 </code></pre></div>
 <hr />
 <h2 id="bam-to-fastq-bam2fastq">BAM to FASTQ (bam2fastq) <a id="bam-转-fastq-bam2fastq"></a><a class="headerlink" href="#bam-to-fastq-bam2fastq" title="Permanent link">&para;</a></h2>
@@ -2622,7 +2635,7 @@ library-pair-check<span class="w"> </span>--input<span class="w"> </span>/data/p
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

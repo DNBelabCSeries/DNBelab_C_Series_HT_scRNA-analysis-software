@@ -1895,20 +1895,20 @@
 <tr>
 <td style="text-align: center;"><strong>02</strong></td>
 <td style="text-align: left;"><strong>条形码识别与样本分配</strong></td>
-<td style="text-align: left;">从 Oligo 提取 Sample Barcode 并基于白名单严格纠错匹配</td>
-<td style="text-align: left;">Oligo Reads ➔ 样本分配表、Unassigned 追踪</td>
+<td style="text-align: left;">从 cDNA 逻辑 R1 提取并纠错 Cell / Sample Barcode，按配置映射分样</td>
+<td style="text-align: left;">混合 cDNA 读段 + 样本映射 ➔ 液滴样本归属（见 <code>singlecell.csv.gz</code>）、条形码分配统计（<code>barcode_assignment_metrics.json</code>）</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>03</strong></td>
 <td style="text-align: left;"><strong>转录本比对与微珠聚合</strong></td>
-<td style="text-align: left;">STAR 比对注释；基于相似度关联聚合同细胞微珠；全局高占用过滤</td>
-<td style="text-align: left;">cDNA Reads ➔ 比对 BAM、Bead 聚合标签</td>
+<td style="text-align: left;">STAR 比对注释；结合 Oligo 微珠连接与 RNA UMI ≥ 100 白名单聚合同细胞微珠</td>
+<td style="text-align: left;">cDNA + Oligo ➔ 比对 BAM、Bead 聚合标签</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>04</strong></td>
 <td style="text-align: left;"><strong>逐样本独立细胞识别</strong></td>
-<td style="text-align: left;">各样本完全隔离独立执行 EmptyDrops；自适应阈值保护</td>
-<td style="text-align: left;">样本液滴集合 ➔ 各样本真实有效细胞集</td>
+<td style="text-align: left;">各样本独立执行 EmptyDrops；随后全实验统一执行高占用过滤（<code>high_occupancy_filter</code>）</td>
+<td style="text-align: left;">样本液滴集合 ➔ 过滤后各样本真实有效细胞集</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>05</strong></td>
@@ -1936,29 +1936,28 @@
 <div class="c6-step-item">
 <h3 id="sample-barcode-assignment">第二步：条形码识别与样本分配 (Sample Barcode Assignment) <a id="step-2"></a><a class="headerlink" href="#sample-barcode-assignment" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>条形码匹配</strong>：从 Oligo reads 中提取 Sample Barcode 序列，基于内置白名单执行纠错匹配。</li>
-<li><strong>灵活映射</strong>：将每一个液滴分配到对应的生物学样本；支持单一条形码（如 <code>BC01</code>）或同一生物学样本分配多个条形码（如 <code>BC02;BC03</code>）。</li>
-<li><strong>未分配追踪</strong>：未识别 Sample Barcode 的读段计入 Unassigned 统计，用于查看未分配读段数量。</li>
+<li><strong>条形码匹配</strong>：从 <strong>cDNA 逻辑 R1</strong>（默认物理 R2）提取并纠错 Cell Barcode 与 Sample/Probe Barcode（<code>c4_barcode_correction</code>），并按 <code>[samples]</code> 中的 <code>probe_barcode_ids</code> 与 <code>sample_id</code> 对应关系分样。支持内置条形码 ID 和自定义条形码序列（Oligo 文库仅携带配对微珠条形码，用于后续同液滴微珠合并）。</li>
+<li><strong>灵活映射</strong>：一个生物学样本可对应一个条形码（如 <code>BC01</code>）或多个条形码（如 <code>BC02;BC03</code>）。</li>
+<li><strong>未分配读段</strong>：未能明确归属到配置样本的读段归为 Unassigned。启用 RNA BAM 输出时，未分配的比对记录写入 <code>unassigned_alignments.bam</code>。</li>
 </ul>
 <div class="c6-step-meta">
 <p><span class="c6-step-meta-label">核心机制</span>
-  <span class="c6-step-pill">白名单纠错</span>
+  <span class="c6-step-pill">样本条形码识别</span>
   <span class="c6-step-pill">多 Barcode 聚合</span>
-  <span class="c6-step-pill">Unassigned 追踪</span></p>
+  <span class="c6-step-pill">未分配读段</span></p>
 </div>
 </div>
 <div class="c6-step-item">
 <h3 id="bead-aggregation">第三步：转录本比对与微珠聚合 (Bead Aggregation) <a id="step-3"></a><a class="headerlink" href="#bead-aggregation" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>高质量比对</strong>：使用优化配置的 STAR 流程对 cDNA 进行参考基因组比对与基因功能区注释。</li>
-<li><strong>跨微珠聚合</strong>：基于 Bead 序列的相似性评分算法，将同一物理细胞被捕获到的微珠关联聚合，并在合并标签中保留 Sample Barcode 后缀。</li>
-<li><strong>实验级高占用过滤</strong>：默认启用 <code>high_occupancy_filter=true</code>，在整个实验全局尺度剔除高占用异常液滴，保障下游各样本细胞纯度。</li>
+<li><strong>跨微珠聚合</strong>：<code>c6_similarity</code> 结合 <strong>Oligo 配对连接信息</strong> 与 <strong>RNA UMI ≥ 100</strong> 目标微珠白名单，基于相似性评分将同一物理细胞内的微珠关联聚合，并在合并标签中保留 Sample Barcode 后缀。</li>
 </ul>
 <div class="c6-step-meta">
 <p><span class="c6-step-meta-label">核心机制</span>
   <span class="c6-step-pill">STAR 基因组比对</span>
-  <span class="c6-step-pill">Bead 相似度聚合</span>
-  <span class="c6-step-pill">全局高占用过滤</span></p>
+  <span class="c6-step-pill">Oligo 微珠连接</span>
+  <span class="c6-step-pill">Bead 相似度聚合</span></p>
 </div>
 </div>
 <div class="c6-step-item">
@@ -1966,12 +1965,14 @@
 <ul>
 <li><strong>独立细胞识别</strong>：分配至各样本的液滴<strong>相互独立执行细胞识别</strong>，按各样本数据分别确定细胞集合。</li>
 <li><strong>智能截断与保护</strong>：自动估计模式使用 EmptyDrops 进行细胞识别；3.2 为自动估计细胞数增加上下限约束。</li>
+<li><strong>实验级高占用过滤</strong>：逐样本初步识别后，默认启用 <code>high_occupancy_filter=true</code>，汇总全部样本已调用细胞计算 bead 占用并统一剔除高占用异常液滴，保障下游细胞纯度。</li>
 <li><strong>同 UMI 冲突纠错</strong>：同一细胞内比对到多个基因的歧义 UMI 依据 read 计数进行冲突裁决；无法唯一归属的 UMI 不计入表达量。</li>
 </ul>
 <div class="c6-step-meta">
 <p><span class="c6-step-meta-label">核心机制</span>
   <span class="c6-step-pill">样本隔离判定</span>
   <span class="c6-step-pill">EmptyDrops 自适应保护</span>
+  <span class="c6-step-pill">全局高占用过滤</span>
   <span class="c6-step-pill">UMI 冲突纠错</span></p>
 </div>
 </div>
@@ -2007,7 +2008,7 @@
 <tr>
 <td style="text-align: left;"><code>[rna]</code></td>
 <td style="text-align: left;">全局转录组与实验级设置</td>
-<td style="text-align: left;"><code>genomeDir</code>, <code>chemistry,scRNAC6</code>, <code>darkreaction,auto</code>, <code>no_bam</code></td>
+<td style="text-align: left;"><code>genomeDir</code>（必填）；<code>chemistry</code>（默认 <code>scRNAC6</code>）、<code>darkreaction</code>（默认 <code>auto</code>）、<code>no_bam</code>（默认 <code>false</code>）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[libraries]</code></td>
@@ -2024,8 +2025,7 @@
 <h3 id="_6">最小可用配置示例<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>[rna]
 genomeDir,/database/scRNA/Homo_sapiens
-chemistry,scRNAC6
-darkreaction,auto
+no_bam,true
 
 [libraries]
 fastqs,feature_types
@@ -2037,7 +2037,7 @@ Sample_1,BC01
 Sample_2,BC02;BC03
 </code></pre></div>
 <blockquote>
-<p><strong>可选 BAM 输出设置</strong>：本示例保留默认的 <code>[rna] no_bam,false</code>，生成逐样本 BAM、未分配 BAM 和 Oligo BAM 及其适用的索引。若需节省存储空间，可在 <code>[rna]</code> 中添加 <code>no_bam,true</code>；此时不生成 BAM 文件及其索引。</p>
+<p><strong>BAM 输出</strong>：本示例将 <code>no_bam</code> 设为 <code>true</code>，跳过逐样本 BAM、未分配 BAM、Oligo BAM 及其索引。省去 BAM 写出及索引构建可大幅缩短分析耗时，并降低 BAM 输出阶段的内存开销。</p>
 <p><strong>提示</strong>：若同一样本分配了多个条形码，使用分号 <code>;</code> 分隔（如 <code>BC02;BC03</code>）。详细参数规范请参阅 <a href="../parameter/c6.html">C6 参数说明</a>。</p>
 </blockquote>
 <hr />
@@ -2055,7 +2055,6 @@ Sample_2,BC02;BC03
 <p>C6 运行前快速核对清单</p>
 </div>
 <ul>
-<li><strong>分析化学类型声明</strong>：CSV 的 <code>[rna]</code> 区块中已正确配置 <code>chemistry,scRNAC6</code>。</li>
 <li><strong>共享测序数据路径</strong>：<code>[libraries]</code> 中的 <code>fastqs</code> 路径有效，包含配对的 <code>cDNA/</code> 与 <code>oligo/</code> 子目录及 FASTQ 文件。</li>
 <li><strong>样本与 Barcode 映射</strong>：<code>[samples]</code> 中的 <code>sample_id</code> 无重名，且 <code>probe_barcode_ids</code> 对应建库使用的 Sample Barcode（如 <code>BC01</code> 或 <code>BC02;BC03</code>）。</li>
 <li><strong>参考基因组索引完整</strong>：<code>genomeDir</code> 指向完整有效的 STAR 参考数据库目录。</li>
@@ -2112,9 +2111,6 @@ oligo<span class="w"> </span>Read2<span class="w">  </span><span class="p">|</sp
 <span class="m">2026</span>-11-02<span class="w"> </span><span class="m">19</span>:04:24<span class="w"> </span>Performing<span class="w"> </span>per-sample<span class="w"> </span>dimensionality<span class="w"> </span>reduction<span class="w"> </span>and<span class="w"> </span>clustering<span class="w"> </span>analysis...
 ...done
 
-<span class="m">2026</span>-11-02<span class="w"> </span><span class="m">19</span>:05:12<span class="w"> </span>Performing<span class="w"> </span>mixed-species<span class="w"> </span>classification<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s2">"mouselars2_and_macaca"</span>...
-...done
-
 <span class="m">2026</span>-11-02<span class="w"> </span><span class="m">19</span>:05:13<span class="w"> </span>Generating<span class="w"> </span>multi<span class="w"> </span>sample<span class="w"> </span>assignment<span class="w"> </span>outputs...
 ...done
 ✔<span class="w"> </span>Prepared<span class="w"> </span>RNA<span class="w"> </span>summary<span class="w"> </span><span class="nv">metrics</span>
@@ -2138,7 +2134,9 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
 ├── &lt;name&gt;_multi_report.html              # 批次多样本汇总报告
 └── rna/
     ├── raw_feature_bc_matrix/            # 全局未过滤表达矩阵 (MEX)
+    ├── raw_feature_bc_matrix.h5          # 全局未过滤表达矩阵 (HDF5)
     ├── filtered_feature_bc_matrix/       # 全局有效细胞表达矩阵 (MEX)
+    ├── filtered_feature_bc_matrix.h5     # 全局有效细胞表达矩阵 (HDF5)
     ├── filtered_feature_bc_matrix.h5ad   # 全局有效细胞表达矩阵 (H5AD，无跨样本聚类)
     ├── singlecell.csv.gz                 # 全局液滴明细表 (含样本归属与微珠聚合关系)
     ├── metrics_summary.xls               # 全局实验汇总指标
@@ -2146,7 +2144,11 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
     │   ├── per_sample_metrics.csv        # 各样本生信指标对照表
     │   └── barcode_assignment_metrics.json # Sample Barcode 识别与分配统计
     └── per_sample_outs/&lt;sample&gt;/         # 【各样本结果输出目录】
-        ├── filtered_feature_bc_matrix/   # 该样本有效细胞表达矩阵
+        ├── raw_feature_bc_matrix/        # 该样本未过滤表达矩阵 (MEX)
+        ├── raw_feature_bc_matrix.h5      # 该样本未过滤表达矩阵 (HDF5)
+        ├── filtered_feature_bc_matrix/   # 该样本有效细胞表达矩阵 (MEX)
+        ├── filtered_feature_bc_matrix.h5 # 该样本有效细胞表达矩阵 (HDF5)
+        ├── filtered_feature_bc_matrix.h5ad # 该样本有效细胞表达矩阵 (H5AD)
         ├── &lt;sample&gt;_scRNA_report.html    # 该样本交互式 HTML 报告
         ├── metrics_summary.xls           # 该样本质控指标表
         └── analysis/                     # 该样本聚类、降维与 Marker 基因
@@ -2170,7 +2172,7 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
 </tr>
 <tr>
 <td style="text-align: left;"><code>rna/filtered_feature_bc_matrix.*</code></td>
-<td style="text-align: left;">全局合并表达矩阵，汇集全部样本有效细胞计数，方便导入下游批次校正工具</td>
+<td style="text-align: left;">全局合并表达矩阵（MEX / H5 / H5AD），汇集全部样本有效细胞计数，方便导入下游批次校正工具</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>rna/singlecell.csv.gz</code></td>
@@ -2182,14 +2184,23 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
 <p><strong>详细输出说明</strong>：请参阅 <a href="../outs/c6.html">C6 输出说明</a> 了解各项指标与交付文件的完整解读。</p>
 </blockquote>
 <hr />
-<h2 id="c6-crispr">C6 CRISPR 扰动捕获与分析（可选） <a id="c6-crispr"></a><a class="headerlink" href="#c6-crispr" title="Permanent link">&para;</a></h2>
-<p>当在 <code>[libraries]</code> 中同时配置 <code>rna</code> 与 <code>crispr</code> 并提供 <code>[crispr]</code> 分段时，流程会在 C6 RNA 完成样本拆分与细胞识别后自动调度 CRISPR 扰动分析：</p>
+<h2 id="c6-crispr">C6 CRISPR 扰动捕获与分析（可选）<a class="headerlink" href="#c6-crispr" title="Permanent link">&para;</a></h2>
+<p><strong>启用条件</strong>　在 <code>[libraries]</code> 中同时配置 <code>rna</code> 和 <code>crispr</code> 文库，并在 <code>[crispr]</code> 中通过 <code>ref</code> 指定 Guide 参考表。C6 RNA 完成样本拆分和细胞识别后，流程自动运行 CRISPR 分析。</p>
+<p><strong>分析流程</strong></p>
 <ol>
-<li><strong>共享 QC 与纠错</strong>：复用 C6 cDNA 读段结构与暗反应自动检测，并基于 CRISPR 自身条形码频数完成分段白名单纠错。</li>
-<li><strong>Guide 匹配与 UMI 去重</strong>：按参考表 <code>pattern</code>（默认 <code>(BC)GTTTTAGAGCTAGAAATAGC</code>，支持变长与前后侧翼锚点）捕获并执行 Hamming-1 先验纠错，随后映射到 RNA 细胞轴并按细胞/Pool 精确去重。</li>
-<li><strong>Protospacer Calling</strong>：逐样本、逐 guide 对 <code>log10(1 + UMI)</code> 分布拟合共享方差双高斯模型（GMM），并结合 <code>min_crispr_umi</code>（默认 <code>3</code>）判定阳性细胞。</li>
-<li><strong>扰动效应统计</strong>：以 <code>Non-Targeting</code> 为对照，采用 sSeq 条件负二项精确检验与靶基因 Bootstrap 重抽样评估敲低效应，交付独立 <code>outs/crispr/</code> 矩阵、扰动结果表及 <code>crispr_report.html</code>（并集成至 Multi 总报告）。</li>
+<li><strong>生成 Guide 计数</strong>。对 CRISPR 读段进行质控和条形码校正，匹配参考表中的 Guide，并将读段关联到对应样本的 RNA 细胞。UMI 去重后生成 Guide × 细胞计数矩阵。</li>
+<li><strong>判定 Guide 阳性细胞（Protospacer Calling）</strong>。按样本和 Guide 对 <code>log10(1 + UMI)</code> 拟合共享方差的双组分高斯混合模型。阳性细胞需归入高均值组分，并达到最低 UMI 数 <code>min_crispr_umi</code>（默认 3）。</li>
+<li><strong>评估扰动对表达的影响</strong>。参考表提供靶基因注释和 <code>Non-Targeting</code> 对照时，比较扰动组与对照组的表达，并评估靶基因敲低效果。缺少任一条件时，流程仍交付 Guide 计数和阳性判定结果。</li>
 </ol>
+<p><strong>结果位置</strong></p>
+<ul>
+<li><code>outs/crispr/crispr_report.html</code> 提供独立的 CRISPR 质控与分析报告。</li>
+<li><code>outs/crispr/samples/&lt;sample&gt;/</code> 包含逐样本 Guide 矩阵和阳性判定表。过滤后的 Guide 矩阵与该样本的 RNA 过滤细胞轴对齐，保留 Guide 计数为零的 RNA 细胞。</li>
+<li>执行了扰动效应分析的样本，其结果位于样本目录下的 <code>perturbation_analysis/</code>。</li>
+</ul>
+<blockquote>
+<p><strong>详细配置与输出说明</strong>：请参阅 <a href="../parameter/c6.html#crispr-parameters">CRISPR 参数说明</a> 配置 Guide 参考表，并查阅 <a href="../outs/c6.html">C6 输出说明</a> 了解交付文件。</p>
+</blockquote>
 
 
 
@@ -2225,7 +2236,7 @@ Analysis<span class="w"> </span>finished<span class="w"> </span>successfully!
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

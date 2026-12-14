@@ -16,7 +16,8 @@ Before launching large-scale production analyses, verify the following prerequis
 ### 2. Preflight Snapshot & Run Locking
 At startup, the pipeline executes strict preflight checks before any heavy computation:
 * **Preflight Snapshot (`logs/preflight.json`)**: Records resolved execution parameters including thread count (`Threads`), requested execution steps (`Steps`), reference genome directory (`Reference`), library chemistry protocol (`Chemistry`), and the memory budget (`resource_budget`, detailing available system RAM and configured ceilings);
-* **Exclusive Run Lock (`logs/run.lock`)**: An exclusive filesystem lock file is established under the log directory during execution to prevent concurrent write collisions on the same output directory. If a run is terminated abnormally by external signals (e.g. `kill -9`), confirm the previous process is dead before removing the lock or retrying.
+* **Exclusive Run Lock (`logs/run.lock`)**: A single-file atomic exclusive lock (`run.lock`) is established under the log directory during execution to prevent concurrent write collisions on the same output directory. If a run is terminated abnormally by external signals (e.g., `kill -9`), confirm the previous process has exited and use `--force-unlock` to recover safely;
+* **Run-Directory Temp Isolation & Automatic HDF5 Lock Fallback**: All runtime temporary directories are isolated inside `<outdir>/<name>/logs/` rather than leaking into system `/tmp`. For `rna`, `atac`, and `crispr` pipelines, `dnbc4tools` automatically detects HDF5 file-locking failures on shared/network filesystems (such as NFS, Lustre, or GPFS) at startup and falls back gracefully without requiring manual `HDF5_USE_FILE_LOCKING=FALSE`.
 
 !!! tip "Batch Script Generation vs. Execution"
     - Commands such as `dnbc4tools rna multi` and `atac multi` only generate `.sh` batch shell scripts in the working directory; **they do not create analysis logs by themselves**;

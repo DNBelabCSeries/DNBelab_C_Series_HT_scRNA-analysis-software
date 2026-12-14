@@ -1778,9 +1778,8 @@
 <p>C6 配置文件包含三个核心分段：<code>[rna]</code>（全局 RNA 与实验级参数）、<code>[libraries]</code>（测序文库路径）以及 <code>[samples]</code>（样本与 Sample Barcode 对应表）。</p>
 <h3 id="minimal-configuration">最小可用配置示例 <a id="_3"></a><a class="headerlink" href="#minimal-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>[rna]
-genomeDir,/database/scRNA/Human
-chemistry,scRNAC6
-darkreaction,auto
+genomeDir,/database/scRNA/Homo_sapiens
+no_bam,true
 
 [libraries]
 fastqs,feature_types
@@ -1788,11 +1787,11 @@ fastqs,feature_types
 
 [samples]
 sample_id,probe_barcode_ids
-S1,BC01
-S2,BC02;BC03
+Sample_1,BC01
+Sample_2,BC02;BC03
 </code></pre></div>
 <blockquote>
-<p><strong>可选 BAM 输出设置</strong>：本示例保留默认的 <code>[rna] no_bam,false</code>，生成逐样本 BAM、未分配 BAM 和 Oligo BAM 及其适用的索引。若需节省存储空间，可在 <code>[rna]</code> 中添加 <code>no_bam,true</code>；此时不生成 BAM 文件及其索引。</p>
+<p><strong>BAM 输出</strong>　本例在 <code>[rna]</code> 中设置 <code>no_bam,true</code>，跳过 RNA 和 Oligo 的 BAM 文件及索引。如需生成这些文件，可删除该行。</p>
 </blockquote>
 <hr />
 <h2 id="libraries-specification"><code>[libraries]</code> 文库路径配置 <a id="libraries-配置规范"></a> <a id="libraries"></a><a class="headerlink" href="#libraries-specification" title="Permanent link">&para;</a></h2>
@@ -1912,7 +1911,7 @@ Sample_B,BC02;BC03,5000,,1000
 <tr>
 <td style="text-align: left;"><code>no_bam</code></td>
 <td style="text-align: left;"><code>false</code></td>
-<td style="text-align: left;">设为 <code>true</code> 时跳过所有 BAM 生成（包括逐样本 BAM、未分配 BAM 和 Oligo BAM），减少 BAM 写入所需的存储空间和运行时间</td>
+<td style="text-align: left;">设为 <code>true</code> 时跳过 RNA 模块的 BAM 输出（包括逐样本 BAM、未分配 BAM 和 Oligo BAM），减少 BAM 写入所需的存储空间和运行时间</td>
 </tr>
 </tbody>
 </table>
@@ -2020,7 +2019,7 @@ no_bam,false
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

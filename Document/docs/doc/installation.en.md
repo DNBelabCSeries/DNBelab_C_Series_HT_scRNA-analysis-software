@@ -2,7 +2,7 @@
 
 This guide describes the system requirements, software download, installation procedure, and verification steps for the DNBelab C Series™ HT Single-Cell Analysis Software (dnbc4tools).
 
-## System Requirements <a id="system-requirements"></a>
+## System Requirements {#system-requirements}
 
 dnbc4tools requires the following system and hardware environment:
 
@@ -16,7 +16,7 @@ dnbc4tools requires the following system and hardware environment:
 
 ---
 
-## Software Download <a id="software-download"></a>
+## Software Download {#software-download}
 
 ### dnbc4tools 3.2
 

@@ -4,7 +4,7 @@
 
 Single-Cell Multi-Omics Integrated Analysis Output Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 The multi-omics workflow coordinates RNA, ATAC, and V(D)J analysis from one configuration file and organizes their outputs by modality. The combined HTML report presents QC metrics and analysis results from the enabled modalities. ATAC is analyzed independently and summarized; RNA and V(D)J support cell association analysis. A combined report does not itself perform joint dimensionality reduction or clustering across modalities.
 
@@ -24,7 +24,7 @@ The table below summarizes the key deliverables of multi-omics analysis, file fo
 
 ---
 
-## Output Directory Structure <a id="output-directory-structure"></a>
+## Output Directory Structure {#output-directory-structure}
 
 Upon completion, results are archived under `<outdir>/<sample>/outs/`:
 
@@ -62,7 +62,7 @@ Upon completion, results are archived under `<outdir>/<sample>/outs/`:
 
 ---
 
-## Detailed File Description <a id="detailed-file-description"></a>
+## Detailed File Description {#detailed-file-description}
 
 ### 1. Combined Multi-Omics Report (`outs/<sample>_multi_report.html`) {#1-integrated-multi-omics-report-outssample_multi_reporthtml}
 
@@ -92,7 +92,7 @@ Records execution runtime and completion status per modality:
 
 ---
 
-## Web Report Interpretation <a id="web-report-interpretation"></a>
+## Web Report Interpretation {#web-report-interpretation}
 
 **Overview**: The integrated multi-omics HTML report features a two-tier navigation architecture, decoupling overall summary metrics from modality-specific cell QC and physical library statistics.
 

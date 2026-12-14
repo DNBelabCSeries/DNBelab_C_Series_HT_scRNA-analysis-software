@@ -402,18 +402,20 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "chrM",
-  "genome": "/database/scRNA/Homo_sapiens/fasta/genome.fa",
-  "genomeDir": "/database/scRNA/Homo_sapiens/star",
-  "gtf": "/database/scRNA/Homo_sapiens/genes/genes.gtf",
+  "species": "Homo_sapiens",
   "input_fasta_files": [
     "genome.fa"
   ],
   "input_gtf_files": [
     "genes.gtf"
   ],
-  "mtgenes": "/database/scRNA/Homo_sapiens/star/mtgene.list",
-  "species": "Homo_sapiens",
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "genomeDir": "star",
+  "chrmt": "chrM",
+  "mtgenes": "star/mtgene.list",
   "version": "3.2"
 }
 ```
@@ -422,10 +424,7 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "human_chrM,mouse_chrM",
-  "genome": "/database/scRNA/human_and_mouse/fasta/genome.fa",
-  "genomeDir": "/database/scRNA/human_and_mouse/star",
-  "gtf": "/database/scRNA/human_and_mouse/genes/genes.gtf",
+  "species": "human_and_mouse",
   "input_fasta_files": [
     "human.fa",
     "mouse.fa"
@@ -434,8 +433,13 @@ genomeDir/
     "human.gtf",
     "mouse.gtf"
   ],
-  "mtgenes": "/database/scRNA/human_and_mouse/star/mtgene.list",
-  "species": "human_and_mouse",
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "genomeDir": "star",
+  "chrmt": "human_chrM,mouse_chrM",
+  "mtgenes": "star/mtgene.list",
   "version": "3.2"
 }
 ```

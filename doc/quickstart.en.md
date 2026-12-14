@@ -47,7 +47,7 @@ Click a card below to jump directly to the corresponding workflow:
 
 ---
 
-## Prerequisites <a id="prerequisites"></a>
+## Prerequisites {#prerequisites}
 
 <div class="doc-callout doc-callout-info" markdown="block">
 <strong>Before you begin:</strong>
@@ -71,7 +71,7 @@ When using directory-based input via `--fastqs <dir>`, the pipeline automaticall
 
 ---
 
-## Single-Cell RNA Analysis <a id="single-cell-rna-analysis"></a>
+## Single-Cell RNA Analysis {#single-cell-rna-analysis}
 
 Designed for standard single-sample 3′ or 5′ single-cell transcriptomic profiling and clustering.
 
@@ -190,7 +190,7 @@ See [scRNA Output Details](outs/scRNA.en.md) and [Reading Results in R / Python]
 
 ---
 
-## Single-Cell ATAC Analysis <a id="single-cell-atac-analysis"></a>
+## Single-Cell ATAC Analysis {#single-cell-atac-analysis}
 
 Designed for single-cell chromatin accessibility analysis, peak calling, and quality control.
 
@@ -302,7 +302,7 @@ See [scATAC Output Details](outs/scATAC.en.md) and [Reading Results in R / Pytho
 
 ---
 
-## Single-Cell V(D)J Analysis <a id="single-cell-vdj-analysis"></a>
+## Single-Cell V(D)J Analysis {#single-cell-vdj-analysis}
 
 Designed for de novo assembly of full-length TCR / BCR immune receptor sequences, annotation, and clonotype identification.
 
@@ -451,7 +451,7 @@ See [scVDJ Output Details](outs/scVDJ.en.md) and [Reading Results in R / Python]
 
 ---
 
-## Integrated Multi-Omics Analysis <a id="integrated-multi-omics-analysis"></a>
+## Integrated Multi-Omics Analysis {#integrated-multi-omics-analysis}
 
 Coordinate RNA, ATAC, TCR, and BCR libraries for **one biological sample** from a single CSV configuration (for pooled C6 RNA, see [C6 Multiplexed Analysis](#c6-multi-sample-analysis)).
 
@@ -583,6 +583,24 @@ Sample_02,BC02;BC03
 
 * Declaring `[samples]` automatically enables the C6 pipeline (`darkreaction` defaults to `auto`), and `no_bam` defaults to `false` (set to `true` here to skip BAM output and save disk space and runtime). Separate multiple barcodes for one sample with `;`; optional `expectcells`, `forcecells`, and `minumi` columns can override per-sample calling. See [C6 parameters](parameter/c6.en.md).
 
+**Optional Extension: Joint C6 CRISPR Guide Capture Analysis**
+
+To jointly analyze a C6 CRISPR guide capture library, add a `crispr` library row under `[libraries]` and a `[crispr]` section pointing to your `guides.csv` reference in `sample.config.csv`:
+
+```csv
+[libraries]
+fastqs,feature_types
+/test/data/c6_pooled_data,rna
+/test/data/c6_crispr_data,crispr
+
+[crispr]
+ref,/test/data/guides.csv
+min_crispr_umi,3
+no_bam,false
+```
+
+* See [Guide Reference CSV (`guides.csv`) Schema](parameter/c6.en.md#guide-csv-schema) for column rules, custom `pattern` syntax, and target gene (`target_gene_id` / `Non-Targeting`) formatting, and [CRISPR Parameters](parameter/c6.en.md#crispr-settings) for all `[crispr]` options.
+
 </div>
 <div class="qs-step" markdown="block">
 
@@ -608,35 +626,14 @@ Upon completion, results are stored in `./test_c6/outs/`:
 
 See [C6 Output Details](outs/c6.en.md) and [Reading Results in R / Python](io.en.md#c6-analysis).
 
-<details markdown="block">
-<summary>Optional Extension: Joint C6 CRISPR Guide Capture Analysis</summary>
-
-Add a `crispr` library row under `[libraries]` and a `[crispr]` section pointing to your `guides.csv` reference in `sample.config.csv`:
-
-```csv
-[libraries]
-fastqs,feature_types
-/test/data/c6_pooled_data,rna
-/test/data/c6_crispr_data,crispr
-
-[crispr]
-ref,/test/data/guides.csv
-min_crispr_umi,3
-no_bam,false
-```
-
-See [C6 & CRISPR Parameters](parameter/c6.en.md#crispr-settings) for guide CSV schema and options.
-
-</details>
-
 </div>
 </div>
 
 ---
 
-## Batch Script Generation <a id="batch-script-generation"></a>
+## Batch Script Generation {#batch-script-generation}
 
-Generate standalone `.sh` execution scripts for each sample in the **current working directory** from a tab-delimited manifest (for Slurm / SGE scheduling; does not launch jobs automatically).
+Generate standalone `.sh` execution scripts for each sample in the **current working directory** from a tab-delimited manifest (for Slurm / SGE scheduling; does not launch jobs automatically; comment lines starting with `#` are ignored by default).
 
 === "RNA Batch Scripts"
 
