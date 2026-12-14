@@ -9,7 +9,7 @@ repo_url: https://github.com/MGI-tech-bioinformatics/DNBelab_C_Series_HT_scRNA-a
 edit_uri: ""
 copyright: |
   Copyright &copy; 2026 MGI Tech Bioinformatics. All rights reserved.<br>
-  Documentation Version 3.2 · Updated October 23, 2026
+  Documentation Version 3.2 · Updated November 28, 2026
 
 exclude_docs: |
   **/*.html
@@ -86,6 +86,8 @@ markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - attr_list
   - tables
   - toc:

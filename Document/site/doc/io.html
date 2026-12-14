@@ -1123,34 +1123,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. 单细胞转录组分析 (scRNA)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#r-seurat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R 生态 (Seurat)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#python-scanpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Python 生态 (Scanpy)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1181,6 +1153,17 @@
     <span class="md-ellipsis">
       
         全量明细表与有效细胞过滤 (singlecell.csv.gz)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c6-crispr-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C6 CRISPR 扰动结果读取
       
     </span>
   </a>
@@ -1261,34 +1244,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="4. 单细胞 V(D)J 免疫组库分析 (scVDJ)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#r-screpertoire-seurat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R 生态 (scRepertoire 与 Seurat 联合分析)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#python-scirpy-scanpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Python 生态 (Scirpy 与 Scanpy 联合分析)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1619,34 +1574,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. 单细胞转录组分析 (scRNA)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#r-seurat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R 生态 (Seurat)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#python-scanpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Python 生态 (Scanpy)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1677,6 +1604,17 @@
     <span class="md-ellipsis">
       
         全量明细表与有效细胞过滤 (singlecell.csv.gz)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c6-crispr-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C6 CRISPR 扰动结果读取
       
     </span>
   </a>
@@ -1758,34 +1696,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="4. 单细胞 V(D)J 免疫组库分析 (scVDJ)">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#r-screpertoire-seurat" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        R 生态 (scRepertoire 与 Seurat 联合分析)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#python-scirpy-scanpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Python 生态 (Scirpy 与 Scanpy 联合分析)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1818,11 +1728,16 @@
 
 <h1 id="_1">下游分析指南<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>本文档介绍如何将 DNBelab C Series™ 单细胞分析软件（<code>dnbc4tools</code>）输出的数据导入主流单细胞生信分析生态（<strong>R / Seurat / Signac / scRepertoire / ArchR</strong> 与 <strong>Python / Scanpy / SnapATAC2 / AnnData / Scirpy</strong>）进行深入的下游分析。</p>
+<blockquote>
+<p><strong>桌面端交互式探索</strong>：除编写 R / Python 脚本外，也可使用配套桌面端工具 <strong>DNBCScope</strong> 直接打开表达矩阵与 <code>QC_Cluster.h5ad</code>，交互式浏览 UMAP 分群、基因表达与差异分析结果。</p>
+</blockquote>
 <p><a href="#scrna-analysis">scRNA 转录组</a> • <a href="#c6-analysis">C6 多样本 RNA</a> • <a href="#scatac-analysis">scATAC 染色质可及性</a> • <a href="#scvdj-analysis">scVDJ 免疫组库</a> • <a href="#common-output-files">核心产物速查</a></p>
 <hr />
 <h2 id="1-scrna">1. 单细胞转录组分析 (scRNA) <a id="scrna-analysis"></a><a class="headerlink" href="#1-scrna" title="Permanent link">&para;</a></h2>
 <p>3.2 版本在 <code>outs/</code> 根目录下同步交付规范化的 MEX 目录、H5 文件与 H5AD 文件。可根据下游工具选择单文件格式（<code>.h5</code> 或 <code>.h5ad</code>）；读取耗时和内存占用取决于矩阵规模、存储设备和读取方法。</p>
-<h3 id="r-seurat">R 生态 (Seurat)<a class="headerlink" href="#r-seurat" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">R (Seurat)</label><label for="__tabbed_1_2">Python (Scanpy)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">dplyr</span><span class="p">)</span>
 
@@ -1853,7 +1768,8 @@
 <span class="c1"># 可视化分群</span>
 <span class="nf">DimPlot</span><span class="p">(</span><span class="n">scRNA</span><span class="p">,</span><span class="w"> </span><span class="n">reduction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"umap"</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="python-scanpy">Python 生态 (Scanpy)<a class="headerlink" href="#python-scanpy" title="Permanent link">&para;</a></h3>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
 
 <span class="c1"># 方式一：推荐直接读取预置 AnnData 格式（即开即用）</span>
@@ -1888,22 +1804,36 @@
 <span class="c1"># 可视化分群</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">umap</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"leiden"</span><span class="p">])</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <hr />
 <h2 id="2-c6-rna">2. C6 多样本 RNA 分析 <a id="c6-analysis"></a><a class="headerlink" href="#2-c6-rna" title="Permanent link">&para;</a></h2>
 <p>C6 多样本流程在单个物理文库中对混合样本进行测序与解复用。分析结果同时交付<strong>各样本输出目录</strong>（<code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>）以及<strong>物理总文库目录</strong>（<code>outs/rna/</code>）。</p>
 <h3 id="per-sample">逐样本独立分析 (Per-Sample)<a class="headerlink" href="#per-sample" title="Permanent link">&para;</a></h3>
 <p>每个拆分样本具有过滤矩阵，可分别加载并开展下游分析：</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">R (Seurat)</label><label for="__tabbed_2_2">Python (Scanpy)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="c1"># R: 加载特定样本（如 Sample1）专属矩阵</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
 <span class="n">sample1_counts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Read10X_h5</span><span class="p">(</span><span class="s">"outs/rna/per_sample_outs/Sample1/filtered_feature_bc_matrix.h5"</span><span class="p">)</span>
 <span class="n">sample1_obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">CreateSeuratObject</span><span class="p">(</span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sample1_counts</span><span class="p">,</span><span class="w"> </span><span class="n">project</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sample1"</span><span class="p">)</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="c1"># Python: 加载特定样本专属 AnnData</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
 <span class="n">adata_s1</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">"outs/rna/per_sample_outs/Sample1/filtered_feature_bc_matrix.h5ad"</span><span class="p">)</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <h3 id="singlecellcsvgz">全量明细表与有效细胞过滤 (<code>singlecell.csv.gz</code>)<a class="headerlink" href="#singlecellcsvgz" title="Permanent link">&para;</a></h3>
 <p>实际导出字段为 <code>cell,reads,gene,umi,is_cell_barcode,barcode</code>，不包含 <code>sample_id</code> 或 <code>cell_barcode</code>。以下示例从各样本已交付过滤矩阵的 <code>barcodes.tsv.gz</code> 建立完整 <code>cell</code> 标识到样本目录的映射，再筛选有效细胞；不通过截断条形码后缀推测样本名。若有失败或缺失的样本目录，应先排查未匹配的细胞。R 与 Python 示例可分别独立执行。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">R (data.table)</label><label for="__tabbed_3_2">Python (csv)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nf">library</span><span class="p">(</span><span class="n">data.table</span><span class="p">)</span>
 
 <span class="c1"># Build sample membership from delivered filtered matrix barcode lists.</span>
@@ -1930,6 +1860,8 @@
 <span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">anyDuplicated</span><span class="p">(</span><span class="n">meta_cells</span><span class="o">$</span><span class="n">cell</span><span class="p">))</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="s">"Duplicate called-cell rows"</span><span class="p">)</span>
 <span class="nf">table</span><span class="p">(</span><span class="n">meta_cells</span><span class="o">$</span><span class="n">sample_id</span><span class="p">)</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
@@ -1977,7 +1909,35 @@
         <span class="n">counts</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"sample_id"</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">counts</span><span class="p">))</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <p>Python 示例输出 <code>called_cell_metadata.csv</code>，其中 <code>sample_id</code> 是根据样本矩阵建立的派生字段，原始细胞标识列仍为 <code>cell</code>。</p>
+<h3 id="c6-crispr-analysis">C6 CRISPR 扰动结果读取<a class="headerlink" href="#c6-crispr-analysis" title="Permanent link">&para;</a></h3>
+<p>启用 <code>[crispr]</code> 后，各样本的 Guide 计数矩阵与 RNA 过滤矩阵严格保持相同的细胞条形码轴，可在 R / Python 中直接对齐整合：</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">R (Seurat)</label><label for="__tabbed_4_2">Python (Scanpy / pandas)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># R (Seurat): 为样本 RNA 对象添加 CRISPR Guide 模态并合并 Protospacer Calling</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
+<span class="n">guide_counts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Read10X_h5</span><span class="p">(</span><span class="s">"outs/crispr/samples/Sample1/filtered_feature_bc_matrix.h5"</span><span class="p">)</span>
+<span class="n">sample1_obj</span><span class="p">[[</span><span class="s">"CRISPR"</span><span class="p">]]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">CreateAssayObject</span><span class="p">(</span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">guide_counts</span><span class="p">)</span>
+<span class="n">calls</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read.csv</span><span class="p">(</span><span class="s">"outs/crispr/samples/Sample1/crispr_analysis/protospacer_calls_per_cell.csv"</span><span class="p">,</span><span class="w"> </span><span class="n">row.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="n">sample1_obj</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">AddMetaData</span><span class="p">(</span><span class="n">sample1_obj</span><span class="p">,</span><span class="w"> </span><span class="n">metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calls</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Python (Scanpy / pandas): 读取样本 Guide 矩阵与靶基因敲低效率表</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">adata_guide</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_10x_h5</span><span class="p">(</span><span class="s2">"outs/crispr/samples/Sample1/filtered_feature_bc_matrix.h5"</span><span class="p">)</span>
+<span class="n">calls</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"outs/crispr/samples/Sample1/crispr_analysis/protospacer_calls_per_cell.csv"</span><span class="p">)</span>
+<span class="n">eff</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"outs/crispr/samples/Sample1/perturbation_analysis/perturbation_efficiencies_by_target.csv"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
 <h3 id="_2">多样本联合分析与批次校正<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>当需要对 C6 文库中的多个样本进行联合分析时，可直接加载全局合并矩阵 <code>outs/rna/filtered_feature_bc_matrix.h5</code>（或 <code>.h5ad</code>），并挂载拆分后的 <code>sample_id</code> 元数据，再通过 Harmony 或 Seurat v5 执行去批次整合：</p>
 <div class="highlight"><pre><span></span><code><span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
@@ -2013,12 +1973,15 @@
 <p>3.2 版本的 Peak 召回与表达矩阵计数默认切换为 <strong>cutsite</strong> 口径（即经 9 bp 偏移修正后的实际 Tn5 插入切割位点），相比全长 fragment 更高保真地反映局部开放；而全局 FRIP 与 TSS 指标仍基于唯一 fragment 计算。</p>
 </div>
 <h3 id="r-signac">R 生态 (Signac)<a class="headerlink" href="#r-signac" title="Permanent link">&para;</a></h3>
-<p>下面的 H5 和 MTX 读取方式任选一种，再执行公共的 Signac 分析代码。MTX 读取同一目录下的 <code>matrix.mtx.gz</code>、<code>peaks.bed.gz</code> 和 <code>barcodes.tsv.gz</code>；矩阵的行为峰、列为细胞。</p>
-<h4 id="atac-r-h5">H5 读取<a class="headerlink" href="#atac-r-h5" title="Permanent link">&para;</a></h4>
+<p>下面的 H5 和 MTX 读取方式任选一种，再执行公共的 Signac 分析代码。MTX 读取同一目录下的 <code>matrix.mtx.gz</code>、<code>peaks.bed.gz</code> 和 <code>barcodes.tsv.gz</code>；矩阵的行为峰、列为细胞。<span id="atac-r-h5"></span><span id="atac-r-mtx"></span></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">H5 读取</label><label for="__tabbed_5_2">MTX 读取</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">counts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">Seurat</span><span class="o">::</span><span class="nf">Read10X_h5</span><span class="p">(</span><span class="s">"outs/filtered_peak_bc_matrix.h5"</span><span class="p">)</span>
 <span class="n">peak_ranges</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kc">NULL</span>
 </code></pre></div>
-<h4 id="atac-r-mtx">MTX 读取<a class="headerlink" href="#atac-r-mtx" title="Permanent link">&para;</a></h4>
+</div>
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">read_atac_mtx</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">mex_dir</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="n">matrix_con</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">gzfile</span><span class="p">(</span><span class="nf">file.path</span><span class="p">(</span><span class="n">mex_dir</span><span class="p">,</span><span class="w"> </span><span class="s">"matrix.mtx.gz"</span><span class="p">),</span><span class="w"> </span><span class="s">"rt"</span><span class="p">)</span>
 <span class="w">  </span><span class="nf">on.exit</span><span class="p">(</span><span class="nf">close</span><span class="p">(</span><span class="n">matrix_con</span><span class="p">),</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
@@ -2044,8 +2007,10 @@
 <span class="n">counts</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mtx_data</span><span class="o">$</span><span class="n">counts</span>
 <span class="n">peak_ranges</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">mtx_data</span><span class="o">$</span><span class="n">ranges</span>
 </code></pre></div>
-<h4 id="atac-r-analysis">Signac 公共分析代码<a class="headerlink" href="#atac-r-analysis" title="Permanent link">&para;</a></h4>
-<p>使用所选读取方式生成的 <code>counts</code> 和 <code>peak_ranges</code>。MTX 示例将 BED 坐标显式转换为 Signac 使用的 1-based 区间；匹配元数据和 fragments 时保留完整细胞条形码。</p>
+</div>
+</div>
+</div>
+<p><span id="atac-r-analysis"></span><strong>Signac 公共分析代码</strong>：使用所选读取方式生成的 <code>counts</code> 和 <code>peak_ranges</code>。MTX 示例将 BED 坐标显式转换为 Signac 使用的 1-based 区间；匹配元数据和 fragments 时保留完整细胞条形码。</p>
 <div class="highlight"><pre><span></span><code><span class="nf">library</span><span class="p">(</span><span class="n">Signac</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">GenomicRanges</span><span class="p">)</span>
@@ -2103,15 +2068,18 @@
 </code></pre></div>
 <h3 id="python-snapatac2">Python 生态 (SnapATAC2)<a class="headerlink" href="#python-snapatac2" title="Permanent link">&para;</a></h3>
 <p>这里使用已有 peak 计数矩阵，通过 <a href="https://snapatac2.scverse.org/version/2.10/index.html">SnapATAC2</a> 完成特征选择、谱嵌入、近邻图构建和聚类。<code>adata_atac.X</code> 保留原始 cutsite 计数，该流程无需执行 RNA 示例中的总计数归一化、对数转换、高变基因筛选或 PCA。</p>
-<p>下面的 H5 和 MTX 读取方式任选一种。Scanpy 仅用于读取兼容 10x 格式的 H5 文件；ATAC 峰不是基因表达特征，因此需要传入 <code>gex_only=False</code>。MTX 则显式读取峰 BED 文件，不能假设存在 <code>features.tsv.gz</code>。两种方式均生成内存中的 AnnData 对象，再执行公共的 SnapATAC2 分析代码。</p>
-<h4 id="atac-python-h5">H5 读取<a class="headerlink" href="#atac-python-h5" title="Permanent link">&para;</a></h4>
+<p>下面的 H5 和 MTX 读取方式任选一种。Scanpy 仅用于读取兼容 10x 格式的 H5 文件；ATAC 峰不是基因表达特征，因此需要传入 <code>gex_only=False</code>。MTX 则显式读取峰 BED 文件，不能假设存在 <code>features.tsv.gz</code>。两种方式均生成内存中的 AnnData 对象，再执行公共的 SnapATAC2 分析代码。<span id="atac-python-h5"></span><span id="atac-python-mtx"></span></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">H5 读取</label><label for="__tabbed_6_2">MTX 读取</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
 
 <span class="c1"># 读取 ATAC 过滤 peak 矩阵</span>
 <span class="n">adata_atac</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_10x_h5</span><span class="p">(</span><span class="s2">"outs/filtered_peak_bc_matrix.h5"</span><span class="p">,</span> <span class="n">gex_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">adata_atac</span><span class="o">.</span><span class="n">var_names_make_unique</span><span class="p">()</span>
 </code></pre></div>
-<h4 id="atac-python-mtx">MTX 读取<a class="headerlink" href="#atac-python-mtx" title="Permanent link">&para;</a></h4>
+</div>
+<div class="tabbed-block">
 <p><code>read_atac_C4</code> 分别读取峰 BED 和完整细胞条形码，再将稀疏矩阵转置为 AnnData 使用的“细胞 × 峰”布局。<code>adata_atac.var</code> 中的 BED 坐标保留原始的 0-based、左闭右开约定。</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
@@ -2149,8 +2117,10 @@
 
 <span class="n">adata_atac</span> <span class="o">=</span> <span class="n">read_atac_C4</span><span class="p">(</span><span class="s2">"outs/filtered_peak_bc_matrix"</span><span class="p">)</span>
 </code></pre></div>
-<h4 id="atac-python-analysis">SnapATAC2 公共分析代码<a class="headerlink" href="#atac-python-analysis" title="Permanent link">&para;</a></h4>
-<p>先选择上面的一种读取方式，再执行以下代码。调用方式参考 <a href="https://snapatac2.scverse.org/version/2.10/api/_autosummary/snapatac2.pp.select_features.html">SnapATAC2 2.10 特征选择接口</a>和<a href="https://snapatac2.scverse.org/version/2.10/api/_autosummary/snapatac2.tl.spectral.html">谱嵌入接口</a>。示例最多选择 50,000 个峰、计算 30 个谱嵌入分量；特征数、分量数、近邻数和聚类分辨率需按数据调整。示例要求矩阵非空，且有足够的细胞和峰支持这些设置。</p>
+</div>
+</div>
+</div>
+<p><span id="atac-python-analysis"></span><strong>SnapATAC2 公共分析代码</strong>：先选择上面的一种读取方式，再执行以下代码。调用方式参考 <a href="https://snapatac2.scverse.org/version/2.10/api/_autosummary/snapatac2.pp.select_features.html">SnapATAC2 2.10 特征选择接口</a>和<a href="https://snapatac2.scverse.org/version/2.10/api/_autosummary/snapatac2.tl.spectral.html">谱嵌入接口</a>。示例最多选择 50,000 个峰、计算 30 个谱嵌入分量；特征数、分量数、近邻数和聚类分辨率需按数据调整。示例要求矩阵非空，且有足够的细胞和峰支持这些设置。</p>
 <p>本示例基于已输出的 peak 矩阵完成聚类。重新计算 TSS 富集、构建基因活性矩阵等依赖片段信息的操作，需要另行导入 fragments 文件。</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">snapatac2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">snap</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">csr_matrix</span>
@@ -2168,7 +2138,9 @@
 <hr />
 <h2 id="4-vdj-scvdj">4. 单细胞 V(D)J 免疫组库分析 (scVDJ) <a id="scvdj-analysis"></a><a class="headerlink" href="#4-vdj-scvdj" title="Permanent link">&para;</a></h2>
 <p>scVDJ 核心输出文件为 <code>outs/filtered_contig_annotations.csv</code>，记录了每个有效细胞的高置信度 TCR / BCR 链重排、CDR3 氨基酸与克隆型分类。</p>
-<h3 id="r-screpertoire-seurat">R 生态 (scRepertoire 与 Seurat 联合分析)<a class="headerlink" href="#r-screpertoire-seurat" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">R (scRepertoire + Seurat)</label><label for="__tabbed_7_2">Python (Scirpy + Scanpy)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <p><a href="https://github.com/ncborcherding/scRepertoire">scRepertoire</a> 是结合单细胞 RNA 与免疫受体分析的常用工具：</p>
 <div class="highlight"><pre><span></span><code><span class="nf">library</span><span class="p">(</span><span class="n">scRepertoire</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Seurat</span><span class="p">)</span>
@@ -2197,7 +2169,8 @@
 <span class="c1"># 可视化前 Top 克隆型在 RNA 聚类群中的空间富集</span>
 <span class="nf">DimPlot</span><span class="p">(</span><span class="n">scRNA</span><span class="p">,</span><span class="w"> </span><span class="n">group.by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cloneSize"</span><span class="p">)</span>
 </code></pre></div>
-<h3 id="python-scirpy-scanpy">Python 生态 (Scirpy 与 Scanpy 联合分析)<a class="headerlink" href="#python-scirpy-scanpy" title="Permanent link">&para;</a></h3>
+</div>
+<div class="tabbed-block">
 <p><a href="https://scirpy.readthedocs.io/">Scirpy</a> 可与 Scanpy 配合使用，是 Python 的免疫组库分析库：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">scirpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ir</span>
@@ -2219,6 +2192,9 @@
 <span class="c1"># 可视化克隆扩增在 RNA UMAP 上的分布</span>
 <span class="n">sc</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">umap</span><span class="p">(</span><span class="n">adata_rna</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"clonal_expansion"</span><span class="p">,</span> <span class="s2">"has_ir"</span><span class="p">])</span>
 </code></pre></div>
+</div>
+</div>
+</div>
 <hr />
 <h2 id="6">5. 核心交付产物速查 <a id="common-output-files"></a><a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>下表汇总了各流程交付的核心分析文件、对应格式以及在 R 与 Python 中的主流读取方式：</p>
@@ -2344,7 +2320,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

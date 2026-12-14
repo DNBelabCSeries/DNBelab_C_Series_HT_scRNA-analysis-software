@@ -94,10 +94,16 @@ IG_V_gene       145
 
 #### GTF 文件校正
 
-当 GTF 文件内容不完整时，主分析流程可能会因无法完全注释而中断。此功能能够自动填补基因（gene）与转录本（transcript）条目中的缺失信息，确保流程顺利进行。
+当 GTF 文件内容不完整时，主分析流程可能会因无法完全注释而中断。`--action check` 支持仅校验模式（省略 `--output`，可选配合 `--fasta` 校验染色体/contig 名称与坐标边界），或指定 `--output` 自动填补基因（gene）与转录本（transcript）条目中的缺失信息：
 
 ```shell
-# 校正GTF 文件
+# 仅校验 GTF（可选附带 FASTA 一致性检查）
+$dnbc4tools tools mkgtf \
+  --action check \
+  --ingtf genes.gtf \
+  --fasta genome.fa
+
+# 校正 GTF 文件
 $dnbc4tools tools mkgtf \
   --action check \
   --ingtf genes.gtf \
@@ -223,18 +229,20 @@ $dnbc4tools rna mkref \
 
 ```json
 {
-    "chrmt": "chrM",
-    "genome": "fasta/genome.fa",
-    "genomeDir": "star",
-    "gtf": "genes/genes.gtf",
+    "species": "Homo_sapiens",
     "input_fasta_files": [
         "genome.fa"
     ],
     "input_gtf_files": [
         "genes.filter.gtf"
     ],
+    "genome": "fasta/genome.fa",
+    "genome_sha256": "<sha256>",
+    "gtf": "genes/genes.gtf",
+    "gtf_sha256": "<sha256>",
+    "genomeDir": "star",
+    "chrmt": "chrM",
     "mtgenes": "star/mtgene.list",
-    "species": "Homo_sapiens",
     "version": "3.2"
 }
 ```
@@ -428,7 +436,7 @@ $dnbc4tools rna multi \
 | 2 | cDNA 文库测序数据 | 成对 FASTQ，`R1;R2` 格式，同端多文件用逗号 `,` 分隔 |
 | 3 | Oligo 文库测序数据 | 成对 FASTQ，`R1;R2` 格式，同端多文件用逗号 `,` 分隔 |
 
-> **注意**：多个 FASTQ 文件以逗号分隔，R1 和 R2 文件以分号分隔。
+> **注意**：多个 FASTQ 文件以逗号分隔，R1 和 R2 文件以分号分隔；以 `#` 开头的注释行默认不读取。
 
 ```tsv
 sample1	/data/cDNA1_R1.fq.gz;/data/cDNA1_R2.fq.gz	/data/oligo1_R1.fq.gz,/data/oligo4_R1.fq.gz;/data/oligo1_R2.fq.gz,/data/oligo4_R2.fq.gz
@@ -455,16 +463,18 @@ $cat sample1.sh
 
 ## 结果解析 <a id="结果解析"></a>
 
-分析完成后，将生成 `outs`（结果输出）和 `logs`（日志）目录。`outs` 目录结构如下：
+分析完成后，将生成 `outs`（结果输出）和 `logs`（日志）目录。下例列出默认生成 BAM 时的主要文件。使用 `--no_bam` 可跳过 BAM 和索引。索引后缀可能为 `.bai` 或 `.csi`。仅在提供 Oligo 文库时输出 `oligo.records.bam`。
 
-```
-.
+```text
+outs/
 ├── analysis/
 │   ├── cluster.csv
 │   ├── marker.csv
 │   └── QC_Cluster.h5ad
 ├── anno_decon_sorted.bam
 ├── anno_decon_sorted.bam.bai
+├── oligo.records.bam
+├── filtered_feature_bc_matrix.h5
 ├── filtered_feature_bc_matrix.h5ad
 ├── filtered_feature_bc_matrix/
 │   ├── barcodes.tsv.gz
@@ -475,6 +485,9 @@ $cat sample1.sh
 │   ├── barcodes.tsv.gz
 │   ├── features.tsv.gz
 │   └── matrix.mtx.gz
+├── raw_feature_bc_matrix.h5
 ├── *_scRNA_report.html
 └── singlecell.csv
 ```
+
+> **详细输出说明**　文件格式和报告指标请参阅 [scRNA 输出说明](../outs/scRNA.md)。

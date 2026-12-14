@@ -1796,7 +1796,7 @@
 <tr>
 <td style="text-align: left;"><strong>基因组比对记录</strong><br>• <code>alignment.fragments.sorted.tagged.bam</code><br>• <code>alignment.fragments.sorted.tagged.bam.bai</code></td>
 <td style="text-align: left;"><code>BAM</code><br><code>BAI / CSI</code></td>
-<td style="text-align: left;">携带纠错细胞标签（<code>CB</code>, <code>CR</code>）的基因组坐标排序比对文件。<br>• <strong>生成条件</strong>: 分析需添加 <code>--need_bam</code> 参数；支持 IGV 基因座比对复核。</td>
+<td style="text-align: left;">携带纠错细胞标签（<code>CB</code>, <code>CR</code>）的基因组坐标排序比对文件。<br>• <strong>生成条件</strong>: 默认生成（可使用 <code>--no_bam</code> 参数跳过）；支持 IGV 基因座比对复核。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>峰注释</strong><br>• <code>peak_annotation.tsv</code></td>
@@ -1833,11 +1833,11 @@
 ├── singlecell.csv                              # 细胞级别质控与元数据汇总表 (含 is_cell_barcode)
 ├── metrics_summary.xls                         # 实验质控与分析质量指标汇总表 (制表符分隔 TSV)
 ├── &lt;sample&gt;_scATAC_report.html                 # 交互式综合网页质控与分析报告
-├── alignment.fragments.sorted.tagged.bam       # 坐标排序的比对 BAM 文件 (启用 --need_bam 时输出)
+├── alignment.fragments.sorted.tagged.bam       # 坐标排序的比对 BAM 文件 (默认生成，可用 --no_bam 跳过)
 └── alignment.fragments.sorted.tagged.bam.bai   # 比对索引文件 (超长染色体可为 .csi)
 </code></pre></div>
 <p><a id="v32-outputs"></a></p>
-<p>raw/filtered peak 矩阵同时提供 H5。矩阵默认统计 cutsite；cell calling、FRIP 和 TSS 比例仍按唯一 fragment 统计。BAM 需启用 <code>--need_bam</code>，索引可为 BAI 或 CSI。</p>
+<p>raw/filtered peak 矩阵同时提供 H5。矩阵默认统计 cutsite；cell calling、FRIP 和 TSS 比例仍按唯一 fragment 统计。默认输出比对 BAM（可用 <code>--no_bam</code> 跳过），索引可为 BAI 或 CSI。</p>
 <h2 id="_4">文件详细说明 <a id="详细文件说明"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <h3 id="atac">ATAC片段和峰文件 <a id="atac片段和峰文件"></a><a class="headerlink" href="#atac" title="Permanent link">&para;</a></h3>
 <p><strong>核心内容</strong>: ATAC-seq 片段信息和峰识别结果，包含完整的染色质可及性数据和细胞条形码标记。</p>
@@ -2107,7 +2107,7 @@
 </li>
 <li><strong>说明</strong>: <code>peak_region_fragments</code> 与 <code>peak_region_cutsites</code> 分别记录片段数与切割端点计数；仅配套工具输出该端点统计时才有值，缺失不应视作 0。</li>
 </ul>
-<p><code>totalFrags</code> 为包含重复支持的片段读段对数，<code>fragments</code> 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例以核内片段为分母；Targeting 散点图则以全部唯一 <code>fragments</code> 为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 <code>.tbi</code> 索引。ATAC 聚类对象位于处理中间目录，不作为 <code>outs/analysis/</code> 文件包发布。</p>
+<p><code>totalFrags</code> 为包含重复支持的片段读段对数，<code>fragments</code> 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例及小提琴图/Targeting 散点图统一以细胞核唯一片段（剔除线粒体和叶绿体片段）为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 <code>.tbi</code> 索引。ATAC 聚类对象位于处理中间目录，不作为 <code>outs/analysis/</code> 文件包发布。</p>
 <h4 id="_scatac_reporthtml">*_scATAC_report.html<a class="headerlink" href="#_scatac_reporthtml" title="Permanent link">&para;</a></h4>
 <p>采用 HTML 网页格式的交互式综合分析报告。</p>
 <ul>
@@ -2530,7 +2530,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#major-new-feature-c6-multiplexed-scrna-analysis" class="md-skip">
+        <a href="#major-new-feature-c6-multiplexed-scrna-crispr" class="md-skip">
           Skip to content
         </a>
       
@@ -1272,10 +1272,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#major-new-feature-c6-multiplexed-scrna-analysis" class="md-nav__link">
+  <a href="#major-new-feature-c6-multiplexed-scrna-crispr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Major New Feature: C6 Multiplexed scRNA Analysis
+        Major New Feature: C6 Multiplexed scRNA &amp; CRISPR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-legacy-directory-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference &amp; Legacy Directory Compatibility
       
     </span>
   </a>
@@ -1306,10 +1317,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-dual-species-mixed-classification-algorithm-upgrade" class="md-nav__link">
+  <a href="#2-dual-species-classification-upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Dual-Species Mixed Classification Algorithm Upgrade
+        2. Dual-Species Classification Upgrade
       
     </span>
   </a>
@@ -1344,6 +1355,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#infrastructure-cli-preflight-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure &amp; CLI Preflight Changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changes-requiring-adaptation-from-31" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1356,10 +1378,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#output-directory-file-format-changes" class="md-nav__link">
+  <a href="#output-directory-parameter-tool-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Output Directory &amp; File Format Changes
+        Output Directory, Parameter &amp; Tool Changes
       
     </span>
   </a>
@@ -1368,6 +1390,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-32-quick-migration-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 → 3.2 Quick Migration Checklist
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1524,10 +1557,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#major-new-feature-c6-multiplexed-scrna-analysis" class="md-nav__link">
+  <a href="#major-new-feature-c6-multiplexed-scrna-crispr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Major New Feature: C6 Multiplexed scRNA Analysis
+        Major New Feature: C6 Multiplexed scRNA &amp; CRISPR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-legacy-directory-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference &amp; Legacy Directory Compatibility
       
     </span>
   </a>
@@ -1558,10 +1602,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-dual-species-mixed-classification-algorithm-upgrade" class="md-nav__link">
+  <a href="#2-dual-species-classification-upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Dual-Species Mixed Classification Algorithm Upgrade
+        2. Dual-Species Classification Upgrade
       
     </span>
   </a>
@@ -1596,6 +1640,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#infrastructure-cli-preflight-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure &amp; CLI Preflight Changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changes-requiring-adaptation-from-31" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1608,10 +1663,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#output-directory-file-format-changes" class="md-nav__link">
+  <a href="#output-directory-parameter-tool-changes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Output Directory &amp; File Format Changes
+        Output Directory, Parameter &amp; Tool Changes
       
     </span>
   </a>
@@ -1620,6 +1675,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-32-quick-migration-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 → 3.2 Quick Migration Checklist
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1641,68 +1707,68 @@
 
 
 <h1 id="upgrading-from-31-to-32">Upgrading from 3.1 to 3.2<a class="headerlink" href="#upgrading-from-31-to-32" title="Permanent link">&para;</a></h1>
-<p>This document summarizes the major new features, algorithmic optimizations, and output file changes in DNBelab C Series™ HT Single-Cell Analysis Software (dnbc4tools) between versions 3.1 and 3.2. Use the version switcher in the header to view the archived 3.1 documentation.</p>
+<p>This document summarizes the new features, reference and run-directory compatibility rules, algorithmic upgrades, and CLI/output changes in DNBelab C Series™ HT Single-Cell Analysis Software (<code>dnbc4tools</code>) when upgrading from 3.1 to 3.2. Use the version switcher in the header to view the archived 3.1 documentation.</p>
 <hr />
-<h2 id="major-new-feature-c6-multiplexed-scrna-analysis">Major New Feature: C6 Multiplexed scRNA Analysis<a class="headerlink" href="#major-new-feature-c6-multiplexed-scrna-analysis" title="Permanent link">&para;</a></h2>
-<p>Version 3.2 introduces native support for <strong>C6 Multiplexed scRNA Analysis</strong>, enabling pooled multiplexed sequencing and Sample Barcode demultiplexing within a single library:</p>
+<h2 id="major-new-feature-c6-multiplexed-scrna-crispr">Major New Feature: C6 Multiplexed scRNA &amp; CRISPR<a class="headerlink" href="#major-new-feature-c6-multiplexed-scrna-crispr" title="Permanent link">&para;</a></h2>
+<p>Version 3.2 introduces native support for <strong>C6 Multiplexed scRNA Analysis</strong> and optional <strong>C6 CRISPR Guide Capture</strong>, enabling pooled sequencing and Sample Barcode demultiplexing within a single physical library:</p>
 <ul>
-<li><strong>Configuration and Execution</strong>: Declare sample names and associated Sample Barcodes in the <code>[samples]</code> section of the <code>multi run</code> configuration. The software automatically detects and runs the C6 multiplexed pipeline without requiring manual chemistry flags.</li>
-<li><strong>Pooled and Per-Sample Expression Matrices</strong>:<ul>
-<li>Complete gene expression matrices are generated for both the pooled library (in the root output directory) and for each demultiplexed sample (under <code>per_sample_outs/&lt;sample&gt;/</code>), provided concurrently in MEX directory, standard H5, and H5AD formats;</li>
-<li>Each sample delivers a sample-specific interactive HTML QC and analysis report (<code>per_sample_outs/&lt;sample&gt;/&lt;sample&gt;_scRNA_report.html</code>).</li>
+<li><strong>Configuration and Read Order</strong>: Declare sample names and Sample Barcodes in the <code>[samples]</code> section of the <code>multi run</code> configuration to automatically enable the C6 workflow; C6 libraries default to <code>read_order,R2R1</code> (unlike legacy C4 libraries).</li>
+<li><strong>Pooled and Per-Sample Deliverables</strong>:<ul>
+<li>Complete gene expression matrices are generated for both the pooled library (<code>outs/rna/</code>) and each demultiplexed sample (<code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>) in MEX, <code>.h5</code>, and <code>.h5ad</code> formats;</li>
+<li>Each sample receives an interactive HTML QC and clustering report (<code>per_sample_outs/&lt;sample&gt;/&lt;sample&gt;_scRNA_report.html</code>).</li>
 </ul>
 </li>
 <li><strong>Sample-Specific BAM Outputs</strong>:<ul>
-<li>By default, generates aligned BAM files for each individual sample (<code>per_sample_outs/&lt;sample&gt;/&lt;sample&gt;_alignments.bam</code> with index), facilitating sample-specific IGV visualization and variant detection;</li>
-<li>When <code>[rna] no_bam</code> is <code>false</code> (the default), reads not uniquely assignable to any sample barcode are collected in <code>unassigned_alignments.bam</code>. Setting <code>no_bam,true</code> omits all BAM files and their indexes, including per-sample, unassigned, and oligo BAM outputs.</li>
+<li><code>[rna] no_bam</code> defaults to <code>false</code>, generating per-sample BAMs (<code>per_sample_outs/&lt;sample&gt;/&lt;sample&gt;_alignments.bam</code> with index) and <code>unassigned_alignments.bam</code> for reads not uniquely assigned to any sample barcode; set <code>no_bam,true</code> to omit all RNA/oligo/unassigned BAM outputs.</li>
 </ul>
 </li>
-<li><strong>Independent Dual-UMI Correction</strong>: Independently corrects and deduplicates both UMI segments for C6 dual-UMI architectures, for subsequent molecule counting.</li>
+<li><strong>Optional C6 CRISPR Perturbation (<code>[crispr]</code>)</strong>:<ul>
+<li>Add a <code>[crispr]</code> section with <code>guides.csv</code> in the same <code>multi</code> config to run GMM protospacer calling and sSeq perturbation DE, outputting standalone results under <code>outs/crispr/</code>;</li>
+<li><code>[crispr] no_bam</code> also defaults to <code>false</code>, producing <code>outs/crispr/unassigned_alignments.bam</code> and per-sample <code>outs/crispr/samples/&lt;sample&gt;/crispr.bam</code>; existing archived C6 RNA directories can reuse the retained local RNA ANCHOR mapping to add or rerun CRISPR without rerunning RNA.</li>
+</ul>
+</li>
+<li><strong>Independent Dual-UMI Correction</strong>: Independently corrects and deduplicates both UMI segments for C6 dual-UMI architectures.</li>
+</ul>
+<hr />
+<h2 id="reference-legacy-directory-compatibility">Reference &amp; Legacy Directory Compatibility<a class="headerlink" href="#reference-legacy-directory-compatibility" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Reference Reuse</strong>: Existing RNA, ATAC, and VDJ reference directories built with 3.1 can be reused directly in 3.2 without rebuilding.</li>
+<li><strong>Reference Integrity Validation (New)</strong>: <code>rna mkref</code> and <code>atac mkref</code> in 3.2 record <code>genome_sha256</code> and <code>gtf_sha256</code> digests in the reference manifest and validate them automatically before alignment; missing or corrupted files trigger detail error codes <code>REF-001</code> / <code>REF-002</code> / <code>REF-003</code>.</li>
+<li><strong>Legacy Run Directories</strong>: <strong>Do not</strong> run 3.2 <code>--resume</code> on a 3.1 task directory (3.2 uses updated stage fingerprint contracts, output directory names, and compressed checkpoint formats). Use a fresh <code>--name</code> or output directory for 3.2 runs.</li>
 </ul>
 <hr />
 <h2 id="algorithmic-updates-metric-interpretation">Algorithmic Updates &amp; Metric Interpretation<a class="headerlink" href="#algorithmic-updates-metric-interpretation" title="Permanent link">&para;</a></h2>
 <h3 id="1-single-cell-rna-scrna">1. Single-Cell RNA (scRNA)<a class="headerlink" href="#1-single-cell-rna-scrna" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Optimized Intra-Cell Multi-Gene Duplicate UMI Resolution</strong>:<ul>
-<li>Version 3.1 already supported this filtering mechanism, but had boundary condition defects. Version 3.2 resolves these defects and optimizes conflict resolution: when a UMI within a cell maps to multiple genes, it is assigned to the dominant gene with strictly higher read counts; if read counts tie, the ambiguous molecule is removed and excluded from gene expression counts.</li>
+<li><strong>Optimized Intra-Cell Multi-Gene Duplicate UMI Resolution</strong>: Fixes 3.1 boundary defects; when a UMI within a cell maps to multiple genes, it is assigned to the dominant gene with strictly higher read counts, and tied molecules are removed.</li>
+<li><strong>Bound Safeguards for Automatic Cell Calling</strong>: Adds explicit upper and lower bound constraints for automatic cell number prediction; evaluate cell calls alongside sample QC metrics.</li>
+<li><strong>Oligo Read 2 Filtering Optimization</strong>: Updates QC, barcode correction, and filtering rules for Oligo Read 2 to reduce unnecessary data discard.</li>
 </ul>
-</li>
-<li><strong>Bound Safeguards for Automatic Cell Calling</strong>:<ul>
-<li>Version 3.1 lacked explicit upper and lower bounds for automatic cell number prediction. Version 3.2 introduces automatic prediction bound constraints, to constrain the estimated cell count; assess the resulting cell calls alongside sample QC metrics.</li>
-</ul>
-</li>
-<li><strong>Oligo Read 2 Filtering Optimization to Minimize Data Discard</strong>:<ul>
-<li>Updates quality control, barcode correction, and filtering rules for barcode and structural sequences in Oligo Read 2.</li>
-</ul>
-</li>
-</ul>
-<h3 id="2-dual-species-mixed-classification-algorithm-upgrade">2. Dual-Species Mixed Classification Algorithm Upgrade<a class="headerlink" href="#2-dual-species-mixed-classification-algorithm-upgrade" title="Permanent link">&para;</a></h3>
+<h3 id="2-dual-species-classification-upgrade">2. Dual-Species Classification Upgrade<a class="headerlink" href="#2-dual-species-classification-upgrade" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Bidirectional Background Prediction Bands</strong>:<ul>
-<li>Updates the mixed-species classification model (e.g. human-mouse), replacing legacy rigid cutoffs (such as fixed 1,000 UMI / 90% purity rules and empirical quantiles) with empirical bidirectional continuous prediction band models;</li>
-<li>Employs two-stage robust Huber regression to independently model cross-species background leakage and observation variance between host and secondary species, to assess cell species assignments;</li>
-<li>Incorporates bead-aware modeling for ATAC species assignment, jointly modeling merged bead counts (N1, N2...) alongside chromatin accessibility depth to distinguish cross-species multiplets from deeply sequenced single cells.</li>
-</ul>
-</li>
+<li><strong>Bidirectional Background Prediction Bands</strong>: Replaces legacy rigid cutoffs (such as fixed 1,000 UMI / 90% purity rules) with bidirectional continuous prediction band models and two-stage robust Huber regression to model cross-species background leakage and variance;</li>
+<li><strong>ATAC Bead-Aware Modeling</strong>: Jointly models merged bead counts (N1, N2...) alongside chromatin accessibility depth to distinguish cross-species multiplets from deeply sequenced single cells.</li>
 </ul>
 <h3 id="3-single-cell-atac-scatac">3. Single-Cell ATAC (scATAC)<a class="headerlink" href="#3-single-cell-atac-scatac" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Cutsite-Based Quantification for Peaks and Matrices</strong>:<ul>
-<li><strong>What is a cutsite?</strong> In ATAC-seq, Tn5 transposase binds open chromatin and cleaves the DNA double helix while inserting sequencing adapters, introducing a characteristic 9-bp staggered cut. <strong>Cutsite mode counts the actual Tn5 insertion cleavage endpoints after 9-bp offset adjustment</strong>. Cutsite mode counts cleavage endpoints, whereas fragment mode counts sequencing fragments; the counting units differ.</li>
-<li><strong>Metric Semantics</strong>: Peak calling and matrix counts default to cutsite quantification; key QC metrics—including FRIP (Fraction of Reads in Peaks), TSS enrichment fraction, and Cell Calling—remain strictly evaluated on deduplicated unique fragments.</li>
-</ul>
-</li>
+<li><strong>Cutsite-Based Quantification</strong>: Peak calling and matrix counts default to <code>cutsite</code> mode (actual Tn5 insertion cleavage endpoints after 9-bp offset adjustment), whereas FRIP, TSS enrichment, and Cell Calling remain strictly evaluated on deduplicated unique fragments.</li>
+<li><strong>MACS3 Peak Caller &amp; New Metrics</strong>: Migrates peak calling from MACS2 to <strong>MACS3</strong> with <code>--peak_signal</code>, <code>--peak_fragments</code>, and optional <code>--peak_snr_filter</code>; adds <code>peak_region_cutsites</code> to <code>singlecell.csv</code> and Chromap confident mapping metrics to the report.</li>
 </ul>
 <h3 id="4-single-cell-vdj-scvdj">4. Single-Cell V(D)J (scVDJ)<a class="headerlink" href="#4-single-cell-vdj-scvdj" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Updates chain pairing and full-length contig assembly logic.</li>
-<li>Updates deterministic handling of multi-threaded sampling. Keep inputs, parameters, and the software environment consistent when comparing runs.</li>
+<li>Updates chain pairing, full-length contig assembly logic, and deterministic multi-threaded sampling (keep inputs, parameters, and environment consistent when comparing runs).</li>
+</ul>
+<hr />
+<h2 id="infrastructure-cli-preflight-changes">Infrastructure &amp; CLI Preflight Changes<a class="headerlink" href="#infrastructure-cli-preflight-changes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Strict Startup Preflight</strong>: 3.2 validates CLI options and <code>multi.csv</code> sections before execution (e.g., rejecting managed STAR flags like <code>--limitBAM*</code> and conflicting <code>no_bam</code> / legacy <code>need_bam</code> settings) rather than silently ignoring invalid flags.</li>
+<li><strong>Run Locks &amp; Diagnostics</strong>: Adds task-level <code>logs/run.lock</code> to prevent concurrent directory corruption, fine-grained detail error codes <code>REF-001</code>–<code>SYS-001</code> (see <a href="troubleshooting.html#error-classification">Troubleshooting</a>), and <code>dnbc4tools validate-artifacts</code> for deliverable validation.</li>
 </ul>
 <hr />
 <h2 id="changes-requiring-adaptation-from-31">Changes Requiring Adaptation from 3.1<a class="headerlink" href="#changes-requiring-adaptation-from-31" title="Permanent link">&para;</a></h2>
 <p><a id="output-directory-file-format-changes"></a></p>
-<p>The table below covers changes to existing 3.1 workflows. C6 is new in 3.2 and has no equivalent 3.1 output layout. Its per-sample results are under <code>outs/rna/per_sample_outs/&lt;sample&gt;/</code>, and pooled matrices are under <code>outs/rna/</code>. The new C6 detail table is <code>outs/rna/singlecell.csv.gz</code>; read it with gzip support and use <code>is_cell_barcode</code> to select called cells.</p>
-<h3 id="output-directory-file-format-changes">Output Directory &amp; File Format Changes<a class="headerlink" href="#output-directory-file-format-changes" title="Permanent link">&para;</a></h3>
+<p>The table below summarizes output, parameter, and companion tool changes for existing 3.1 workflows:</p>
+<h3 id="output-directory-parameter-tool-changes">Output Directory, Parameter &amp; Tool Changes<a class="headerlink" href="#output-directory-parameter-tool-changes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1717,28 +1783,61 @@
 <td style="text-align: left;"><strong>RNA Matrix Directories</strong></td>
 <td style="text-align: left;"><code>raw_matrix/</code><br><code>filter_matrix/</code></td>
 <td style="text-align: left;"><code>raw_feature_bc_matrix/</code><br><code>filtered_feature_bc_matrix/</code></td>
-<td style="text-align: left;">Aligned with standard 10X directory naming; companion <code>.h5</code> files added for single-file loading.</td>
+<td style="text-align: left;">Aligned with 10X naming; companion <code>.h5</code> and count-only <code>.h5ad</code> added.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ATAC Matrix Directories</strong></td>
 <td style="text-align: left;"><code>raw_peak_matrix/</code><br><code>filter_peak_matrix/</code></td>
 <td style="text-align: left;"><code>raw_peak_bc_matrix/</code><br><code>filtered_peak_bc_matrix/</code></td>
-<td style="text-align: left;">Standardized directory naming; companion <code>.h5</code> files added.</td>
+<td style="text-align: left;">Standardized naming; companion <code>.h5</code> files added.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>ATAC Text Matrix</strong></td>
 <td style="text-align: left;"><code>matrix.mtx.gz</code> tab-separated</td>
 <td style="text-align: left;"><code>matrix.mtx.gz</code> <strong>single-space</strong> separated</td>
-<td style="text-align: left;">Update custom scripts to split on whitespace (<code>line.split()</code>) or use standard MatrixMarket readers.</td>
+<td style="text-align: left;">Update custom parsers to <code>line.split()</code> or standard MatrixMarket readers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ATAC BAM Flag &amp; Peak Caller</strong></td>
+<td style="text-align: left;"><code>--need_bam</code> (off by default)<br>MACS2</td>
+<td style="text-align: left;"><strong><code>--no_bam</code> (BAM on by default)</strong><br><strong>MACS3</strong> / Python 3.14</td>
+<td style="text-align: left;">Use <code>--no_bam</code> to skip ATAC BAM output; use bundled MACS3 and Python 3.14 runtime.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C6 CRISPR (New)</strong></td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;"><code>outs/crispr/</code> (optional)</td>
+<td style="text-align: left;">Enabled via <code>[crispr]</code> with C6 <code>[samples]</code> RNA; <code>[crispr] no_bam</code> defaults to <code>false</code>, writing <code>unassigned_alignments.bam</code> and per-sample <code>samples/&lt;sample&gt;/crispr.bam</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Batch Analysis Scripts</strong></td>
 <td style="text-align: left;">Written to output directory</td>
 <td style="text-align: left;">Generated <strong>only in the current working directory</strong></td>
-<td style="text-align: left;">Run scripts from the current directory; <code>--outdir</code> sets analysis output; existing scripts are not overwritten.</td>
+<td style="text-align: left;">Run scripts from the working directory; <code>--outdir</code> sets analysis output; existing scripts are not overwritten.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bam2fastq</code> Utility</strong></td>
+<td style="text-align: left;"><code>--library-type</code> / <code>--oligo-layout</code></td>
+<td style="text-align: left;"><code>--format</code> / <code>--read-order</code></td>
+<td style="text-align: left;">Supports <code>c4-rna</code>, <code>c6-rna</code>, <code>c4-oligo</code>, <code>c6-oligo</code>, <code>atac</code>, and <code>crispr</code>; see <a href="parameter/tools.html#bam-转-fastq-bam2fastq">Tools Reference</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>fqsubC4</code> / <code>chromsplit</code> / <code>library-pair-check</code></strong></td>
+<td style="text-align: left;"><code>fqsubC4</code> v1.x<br><code>chromsplit</code> long flags</td>
+<td style="text-align: left;"><code>fqsubC4</code> v2.0 (<code>-T</code> presets, paired-end, <code>fqvalidator</code>)<br><code>chromsplit</code> short flags<br>New <code>library-pair-check</code></td>
+<td style="text-align: left;">Update wrapper scripts for new flags; use <code>library-pair-check</code> to verify C4 cDNA/oligo pairing.</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="31-32-quick-migration-checklist">3.1 → 3.2 Quick Migration Checklist<a class="headerlink" href="#31-32-quick-migration-checklist" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Update CLI flags</strong>: Replace <code>--need_bam</code> with <code>--no_bam</code> in ATAC scripts if skipping BAM; remove any managed STAR flags such as <code>--limitBAM*</code> from <code>--star_parameters</code>.</li>
+<li><strong>Update downstream paths</strong>: Change <code>filter_matrix/</code> and <code>filter_peak_matrix/</code> to <code>filtered_feature_bc_matrix/</code> (or <code>.h5</code> / <code>.h5ad</code>) and <code>filtered_peak_bc_matrix/</code>.</li>
+<li><strong>Verify ATAC downstream assumptions</strong>: Account for <code>cutsite</code> matrix counts and single-space delimiters in <code>matrix.mtx.gz</code>.</li>
+<li><strong>Use fresh output directories</strong>: Do not run 3.2 <code>--resume</code> against 3.1 output directories; assign a new <code>--name</code>.</li>
+<li><strong>Update <code>misc/</code> tool wrappers</strong>: Check <a href="parameter/tools.html">Tools Reference</a> if your pipelines invoke <code>bam2fastq</code>, <code>fqsubC4</code>, or <code>chromsplit</code>.</li>
+</ol>
 
 
 
@@ -1774,7 +1873,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

@@ -1,3 +1,4 @@
+<div class="doc-hero" markdown="block">
 <div class="doc-hero-badge">
   <span class="doc-badge-pill">v3.2 开发版文档</span>
   <span class="doc-badge-sub">DNBC4TOOLS 单细胞生信套件</span>
@@ -5,12 +6,13 @@
 
 # DNBelab C Series™ HT 单细胞分析软件
 
-面向 DNBelab C Series™ 高通量单细胞测序数据的分析工具，命令行工具为 **`dnbc4tools`**。支持单细胞 RNA、ATAC、V(D)J 及 C6 多样本实验的质控、定量、注释与交互式 HTML 报告。
+面向 DNBelab C Series™ 高通量单细胞测序数据的分析工具，命令行工具为 **`dnbc4tools`**。支持单细胞 RNA、ATAC、V(D)J、C6 多样本及 CRISPR 扰动实验的质控、定量、注释与交互式 HTML 报告。
 
 <div class="doc-actions">
 <a href="doc/quickstart.html" class="doc-btn-primary">快速开始 →</a>
 <a href="doc/installation.html" class="doc-btn-outline">软件安装指南</a>
 <a href="doc/migration.html" class="doc-btn-outline">3.1 → 3.2 升级指南</a>
+</div>
 </div>
 
 ## 分析类型
@@ -57,7 +59,7 @@
   <span class="doc-module-tag">C6</span>
   <h3>C6 多样本 RNA 分析</h3>
 </div>
-<p>支持样本条形码解复用，并为各样本分别生成分析结果。</p>
+<p>支持样本条形码解复用与可选 CRISPR 扰动分析，并为各样本分别生成分析结果。</p>
 <div class="doc-module-links">
 <a class="doc-pill-link" href="doc/pipeline/c6.html">流程</a>
 <a class="doc-pill-link" href="doc/parameter/c6.html">参数说明</a>

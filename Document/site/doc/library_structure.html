@@ -1445,10 +1445,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-c6-rna-crispr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. 全技术文库特征与配置速查
+        4. C6 多样本 RNA 与 CRISPR 文库结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 全技术文库特征与配置速查
       
     </span>
   </a>
@@ -1669,10 +1680,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-c6-rna-crispr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. 全技术文库特征与配置速查
+        4. C6 多样本 RNA 与 CRISPR 文库结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 全技术文库特征与配置速查
       
     </span>
   </a>
@@ -1697,7 +1719,7 @@
 
 
 <h1 id="_1">文库结构<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>DNBelab C4 系列单细胞测序技术包含 <strong>scRNA-seq（转录组）</strong>、<strong>scATAC-seq（染色质开放度）</strong> 与 <strong>scVDJ（免疫组库）</strong> 三大组学平台。不同文库在物理结构、接头组成、条形码（Cell Barcode）以及分子标识符（UMI）的设计上各有针对性。</p>
+<p>DNBelab C 系列单细胞测序技术包含 <strong>scRNA-seq（转录组）</strong>、<strong>scATAC-seq（染色质开放度）</strong>、<strong>scVDJ（免疫组库）</strong> 与 <strong>C6 多样本 RNA / CRISPR 扰动捕获</strong> 平台。不同文库在物理结构、接头组成、条形码（Cell Barcode）以及分子标识符（UMI）的设计上各有针对性。</p>
 <p>本文档汇总展示各组学的物理文库全貌、碱基坐标区间、固定接头序列及 <code>--customize</code> 提取参数配置。</p>
 <hr />
 <h2 id="1-scrna-seq">1. scRNA-seq 文库结构 <a id="scrna"></a><a class="headerlink" href="#1-scrna-seq" title="Permanent link">&para;</a></h2>
@@ -1816,7 +1838,39 @@
 <p>scVDJ 参数配置与自定义读长结构详见 <a href="parameter/scVDJ.html#darkreaction">scVDJ 参数说明：暗反应与自定义读长结构</a>。</p>
 </blockquote>
 <hr />
-<h2 id="4">4. 全技术文库特征与配置速查<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h2 id="4-c6-rna-crispr">4. C6 多样本 RNA 与 CRISPR 文库结构 <a id="c6-crispr"></a><a class="headerlink" href="#4-c6-rna-crispr" title="Permanent link">&para;</a></h2>
+<p>C6 混合建库（<code>scRNAC6</code>）与 C6 CRISPR 扰动捕获复用一致的 3 段式细胞条形码、UMI 与样本探针（Probe）结构，物理双端测序<strong>默认采用 <code>read_order = R2R1</code></strong>（即物理 Read 2 携带 Barcode / UMI / Probe，物理 Read 1 携带 cDNA 或 CRISPR Guide 序列；若测序未交换可在配置中设 <code>read_order,R1R2</code>）。</p>
+<p>下表坐标基于<strong>逻辑 R1</strong>（经 <code>read_order</code> 映射后的 Barcode 端，1-based 闭区间）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">暗反应模式</th>
+<th style="text-align: left;">Cell Barcode (3 段共 30 bp)</th>
+<th style="text-align: left;">UMI (10 bp)</th>
+<th style="text-align: left;">Sample Probe (10 bp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>无暗反应 (<code>unset</code>)</strong></td>
+<td style="text-align: left;"><code>1–10</code>、<code>14–23</code>、<code>27–36</code></td>
+<td style="text-align: left;"><code>43–52</code></td>
+<td style="text-align: left;"><code>85–94</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>暗反应 (<code>R1</code>)</strong></td>
+<td style="text-align: left;"><code>1–10</code>、<code>11–20</code>、<code>21–30</code></td>
+<td style="text-align: left;"><code>31–40</code></td>
+<td style="text-align: left;"><code>41–50</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>C6 Oligo 文库</strong>：逻辑 R1 提取 3 段 Cell Barcode（<code>1–10</code>、<code>14–23</code>、<code>27–36</code>）与 UMI（<code>43–52</code>）；逻辑 R2 提取双端 UMI 与微珠标签（<code>1–10</code>、<code>17–26</code>、<code>30–39</code>、<code>43–52</code>）。</li>
+<li><strong>C6 CRISPR 文库</strong>：逻辑 R2 携带 guide protospacer 与 scaffold 序列，默认匹配模式为 <code>(BC)GTTTTAGAGCTAGAAATAGC</code>，支持通过 <code>guides.csv</code> 的 <code>pattern</code> 列逐条自定义前后侧翼与变长 guide。</li>
+</ul>
+<hr />
+<h2 id="5">5. 全技术文库特征与配置速查<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1903,7 +1957,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

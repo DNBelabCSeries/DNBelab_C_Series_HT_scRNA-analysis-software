@@ -810,17 +810,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1530,17 +1519,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1592,14 +1570,15 @@
 <p><strong>Tip:</strong> Parameter specifications are based on current command-line help outputs. Examples can be used directly as operational templates.</p>
 </blockquote>
 <h2 id="main-analysis-workflow-run">Main Analysis Workflow (run) <a id="主分析流程-run"></a><a class="headerlink" href="#main-analysis-workflow-run" title="Permanent link">&para;</a></h2>
-<h3 id="usage">Usage <a id="usage"></a><a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>vdj<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>sample1<span class="w"> </span>--fastqs<span class="w"> </span>/data/tcr<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--ref<span class="w"> </span>human<span class="w"> </span>--chain<span class="w"> </span>TR<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--beadstrans<span class="w"> </span>/results/rna/outs/singlecell.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help">Full Command-Line Help<a class="headerlink" href="#full-command-line-help" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools vdj run --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>vdj<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1645,6 +1624,7 @@ Analysis<span class="w"> </span>Settings:
 <span class="w">  </span>--sample_read_pairs<span class="w"> </span>&lt;INT&gt;<span class="w">    </span>Subsample<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span><span class="nb">read</span><span class="w"> </span>pairs<span class="w"> </span>from<span class="w"> </span>input<span class="w"> </span>FASTQ<span class="w"> </span>file<span class="o">(</span>s<span class="o">)</span><span class="w"> </span><span class="o">(</span>e.g.,
 <span class="w">                               </span><span class="sb">`</span><span class="m">1000000</span><span class="sb">`</span><span class="o">)</span>.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings" title="Permanent link">&para;</a></h4>
 <table>
@@ -1884,7 +1864,7 @@ CCTGGACTCCTGGGCCCCAG
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

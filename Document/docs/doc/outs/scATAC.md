@@ -21,7 +21,7 @@
 | **细胞元数据明细**<br>• `singlecell.csv` | `CSV` | 记录每个细胞条形码的片段数、峰数、TSS/Peak 区域片段数、Cutsite 计数及真实细胞识别。<br>• **质控筛选**: 统一根据 `is_cell_barcode == 1` 筛选真实细胞。 |
 | **实验指标汇总**<br>• `metrics_summary.xls` | `TSV 文本` | 实验整体测序质量、比对率、细胞数、中位片段数、TSS 富集等全局统计指标。<br>• **读取规范**: 制表符文本，R 用 `read.delim()`，Python 用 `pd.read_csv(sep='\t')`。 |
 | **交互式网页报告**<br>• `<sample>_scATAC_report.html` | `HTML` | 一站式可视化质控与分析报告，交互式查看细胞排序曲线、TSS 富集模式、片段长度分布及细胞聚类等。<br>• **打开方式**: 无需网络，双击在任意现代桌面浏览器中直接打开。 |
-| **基因组比对记录**<br>• `alignment.fragments.sorted.tagged.bam`<br>• `alignment.fragments.sorted.tagged.bam.bai` | `BAM`<br>`BAI / CSI` | 携带纠错细胞标签（`CB`, `CR`）的基因组坐标排序比对文件。<br>• **生成条件**: 分析需添加 `--need_bam` 参数；支持 IGV 基因座比对复核。 |
+| **基因组比对记录**<br>• `alignment.fragments.sorted.tagged.bam`<br>• `alignment.fragments.sorted.tagged.bam.bai` | `BAM`<br>`BAI / CSI` | 携带纠错细胞标签（`CB`, `CR`）的基因组坐标排序比对文件。<br>• **生成条件**: 默认生成（可使用 `--no_bam` 参数跳过）；支持 IGV 基因座比对复核。 |
 | **峰注释**<br>• `peak_annotation.tsv` | `TSV` | 过滤后 peaks 的基因关联（可选），详见[注释字段](#peak-annotation)。 |
 | **可选诊断**<br>• `cell_classification.csv`<br>• `whitelist_contamination*.json` | `CSV` / `JSON` | 双物种分类及 C4 白名单诊断，生成时交付。 |
 
@@ -50,13 +50,13 @@ outs/
 ├── singlecell.csv                              # 细胞级别质控与元数据汇总表 (含 is_cell_barcode)
 ├── metrics_summary.xls                         # 实验质控与分析质量指标汇总表 (制表符分隔 TSV)
 ├── <sample>_scATAC_report.html                 # 交互式综合网页质控与分析报告
-├── alignment.fragments.sorted.tagged.bam       # 坐标排序的比对 BAM 文件 (启用 --need_bam 时输出)
+├── alignment.fragments.sorted.tagged.bam       # 坐标排序的比对 BAM 文件 (默认生成，可用 --no_bam 跳过)
 └── alignment.fragments.sorted.tagged.bam.bai   # 比对索引文件 (超长染色体可为 .csi)
 ```
 
 <a id="v32-outputs"></a>
 
-raw/filtered peak 矩阵同时提供 H5。矩阵默认统计 cutsite；cell calling、FRIP 和 TSS 比例仍按唯一 fragment 统计。BAM 需启用 `--need_bam`，索引可为 BAI 或 CSI。
+raw/filtered peak 矩阵同时提供 H5。矩阵默认统计 cutsite；cell calling、FRIP 和 TSS 比例仍按唯一 fragment 统计。默认输出比对 BAM（可用 `--no_bam` 跳过），索引可为 BAI 或 CSI。
 
 ## 文件详细说明 <a id="详细文件说明"></a>
 
@@ -221,7 +221,7 @@ raw/filtered peak 矩阵同时提供 H5。矩阵默认统计 cutsite；cell call
     *   **下游元数据对接**: 可直接作为 Signac、ArchR 或 Scanpy 对象的细胞元数据（Cell Metadata / `adata.obs`）。
 *   **说明**: `peak_region_fragments` 与 `peak_region_cutsites` 分别记录片段数与切割端点计数；仅配套工具输出该端点统计时才有值，缺失不应视作 0。
 
-`totalFrags` 为包含重复支持的片段读段对数，`fragments` 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例以核内片段为分母；Targeting 散点图则以全部唯一 `fragments` 为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 `.tbi` 索引。ATAC 聚类对象位于处理中间目录，不作为 `outs/analysis/` 文件包发布。
+`totalFrags` 为包含重复支持的片段读段对数，`fragments` 为去重后的唯一片段数。报告汇总 FRIP/TSS 比例及小提琴图/Targeting 散点图统一以细胞核唯一片段（剔除线粒体和叶绿体片段）为分母，归一化 TSS 富集曲线是另一种信号。空片段 gzip 文件可能没有 `.tbi` 索引。ATAC 聚类对象位于处理中间目录，不作为 `outs/analysis/` 文件包发布。
 
 #### *_scATAC_report.html
 

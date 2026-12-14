@@ -1228,6 +1228,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Error Classification &amp; Troubleshooting Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detail-error-codes-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detail Error Codes Quick Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1647,6 +1664,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Error Classification &amp; Troubleshooting Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detail-error-codes-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detail Error Codes Quick Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1723,13 +1757,14 @@
 <h3 id="1-basic-environment-verification">1. Basic Environment Verification<a class="headerlink" href="#1-basic-environment-verification" title="Permanent link">&para;</a></h3>
 <p>Before launching large-scale production analyses, verify the following prerequisites:
 * <strong>Software Version</strong>: Confirm your installation by running <code>dnbc4tools --version</code> (ensuring it matches <code>3.2</code> or higher);
-* <strong>Tool Dependencies</strong>: Ensure that native system dependencies (such as STAR, SAMtools, MACS2, etc.) are available in the system <code>$PATH</code>;
+* <strong>Tool Dependencies</strong>: Ensure that native system dependencies (such as STAR, SAMtools, MACS3, etc.) are available in the system <code>$PATH</code>;
 * <strong>Input Integrity</strong>: Paired-end FASTQ files must be intact, uncorrupted, and properly paired (MD5 checksum validation is recommended);
 * <strong>Reference Compatibility</strong>: Ensure reference files (FASTA, GTF, and aligner indexes) match the experimental organism and library chemistry version.</p>
 <h3 id="2-preflight-snapshot-run-locking">2. Preflight Snapshot &amp; Run Locking<a class="headerlink" href="#2-preflight-snapshot-run-locking" title="Permanent link">&para;</a></h3>
 <p>At startup, the pipeline executes strict preflight checks before any heavy computation:
 * <strong>Preflight Snapshot (<code>logs/preflight.json</code>)</strong>: Records resolved execution parameters including thread count (<code>Threads</code>), requested execution steps (<code>Steps</code>), reference genome directory (<code>Reference</code>), library chemistry protocol (<code>Chemistry</code>), and the memory budget (<code>resource_budget</code>, detailing available system RAM and configured ceilings);
-* <strong>Exclusive Run Lock (<code>logs/run.lock</code>)</strong>: An exclusive filesystem lock file is established under the log directory during execution to prevent concurrent write collisions on the same output directory. If a run is terminated abnormally by external signals (e.g. <code>kill -9</code>), confirm the previous process is dead before removing the lock or retrying.</p>
+* <strong>Exclusive Run Lock (<code>logs/run.lock</code>)</strong>: A single-file atomic exclusive lock (<code>run.lock</code>) is established under the log directory during execution to prevent concurrent write collisions on the same output directory. If a run is terminated abnormally by external signals (e.g., <code>kill -9</code>), confirm the previous process has exited and use <code>--force-unlock</code> to recover safely;
+* <strong>Run-Directory Temp Isolation &amp; Automatic HDF5 Lock Fallback</strong>: All runtime temporary directories are isolated inside <code>&lt;outdir&gt;/&lt;name&gt;/logs/</code> rather than leaking into system <code>/tmp</code>. For <code>rna</code>, <code>atac</code>, and <code>crispr</code> pipelines, <code>dnbc4tools</code> automatically detects HDF5 file-locking failures on shared/network filesystems (such as NFS, Lustre, or GPFS) at startup and falls back gracefully without requiring manual <code>HDF5_USE_FILE_LOCKING=FALSE</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Batch Script Generation vs. Execution</p>
 <ul>
@@ -1769,7 +1804,7 @@
 </code></pre></div></li>
 <li><strong>Recorded Information</strong>:</li>
 <li>Initialization, input parameters, progress milestones, and completion status for every bioinformatics stage (<code>data/QC</code>, <code>alignment</code>, <code>count</code>, <code>similarity</code>, <code>analysis</code>, <code>report</code>, etc.);</li>
-<li>Exact shell invocations, working directories, and standard output streams for underlying algorithms and external tools (STAR, SAMtools, MACS2);</li>
+<li>Exact shell invocations, working directories, and standard output streams for underlying algorithms and external tools (STAR, SAMtools, MACS3);</li>
 <li>Processed biological metrics including cell counts, feature dimensions, and matrix shapes;</li>
 <li><strong>Resource Profiling &amp; Timing</strong>: Stage elapsed durations (seconds) are always recorded. When <code>export DNBC4TOOLS_PROFILE_RESOURCES=1</code> is set, the main log also outputs detailed CPU and resident memory usage (e.g., <code>process CPU user=142.50s, system=18.20s; process lifetime peak RSS=12.45 GiB</code>).</li>
 </ul>
@@ -1851,7 +1886,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>TOOL</code></strong></td>
-<td style="text-align: left;"><strong>External tool or binary failure</strong><br>• STAR out of memory (OOM killed)<br>• MACS2 or SAMtools error or terminated by signal<br>• Shared dynamic library incompatibilities (<code>glibc</code>, <code>libz</code>)</td>
+<td style="text-align: left;"><strong>External tool or binary failure</strong><br>• STAR out of memory (OOM killed)<br>• MACS3 or SAMtools error or terminated by signal<br>• Shared dynamic library incompatibilities (<code>glibc</code>, <code>libz</code>)</td>
 <td style="text-align: left;">• Open <code>logs/errors.jsonl</code> to review the command and <code>context.stderr_tail</code>;<br>• Increase RAM allocation or reduce thread counts if out-of-memory occurs;<br>• Verify system shared libraries.</td>
 </tr>
 <tr>
@@ -1868,6 +1903,54 @@
 <td style="text-align: left;"><strong><code>INTERNAL</code></strong></td>
 <td style="text-align: left;"><strong>Unexpected Python runtime exception</strong><br>• Unhandled corner case or internal logic exception</td>
 <td style="text-align: left;">• Note the 12-character <code>Error ID</code> from the console;<br>• Extract the complete <code>traceback</code> from <code>logs/errors.jsonl</code> for in-depth resolution.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detail-error-codes-quick-reference">Detail Error Codes Quick Reference<a class="headerlink" href="#detail-error-codes-quick-reference" title="Permanent link">&para;</a></h3>
+<p><code>rna mkref</code> and <code>atac mkref</code> record <code>genome_sha256</code> and <code>gtf_sha256</code> digests in the reference manifest and validate them automatically before alignment. When a failure matches a known condition, the console and <code>logs/errors.jsonl</code> display a fine-grained detail code and remediation hint:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Detail Code</th>
+<th style="text-align: left;">Trigger Condition</th>
+<th style="text-align: left;">Recommended Remediation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>REF-001</code></strong></td>
+<td style="text-align: left;">GTF line or attribute validation failed</td>
+<td style="text-align: left;">Fix the reported GTF line/attribute issue (or use Ensembl/GENCODE GTF) and rebuild with <code>mkref</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>REF-002</code></strong></td>
+<td style="text-align: left;">Incomplete STAR index directory</td>
+<td style="text-align: left;">Rebuild the RNA reference directory with <code>dnbc4tools rna mkref</code> before running alignment</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>REF-003</code></strong></td>
+<td style="text-align: left;">Reference FASTA/GTF validation failed (SHA-256 mismatch or corrupted file)</td>
+<td style="text-align: left;">Restore the unmodified FASTA/GTF files or rebuild the reference directory with <code>mkref</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>INPUT-001</code></strong></td>
+<td style="text-align: left;">Missing FASTQ path, R1/R2 pairing mismatch, or permission error</td>
+<td style="text-align: left;">Verify FASTQ paths, read-pair naming, and file permissions</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>INPUT-002</code></strong></td>
+<td style="text-align: left;"><code>consistent_cells</code> barcode length or format mismatch</td>
+<td style="text-align: left;">Check that <code>consistent_cells</code> barcode lengths and formats match the current sample/matrix</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CFG-001</code></strong></td>
+<td style="text-align: left;">Conflicting CLI flags or <code>multi.csv</code> options (e.g., conflicting <code>no_bam</code> and legacy <code>need_bam</code>)</td>
+<td style="text-align: left;">Remove conflicting options from the CLI flags or configuration CSV and retry</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SYS-001</code></strong></td>
+<td style="text-align: left;">Open file descriptor limit exceeded (<code>Too many open files</code>)</td>
+<td style="text-align: left;">Increase the open-file limit (<code>ulimit -n 65536</code> or higher) on the compute node and retry</td>
 </tr>
 </tbody>
 </table>
@@ -1940,7 +2023,7 @@ dnbc4tools<span class="w"> </span>validate-artifacts<span class="w"> </span>--sa
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

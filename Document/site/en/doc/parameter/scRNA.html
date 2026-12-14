@@ -754,17 +754,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -815,17 +804,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -869,17 +847,6 @@
     <span class="md-ellipsis">
       
         Usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#full-command-line-help_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
       
     </span>
   </a>
@@ -1652,17 +1619,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1713,17 +1669,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1767,17 +1712,6 @@
     <span class="md-ellipsis">
       
         Usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#full-command-line-help_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
       
     </span>
   </a>
@@ -1837,14 +1771,15 @@
 Parameter specifications are based on the latest command-line help messages. Examples can be used directly as operational templates.</p>
 </blockquote>
 <h2 id="main-analysis-workflow-run">Main Analysis Workflow (run) <a id="v32-options"></a> <a id="主分析流程-run"></a><a class="headerlink" href="#main-analysis-workflow-run" title="Permanent link">&para;</a></h2>
-<h3 id="usage">Usage <a id="usage"></a><a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>rna<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>sample1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--fastqs<span class="w"> </span>/data/rna<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--genomeDir<span class="w"> </span>/reference/rna<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help">Full Command-Line Help<a class="headerlink" href="#full-command-line-help" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools rna run --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>rna<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1909,6 +1844,7 @@ Analysis<span class="w"> </span>Settings:
 <span class="w">                             </span><span class="sb">`</span><span class="s2">"--outFilterMismatchNmax 10 --outFilterMultimapNmax 1"</span><span class="sb">`</span><span class="o">)</span>.<span class="w"> </span>Unknown<span class="w"> </span>or<span class="w"> </span>ineffective<span class="w"> </span>options
 <span class="w">                             </span>are<span class="w"> </span>rejected.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings" title="Permanent link">&para;</a></h4>
 <table>
@@ -2207,7 +2143,7 @@ If different sequencing batches of the same library batch exhibit differing dark
 <blockquote>
 <p><strong>Library Structure Reference</strong>: For complete library linker sequences, physical segment coordinates, and dark reaction schematics, see <a href="../library_structure.html">Library Structure</a>.</p>
 </blockquote>
-<h5 id="syntax-rules-requirements">Syntax Rules &amp; Requirements<a class="headerlink" href="#syntax-rules-requirements" title="Permanent link">&para;</a></h5>
+<p><strong>Syntax Rules &amp; Requirements</strong></p>
 <ul>
 <li><strong>Syntax</strong>: <code>"&lt;type&gt;,&lt;read&gt;:&lt;start&gt;-&lt;end&gt;"</code>, delimited by semicolons <code>;</code>.</li>
 <li><code>cb</code>: Cell Barcode (composed of 2 or 3 segments);</li>
@@ -2215,7 +2151,7 @@ If different sequencing batches of the same library batch exhibit differing dark
 <li><code>R1</code> / <code>R2</code>: Usable read sequence interval.</li>
 <li><strong>Rule</strong>: Must be passed <strong>twice sequentially</strong> for scRNA: first for cDNA, second for oligo.</li>
 </ul>
-<h5 id="scenario-comparisons-how-to-strip-fixed-linker-sequences">Scenario Comparisons: How to Strip Fixed Linker Sequences<a class="headerlink" href="#scenario-comparisons-how-to-strip-fixed-linker-sequences" title="Permanent link">&para;</a></h5>
+<p><strong>Scenario Comparisons: How to Strip Fixed Linker Sequences</strong></p>
 <h6 id="example-a-non-dark-reaction-mode-full-sequencing-stripping-fixed-linkers">Example A: Non-Dark Reaction Mode (Full Sequencing, Stripping Fixed Linkers)<a class="headerlink" href="#example-a-non-dark-reaction-mode-full-sequencing-stripping-fixed-linkers" title="Permanent link">&para;</a></h6>
 <p>In standard sequencing mode or sequencing without dark reactions, reads contain invariant linker sequences. If invariant bases are incorporated into barcodes, demultiplexing will fail. <strong>Directly skipping linker intervals safely removes them</strong>:</p>
 <ul>
@@ -2269,7 +2205,8 @@ If different sequencing batches of the same library batch exhibit differing dark
 <span class="w">  </span>--fasta<span class="w"> </span>genome.fa<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--species<span class="w"> </span>human<span class="w"> </span>--genomeDir<span class="w"> </span>/reference/rna<span class="w"> </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help_1">Full Command-Line Help<a class="headerlink" href="#full-command-line-help_1" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools rna mkref --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>rna<span class="w"> </span>mkref<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -2305,6 +2242,7 @@ Advanced<span class="w"> </span>Settings:
 <span class="s2">                      --genomeSAsparseD 2"</span><span class="sb">`</span><span class="o">)</span>.<span class="w"> </span>Preflight<span class="w"> </span>rejects<span class="w"> </span>alignment-only,<span class="w"> </span>unknown<span class="w"> </span>and<span class="w"> </span>mkref-managed<span class="w"> </span>parameters.
 <span class="w">  </span>--noindex<span class="w">           </span>Skip<span class="w"> </span>the<span class="w"> </span>STAR<span class="w"> </span>index-generation<span class="w"> </span>step.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables_1">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables_1" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings_1">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings_1" title="Permanent link">&para;</a></h4>
 <table>
@@ -2426,27 +2364,26 @@ Advanced<span class="w"> </span>Settings:
 </code></pre></div>
 <p><strong>Single-Species <code>ref.json</code> Example:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/star"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"genome.fa"</span>
 <span class="w">  </span><span class="p">],</span>
 <span class="w">  </span><span class="nt">"input_gtf_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"genes.gtf"</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/Homo_sapiens/star/mtgene.list"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star/mtgene.list"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Dual-Species <code>ref.json</code> Example:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/star"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_and_mouse"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="s2">"human.fa"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"mouse.fa"</span>
@@ -2455,8 +2392,13 @@ Advanced<span class="w"> </span>Settings:
 <span class="w">    </span><span class="s2">"human.gtf"</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">"mouse.gtf"</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scRNA/human_and_mouse/star/mtgene.list"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_and_mouse"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star/mtgene.list"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2466,7 +2408,8 @@ Advanced<span class="w"> </span>Settings:
 <h3 id="usage_2">Usage<a class="headerlink" href="#usage_2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>rna<span class="w"> </span>multi<span class="w"> </span>--list<span class="w"> </span>samples.tsv<span class="w"> </span>--genomeDir<span class="w"> </span>/reference/rna<span class="w"> </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help_2">Full Command-Line Help<a class="headerlink" href="#full-command-line-help_2" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools rna multi --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>rna<span class="w"> </span>multi<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -2493,6 +2436,7 @@ Analysis<span class="w"> </span>Settings:
 <span class="w">  </span>--end5<span class="w">             </span>Enable<span class="w"> </span><span class="m">5</span><span class="err">'</span>-end<span class="w"> </span>single-cell<span class="w"> </span>transcriptome<span class="w"> </span>analysis.
 <span class="w">  </span>--no_bam<span class="w">           </span>Skip<span class="w"> </span>BAM<span class="w"> </span>file<span class="w"> </span>generation<span class="w"> </span><span class="k">for</span><span class="w"> </span>every<span class="w"> </span>sample<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>generated<span class="w"> </span>scripts.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables_2">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables_2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2593,7 +2537,7 @@ SampleB /data/B_cDNA_L1_R1.fq.gz,/data/B_cDNA_L2_R1.fq.gz;/data/B_cDNA_L1_R2.fq.
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

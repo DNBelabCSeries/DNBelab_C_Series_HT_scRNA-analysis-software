@@ -27,10 +27,16 @@ This glossary defines the terms used in the 3.2 documentation to distinguish exp
 | 数据整合 | data integration | Downstream joint modeling of samples or modalities. The need for batch correction depends on the experimental design. |
 | 组合报告 | combined report | A report presenting metrics and plots from multiple modules. Generating it does not itself perform joint dimensionality reduction, clustering, or batch correction across modalities. |
 | 批次汇总报告 | batch summary report | A C6 report summarizing shared library metrics and cross-sample comparisons, distinct from per-sample reports. |
+| 切割位点 | cutsite | Tn5 transposition cleavage endpoint after 9-bp staggered-cut offset adjustment. In v3.2 scATAC, peak calling and matrix counts default to cutsites, whereas FRIP, TSS, and cell calling remain unique-fragment based. |
+| 读段顺序 | read_order | Mapping order from physical paired-end FASTQs to logical ends (`R2R1` or `R1R2`). C6 RNA and CRISPR default to `R2R1` (physical R2 carries barcode/UMI/probe). |
+| 扰动捕获与阳性调用 | guide capture & protospacer calling | C6 CRISPR guide matching (with Hamming-1 posterior rescue), two-component GMM protospacer calling on `log10(1 + UMI)`, and sSeq target-gene perturbation DE. |
+| 双向背景预测带 | bidirectional background prediction bands | Continuous mixed-species classification bands fitted via two-stage robust Huber regression, replacing legacy rigid cutoffs. |
+| 跨基因同 UMI 冲突裁决 | cross-gene duplicate UMI arbitration | Resolves UMIs mapped to multiple genes within the same cell by keeping the strictly highest-read gene and discarding ties. |
+| 阶段指纹 | stage fingerprint | Integrity hash binding stage contract, inputs, and parameters to determine safe stage reuse during `--resume`. |
 
 ## Related Documentation {#related-documentation}
 
-- [Workflow Overview](pipeline/pipeline.md)
-- [C6 Outputs](outs/c6.md)
-- [Multi-Omics Workflow](pipeline/multi.md)
-- [Downstream Analysis Guide](io.md)
+- [Workflow Overview](pipeline/pipeline.en.md)
+- [C6 Outputs](outs/c6.en.md)
+- [Multi-Omics Workflow](pipeline/multi.en.md)
+- [Downstream Analysis Guide](io.en.md)

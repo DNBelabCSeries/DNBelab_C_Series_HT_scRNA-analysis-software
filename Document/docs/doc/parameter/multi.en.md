@@ -22,7 +22,8 @@ dnbc4tools multi run \
 | `--outdir` | No | Analysis root, default current directory |
 | `--threads` | No | Number of CPU threads to use [default: all available cores] |
 
-### Complete CLI Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools multi run --help</code>)</summary>
 
 ```shell
 $ dnbc4tools multi run --help
@@ -46,6 +47,8 @@ Basic Settings:
   --threads <INT>  Number of CPU threads to use [default: all available cores].
 ```
 
+</details>
+
 `rna multi` and `atac multi` only generate per-sample scripts. `multi run` executes analysis.
 
 ## CSV configuration rules <a id="csv-config-specification"></a>
@@ -57,6 +60,7 @@ Modality sections use `key,value` rows. `[libraries]` is a table with headers.
 | `[rna]` | RNA reference, chemistry and cell calling |
 | `[atac]` | ATAC reference, peak calling and filters |
 | `[vdj-t]` / `[vdj-b]` | TCR / BCR reference and assembly |
+| `[crispr]` | C6 CRISPR guide capture reference and calling (requires `[samples]`) |
 | `[libraries]` | Required mapping of FASTQ directories to modalities |
 
 Use `true/false` for booleans. Quote comma-containing values, for example `darkreaction,"R1,R1R2"`. Global `[rna] expectcells` and `[atac] jaccard_cutoff` accept `auto`. Absolute input paths are recommended.
@@ -101,8 +105,9 @@ VDJ uses RNA cell information by default; set `beadstrans` for another cell tabl
 | Section | Common settings | Full reference |
 | :--- | :--- | :--- |
 | `[rna]` | `genomeDir`, `chemistry`, `darkreaction`, `expectcells`, `forcecells`, `minumi`, `consistent_cells`, `calling_method`, `no_introns`, `end5`, `no_bam`, `star_parameters`, `sample_read_pairs` | [RNA](scRNA.md) |
-| `[atac]` | `genomeDir`, `darkreaction`, `forcecells`, `frags_cutoff`, `tss_cutoff`, `jaccard_cutoff`, `merge_cutoff`, `need_bam`, `sample_read_pairs` | [ATAC](scATAC.md) |
+| `[atac]` | `genomeDir`, `darkreaction`, `forcecells`, `frags_cutoff`, `tss_cutoff`, `jaccard_cutoff`, `merge_cutoff`, `peak_fragments`, `peak_signal`, `peak_snr_filter`, `matrix_count_mode`, `no_bam`, `sample_read_pairs` | [ATAC](scATAC.md) |
 | `[vdj-t]` / `[vdj-b]` | `ref`, `beadstrans`, `darkreaction`, `customize`, `keep_all_cells`, `r2_only`, `enrichment_primers`, `sample_read_pairs` | [VDJ](scVDJ.md) |
+| `[crispr]` | `ref`, `darkreaction`, `read_order`, `min_crispr_umi`, `no_bam` | [C6 & CRISPR](c6.md#crispr-settings) |
 
 Ordinary RNA requires explicit chemistry and dark cycles together. Repeat `customize` as required for libraries; keep one definition for other scalar options.
 

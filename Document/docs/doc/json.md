@@ -1,23 +1,22 @@
 # JSON 配置说明
 
-本文档用于说明 `dnbc4tools` 中用于定义文库结构的 JSON 配置格式。
+> **版本提示**：本文档介绍早期的 JSON 文库结构配置格式（用于 `scRNAv2HT` 等兼容场景）。3.2 版本的日常命令行自定义推荐直接使用 `--customize` 参数，完整文库坐标与示意图请参阅 [文库结构](library_structure.md)。
 
 ## 文库结构
 
 该配置用于描述 `scRNAv2HT` 试剂盒文库结构。
 
-
-
-
 #### cDNA 文库结构
-<img src="./images/cDNA_library.jpg" alt="cDNA Library Structure">
 
-
-
-
+<div style="text-align: center; margin: 16px 0;" markdown="block">
+<img src="./images/cDNA_library.jpg" alt="cDNA Library Structure" style="max-width: 100%; border-radius: 8px;">
+</div>
 
 #### Oligo 文库结构
-<img src="./images/oligo_library.jpg" alt="Oligo Library Structure">
+
+<div style="text-align: center; margin: 16px 0;" markdown="block">
+<img src="./images/oligo_library.jpg" alt="Oligo Library Structure" style="max-width: 100%; border-radius: 8px;">
+</div>
 
 
 ## JSON 字段解释

@@ -1,3 +1,4 @@
+<div class="doc-hero" markdown="block">
 <div class="doc-hero-badge">
   <span class="doc-badge-pill">v3.2 Development Documentation</span>
   <span class="doc-badge-sub">DNBC4TOOLS Single-Cell Suite</span>
@@ -5,12 +6,13 @@
 
 # DNBelab C Series™ HT Single-Cell Analysis Software
 
-A single-cell analysis toolkit for DNBelab C Series™ sequencing data. CLI tool: **`dnbc4tools`**. Supports single-cell RNA, ATAC, V(D)J, and C6 multi-sample pipelines with quality control, quantification, annotation, and interactive HTML reporting.
+A single-cell analysis toolkit for DNBelab C Series™ sequencing data. CLI tool: **`dnbc4tools`**. Supports single-cell RNA, ATAC, V(D)J, C6 multi-sample, and CRISPR perturbation pipelines with quality control, quantification, annotation, and interactive HTML reporting.
 
 <div class="doc-actions">
 <a href="doc/quickstart.html" class="doc-btn-primary">Quick Start →</a>
 <a href="doc/installation.html" class="doc-btn-outline">Installation Guide</a>
 <a href="doc/migration.html" class="doc-btn-outline">Upgrade Guide (3.1 → 3.2)</a>
+</div>
 </div>
 
 ## Analysis Modalities
@@ -57,7 +59,7 @@ A single-cell analysis toolkit for DNBelab C Series™ sequencing data. CLI tool
   <span class="doc-module-tag">C6</span>
   <h3>C6 Multiplexed RNA</h3>
 </div>
-<p>Supports sample barcode demultiplexing and generates separate results for each sample.</p>
+<p>Supports sample barcode demultiplexing with optional CRISPR perturbation analysis and generates separate results for each sample.</p>
 <div class="doc-module-links">
 <a class="doc-pill-link" href="doc/pipeline/c6.html">Workflow</a>
 <a class="doc-pill-link" href="doc/parameter/c6.html">Parameters</a>

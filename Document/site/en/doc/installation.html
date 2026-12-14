@@ -406,69 +406,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#installation-process" class="md-nav__link">
+  <a href="#installation-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation Process
+        Installation &amp; Verification
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Installation Process">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#step-1-extract-the-package" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 1: Extract the Package
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#step-2-verify-directory-structure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 2: Verify Directory Structure
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification-testing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification &amp; Testing
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Verification &amp; Testing">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#basic-functionality-test" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Basic Functionality Test
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1567,69 +1511,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#installation-process" class="md-nav__link">
+  <a href="#installation-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation Process
+        Installation &amp; Verification
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Installation Process">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#step-1-extract-the-package" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 1: Extract the Package
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#step-2-verify-directory-structure" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Step 2: Verify Directory Structure
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification-testing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification &amp; Testing
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Verification &amp; Testing">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#basic-functionality-test" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Basic Functionality Test
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1652,7 +1540,7 @@
 
 <h1 id="dnbelab-c-seriestm-software-installation">DNBelab C Series™ Software Installation<a class="headerlink" href="#dnbelab-c-seriestm-software-installation" title="Permanent link">&para;</a></h1>
 <p>This guide describes the system requirements, software download, installation procedure, and verification steps for the DNBelab C Series™ HT Single-Cell Analysis Software (dnbc4tools).</p>
-<h2 id="system-requirements">System Requirements <a id="system-requirements"></a><a class="headerlink" href="#system-requirements" title="Permanent link">&para;</a></h2>
+<h2 id="system-requirements">System Requirements<a class="headerlink" href="#system-requirements" title="Permanent link">&para;</a></h2>
 <p>dnbc4tools requires the following system and hardware environment:</p>
 <table>
 <thead>
@@ -1677,6 +1565,12 @@
 <td style="text-align: left;">Requires x86-64 compatible processors</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>Runtime &amp; Dependencies</strong></td>
+<td style="text-align: left;">Python 3.14</td>
+<td style="text-align: left;">Bundled in release</td>
+<td style="text-align: left;">Self-contained runtime; extract and run with no manual dependency setup</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Memory (RAM)</strong></td>
 <td style="text-align: left;">50 GB</td>
 <td style="text-align: left;">128 GB or higher</td>
@@ -1691,19 +1585,22 @@
 </tbody>
 </table>
 <hr />
-<h2 id="software-download">Software Download <a id="software-download"></a><a class="headerlink" href="#software-download" title="Permanent link">&para;</a></h2>
+<h2 id="software-download">Software Download<a class="headerlink" href="#software-download" title="Permanent link">&para;</a></h2>
 <h3 id="dnbc4tools-32">dnbc4tools 3.2<a class="headerlink" href="#dnbc4tools-32" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Development documentation — package not yet available</p>
 <p>Version 3.2 has not been formally released. Its installation package is not yet available for download; the release date, download URL, package name, and checksums await confirmation. The installation paths and commands below are examples to use once the release package is available.</p>
 </div>
-<div style="margin-top: 15px;">
-<p><strong>Looking for older versions?</strong><br>
-  Use the version switcher in the header to view the complete 3.1 manual. For earlier releases, please refer to the <a href="./installation_previous.html">Previous Installation Guide</a>.</p>
+<div class="doc-callout doc-callout-info">
+<p><strong>Looking for older versions?</strong> Use the version switcher in the header to view the complete 3.1 manual. For earlier releases, please refer to the <a href="./installation_previous.html">Previous Installation Guide</a>.</p>
 </div>
 <hr />
-<h2 id="installation-process">Installation Process <a id="installation-process"></a><a class="headerlink" href="#installation-process" title="Permanent link">&para;</a></h2>
-<h3 id="step-1-extract-the-package">Step 1: Extract the Package<a class="headerlink" href="#step-1-extract-the-package" title="Permanent link">&para;</a></h3>
+<h2 id="installation-verification">Installation &amp; Verification <a id="installation-process"></a><a id="verification--testing"></a><a class="headerlink" href="#installation-verification" title="Permanent link">&para;</a></h2>
+<div class="qs-stepper">
+<div class="qs-step">
+<div class="qs-step-title">
+<p>Extract the Package</p>
+</div>
 <p>Extract the dnbc4tools package to your preferred directory (example uses <code>/opt/software</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Navigate to target directory</span>
 <span class="nb">cd</span><span class="w"> </span>/opt/software
@@ -1711,7 +1608,11 @@
 <span class="c1"># Extract the package</span>
 tar<span class="w"> </span>-xzvf<span class="w"> </span>dnbc4tools-3.2.tar.gz
 </code></pre></div>
-<h3 id="step-2-verify-directory-structure">Step 2: Verify Directory Structure<a class="headerlink" href="#step-2-verify-directory-structure" title="Permanent link">&para;</a></h3>
+</div>
+<div class="qs-step">
+<div class="qs-step-title">
+<p>Verify Directory Structure</p>
+</div>
 <p>After extraction, the directory structure is organized as follows:</p>
 <div class="highlight"><pre><span></span><code>dnbc4tools3.2/
 ├── dnbc4tools          # Main executable launcher
@@ -1720,9 +1621,11 @@ tar<span class="w"> </span>-xzvf<span class="w"> </span>dnbc4tools-3.2.tar.gz
 ├── misc/               # Configuration and auxiliary resources
 └── sourceC4.bash       # Environment configuration script
 </code></pre></div>
-<hr />
-<h2 id="verification-testing">Verification &amp; Testing <a id="verification--testing"></a><a class="headerlink" href="#verification-testing" title="Permanent link">&para;</a></h2>
-<h3 id="basic-functionality-test">Basic Functionality Test<a class="headerlink" href="#basic-functionality-test" title="Permanent link">&para;</a></h3>
+</div>
+<div class="qs-step">
+<div class="qs-step-title">
+<p>Basic Functionality Test</p>
+</div>
 <p>Navigate to the extracted directory and run the main executable to confirm successful installation:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Navigate to installation directory</span>
 <span class="nb">cd</span><span class="w"> </span>/opt/software/dnbc4tools3.2
@@ -1746,9 +1649,11 @@ Commands:
     multi        Integrated multi-omics analysis
 
 Options:
-  -h, --help     show this help message and exit
-  -v, --version  show program's version number and exit
+  --help     show this help message and exit
+  --version  show program's version number and exit
 </code></pre></div>
+</div>
+</div>
 <p>After verifying the installation, you can proceed to the <a href="quickstart.html">Quick Start</a> tutorial to run your first single-cell analysis.</p>
 
 
@@ -1785,7 +1690,7 @@ Options:
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

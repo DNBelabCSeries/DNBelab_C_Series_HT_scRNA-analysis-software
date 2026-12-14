@@ -72,18 +72,18 @@ outs/
 
 #### 重要注释标准说明
 
-##### 全长序列判定标准 (Full Length)
+**全长序列判定标准 (Full Length)**
 
 重叠群序列被认定为 **全长序列** 须同时满足以下条件：
 
 - 重叠群序列完全匹配已注释 V 基因的 5' 起始区域
 - 重叠群序列完整延伸至 J 基因的 3' 末端区域
 
-##### 生产性序列判定标准 (Productive)
+**生产性序列判定标准 (Productive)**
 
 以 V(D)J 注释生成的 `productive` 标记为准。它与 `full_length` 是不同字段，输出发布阶段不会根据链数量或 FASTA 长度重新判定生产性。过滤后重叠群要求 `productive`、`is_cell`、`high_confidence` 同时为真。
 
-##### 高置信度序列判定 (High Confidence)
+**高置信度序列判定 (High Confidence)**
 
 `high_confidence` 由组装与克隆型阶段生成，不能仅用“每种链各一条”的固定规则代替。过滤注释表按 `productive && is_cell && high_confidence` 输出；同一细胞仍可对应多条重叠群记录。链配对应结合输出标记与克隆型归属解释。
 

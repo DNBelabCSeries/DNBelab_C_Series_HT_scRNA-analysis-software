@@ -118,8 +118,10 @@ $dnbc4tools atac mkref \
         "genes.gtf"
     ],
     "genome": "fasta/genome.fa",
+    "genome_sha256": "<sha256>",
     "index": "fasta/genome.index",
     "gtf": "genes/genes.gtf",
+    "gtf_sha256": "<sha256>",
     "chrmt": "chrM",
     "chloroplast": "None",
     "chromeSize": "regions/chrom.sizes",
@@ -127,7 +129,10 @@ $dnbc4tools atac mkref \
     "promoter": "regions/promoter.bed",
     "version": "3.2",
     "blacklist": "None",
-    "genomesize": "mm"
+    "genomesize": "mm",
+    "species_genomesize": {
+        "Mus_musculus": "mm"
+    }
 }
 ```
 
@@ -293,7 +298,7 @@ $dnbc4tools atac multi \
 | 1 | 样本名称 | 样本唯一标识符（如 `sample1`） |
 | 2 | 文库测序数据 | 成对 FASTQ，`R1;R2` 格式，同端多文件用逗号 `,` 分隔 |
 
-> **注意**：多个 FASTQ 文件以逗号（`,`）分隔，R1 和 R2 文件以分号（`;`）分隔。
+> **注意**：多个 FASTQ 文件以逗号（`,`）分隔，R1 和 R2 文件以分号（`;`）分隔；以 `#` 开头的注释行默认不读取。
 
 ```tsv
 sample1	/data/sample1_R1.fq.gz;/data/sample1_R2.fq.gz
@@ -320,15 +325,18 @@ $cat sample1.sh
 
 ## 结果解析 <a id="结果解析"></a>
 
-分析完成后，将生成 `outs`（结果输出）和 `logs`（日志）目录。
+分析完成后，将生成 `outs`（结果输出）和 `logs`（日志）目录。下例列出默认生成 BAM 时的主要文件。使用 `--no_bam` 可跳过 BAM 和索引。索引后缀可能为 `.bai` 或 `.csi`。
 
-```
-.
+```text
+outs/
 ├── *_scATAC_report.html
 ├── filtered_peak_bc_matrix/
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
+├── filtered_peak_bc_matrix.h5
+├── filtered.fragments.tsv.gz
+├── filtered.fragments.tsv.gz.tbi
 ├── fragments.tsv.gz
 ├── fragments.tsv.gz.tbi
 ├── metrics_summary.xls
@@ -336,5 +344,10 @@ $cat sample1.sh
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
-└── singlecell.csv
+├── raw_peak_bc_matrix.h5
+├── singlecell.csv
+├── alignment.fragments.sorted.tagged.bam
+└── alignment.fragments.sorted.tagged.bam.bai
 ```
+
+> **详细输出说明**　文件格式和报告指标请参阅 [scATAC 输出说明](../outs/scATAC.md)。

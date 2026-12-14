@@ -32,9 +32,10 @@
 | 分段名 | 用途 | 关键参数 |
 | :--- | :--- | :--- |
 | `[rna]` | RNA 分析模块配置 | `genomeDir`, `expectcells`, `no_bam`... |
-| `[atac]` | ATAC 分析模块配置 | `genomeDir`, `frags_cutoff`, `need_bam`... |
+| `[atac]` | ATAC 分析模块配置 | `genomeDir`, `frags_cutoff`, `no_bam`, `peak_signal`... |
 | `[vdj-t]` | T 细胞 VDJ 分析配置 | `ref`, `beadstrans`... |
 | `[vdj-b]` | B 细胞 VDJ 分析配置 | `ref`, `beadstrans`... |
+| `[crispr]` | C6 CRISPR 扰动捕获配置（需搭配 C6 `[samples]` RNA） | `ref`, `min_crispr_umi`, `no_bam`... |
 | `[libraries]` | 输入数据映射（必填） | `fastqs`, `feature_types` |
 
 > **详细配置说明**：请参考 [多组学参数文档](../parameter/multi.md) 了解完整的 CSV 配置规范和参数映射关系。
@@ -430,8 +431,8 @@ Analysis finished successfully!
 | 文件/目录 | 说明 |
 | :--- | :--- |
 | `outs/<sample>_multi_report.html` | 多组学组合报告，整合展示各模块核心 QC 与分析图表 |
-| `outs/rna/` | RNA 模块标准输出（矩阵、统计表、模块报告等） |
-| `outs/atac/` | ATAC 模块标准输出（片段文件、峰值、模块报告等） |
+| `outs/rna/` | RNA 模块标准输出（MEX / H5 / H5AD 矩阵、统计表、模块报告等） |
+| `outs/atac/` | ATAC 模块标准输出（片段文件、峰值 MEX / H5 矩阵、模块报告等） |
 | `outs/vdj-t/` / `outs/vdj-b/` | VDJ 模块标准输出（克隆型、注释、模块报告等） |
 | `logs/run_manifest.json` | 模块运行状态汇总，包含返回码、耗时、复用状态 |
 

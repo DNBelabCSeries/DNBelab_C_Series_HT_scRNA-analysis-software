@@ -1708,7 +1708,7 @@
 
 <h1 id="dnbelab-c-series-ht-scrna-analysis-pipeline">DNBelab C Series HT scRNA Analysis Pipeline<a class="headerlink" href="#dnbelab-c-series-ht-scrna-analysis-pipeline" title="Permanent link">&para;</a></h1>
 <p>Single-Cell RNA Sequencing Data Analysis Guide</p>
-<h2 id="overview">Overview <a id="overview"></a><a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>This document provides a complete guide on how to use dnbc4tools for single-cell RNA sequencing data analysis.</p>
 <p><strong>Workflow</strong>: Raw Data → Quality Control → Alignment → Cell Identification → Expression Matrix → Analysis Report</p>
 <div align="center" style="margin: 1.5em 0;">
@@ -1717,7 +1717,7 @@
 <div class="doc-callout doc-callout-info">
 <p><strong>Usage Note:</strong> <code>$dnbc4tools</code> represents the executable path and must be replaced with the actual installation path. The backslash <code>\</code> is used to split a command across multiple lines for readability.</p>
 </div>
-<h2 id="file-preparation">File Preparation <a id="file-preparation"></a><a class="headerlink" href="#file-preparation" title="Permanent link">&para;</a></h2>
+<h2 id="file-preparation">File Preparation<a class="headerlink" href="#file-preparation" title="Permanent link">&para;</a></h2>
 <p>Two types of FASTQ files are required for the analysis:</p>
 <table>
 <thead>
@@ -1740,7 +1740,7 @@
 <blockquote>
 <p><strong>Note</strong>: Ensure that the FASTQ files are of good quality and record their paths for subsequent analysis.</p>
 </blockquote>
-<h2 id="reference-data">Reference Data <a id="reference-data"></a><a class="headerlink" href="#reference-data" title="Permanent link">&para;</a></h2>
+<h2 id="reference-data">Reference Data<a class="headerlink" href="#reference-data" title="Permanent link">&para;</a></h2>
 <h3 id="reference-database-input-files">Reference Database Input Files<a class="headerlink" href="#reference-database-input-files" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -1833,8 +1833,14 @@ IG_V_gene<span class="w">       </span><span class="m">145</span>
 ......
 </code></pre></div>
 <h4 id="correct-gtf-file">Correct GTF File<a class="headerlink" href="#correct-gtf-file" title="Permanent link">&para;</a></h4>
-<p>If a GTF file has incomplete content, the main analysis pipeline may fail due to incomplete annotations. This function can automatically fill in missing information in gene and transcript entries to ensure the pipeline runs smoothly.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Correct GTF file</span>
+<p>If a GTF file has incomplete content, the main analysis pipeline may fail due to incomplete annotations. <code>--action check</code> supports check-only validation (omit <code>--output</code>, optionally with <code>--fasta</code> to verify contig names and coordinate bounds) as well as automatic repair when <code>--output</code> is specified:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Check-only validation (with optional FASTA consistency check)</span>
+<span class="nv">$dnbc4tools</span><span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fasta<span class="w"> </span>genome.fa
+
+<span class="c1"># Correct GTF file</span>
 <span class="nv">$dnbc4tools</span><span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
@@ -1935,18 +1941,20 @@ TR_C_gene
 <p><strong>ref.json Example:</strong></p>
 <p>The <code>ref.json</code> file records the main information of the database.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/opt/database/Homo_sapiens/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/opt/database/Homo_sapiens/star"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/opt/database/Homo_sapiens/genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="s2">"genome.fa"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"input_gtf_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="s2">"genes.filter.gtf"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/opt/database/Homo_sapiens/star/mtgene.list"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star/mtgene.list"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -1972,7 +1980,7 @@ TR_C_gene
 ...done
 Analysis<span class="w"> </span>Complete
 </code></pre></div>
-<h2 id="main-pipeline">Main Pipeline <a id="main-pipeline"></a><a class="headerlink" href="#main-pipeline" title="Permanent link">&para;</a></h2>
+<h2 id="main-pipeline">Main Pipeline<a class="headerlink" href="#main-pipeline" title="Permanent link">&para;</a></h2>
 <p>The main pipeline can be used in two ways:</p>
 <ul>
 <li><strong>Single-sample analysis</strong>: Run <code>dnbc4tools rna run</code> directly for a complete analysis of one sample.</li>
@@ -2133,7 +2141,7 @@ Analysis<span class="w"> </span>Complete
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note</strong>: Multiple FASTQ files within one end should be separated by commas, and R1/R2 files by semicolons.</p>
+<p><strong>Note</strong>: Multiple FASTQ files within one end should be separated by commas, and R1/R2 files by semicolons. Comment lines starting with <code>#</code> are ignored by default.</p>
 </blockquote>
 <div class="highlight"><pre><span></span><code>sample1 /data/cDNA1_R1.fq.gz;/data/cDNA1_R2.fq.gz   /data/oligo1_R1.fq.gz,/data/oligo4_R1.fq.gz;/data/oligo1_R2.fq.gz,/data/oligo4_R2.fq.gz
 sample2 /data/cDNA2_R1.fq.gz;/data/cDNA2_R2.fq.gz   /data/oligo2_R1.fq.gz;/data/oligo2_R2.fq.gz
@@ -2149,15 +2157,17 @@ sample3.sh
 /opt/software/dnbc4tools3.2/dnbc4tools<span class="w"> </span>rna<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>sample1<span class="w"> </span>--cDNAfastq1<span class="w"> </span>/data/cDNA1_R1.fq.gz<span class="w"> </span>--cDNAfastq2<span class="w"> </span>/data/cDNA1_R2.fq.gz<span class="w"> </span>--oligofastq1<span class="w"> </span>/data/oligo1_R1.fq.gz,/data/oligo4_R1.fq.gz<span class="w"> </span>--oligofastq2<span class="w"> </span>/data/oligo1_R2.fq.gz,/data/oligo4_R2.fq.gz<span class="w"> </span>--genomeDir<span class="w"> </span>/database/scRNA/Mus_musculus/mm10<span class="w"> </span>--threads<span class="w"> </span><span class="m">30</span>
 </code></pre></div>
 <p>You can then execute these scripts to run the main analysis.</p>
-<h2 id="results-interpretation">Results Interpretation <a id="results-interpretation"></a><a class="headerlink" href="#results-interpretation" title="Permanent link">&para;</a></h2>
-<p>Upon completion, <code>outs</code> (outputs) and <code>logs</code> directories will be generated. The <code>outs</code> directory is structured as follows:</p>
-<div class="highlight"><pre><span></span><code>.
+<h2 id="results-interpretation">Results Interpretation<a class="headerlink" href="#results-interpretation" title="Permanent link">&para;</a></h2>
+<p>Upon completion, <code>outs</code> (outputs) and <code>logs</code> directories will be generated. The example shows the main outputs with BAM enabled. Use <code>--no_bam</code> to skip BAM files and indexes. The index may use <code>.csi</code> instead of <code>.bai</code>. The Oligo BAM requires an Oligo library.</p>
+<div class="highlight"><pre><span></span><code>outs/
 ├── analysis/
 │   ├── cluster.csv
 │   ├── marker.csv
 │   └── QC_Cluster.h5ad
 ├── anno_decon_sorted.bam
 ├── anno_decon_sorted.bam.bai
+├── oligo.records.bam
+├── filtered_feature_bc_matrix.h5
 ├── filtered_feature_bc_matrix.h5ad
 ├── filtered_feature_bc_matrix/
 │   ├── barcodes.tsv.gz
@@ -2168,9 +2178,13 @@ sample3.sh
 │   ├── barcodes.tsv.gz
 │   ├── features.tsv.gz
 │   └── matrix.mtx.gz
+├── raw_feature_bc_matrix.h5
 ├── *_scRNA_report.html
 └── singlecell.csv
 </code></pre></div>
+<blockquote>
+<p><strong>Output details</strong> See the <a href="../outs/scRNA.html">scRNA output guide</a> for file formats and report metrics.</p>
+</blockquote>
 
 
 
@@ -2206,7 +2220,7 @@ sample3.sh
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

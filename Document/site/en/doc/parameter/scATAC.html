@@ -782,17 +782,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -843,17 +832,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -897,17 +875,6 @@
     <span class="md-ellipsis">
       
         Usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#full-command-line-help_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
       
     </span>
   </a>
@@ -1652,17 +1619,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1713,17 +1669,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#full-command-line-help_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#parameter-reference-tables_1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1767,17 +1712,6 @@
     <span class="md-ellipsis">
       
         Usage
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#full-command-line-help_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Full Command-Line Help
       
     </span>
   </a>
@@ -1836,14 +1770,15 @@
 <p><strong>Tip:</strong> Parameter specifications are based on current command-line help outputs. Examples can be used directly as templates.</p>
 </blockquote>
 <h2 id="main-analysis-workflow-run">Main Analysis Workflow (run) <a id="主分析流程-run"></a><a class="headerlink" href="#main-analysis-workflow-run" title="Permanent link">&para;</a></h2>
-<h3 id="usage">Usage <a id="usage"></a><a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<h3 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>sample1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--fastqs<span class="w"> </span>/data/atac<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--genomeDir<span class="w"> </span>/reference/atac<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help">Full Command-Line Help<a class="headerlink" href="#full-command-line-help" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools atac run --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1885,15 +1820,17 @@ Filtering<span class="w"> </span>Settings:
 <span class="w">  </span>--frags_cutoff<span class="w"> </span>&lt;INT&gt;<span class="w">       </span>Additional<span class="w"> </span>minimum<span class="w"> </span>total<span class="w"> </span>unique<span class="w"> </span>fragments<span class="w"> </span><span class="k">for</span><span class="w"> </span>called<span class="w"> </span>cells<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>disabled<span class="o">]</span>.<span class="w"> </span>Cell
 <span class="w">  </span>calling<span class="w"> </span>and<span class="w"> </span>other<span class="w"> </span>configured<span class="w"> </span>QC<span class="w"> </span>filters<span class="w"> </span>still<span class="w"> </span>apply.
 <span class="w">  </span>--tss_cutoff<span class="w"> </span>&lt;FLOAT&gt;<span class="w">       </span>Minimum<span class="w"> </span>TSS<span class="w"> </span>proportion<span class="w"> </span>threshold<span class="w"> </span>to<span class="w"> </span>retain<span class="w"> </span>a<span class="w"> </span>cell<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="m">0</span>.0<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">0</span>.2<span class="sb">`</span><span class="o">)</span>.
-<span class="w">  </span>--jaccard_cutoff<span class="w"> </span>&lt;FLOAT&gt;<span class="w">   </span>Jaccard<span class="w"> </span>similarity<span class="w"> </span>threshold<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">[</span><span class="m">0</span>,1<span class="o">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>bead<span class="w"> </span>merging<span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">0</span>.02<span class="sb">`</span><span class="o">)</span>.
+<span class="w">  </span>--jaccard_cutoff<span class="w"> </span>&lt;FLOAT&gt;<span class="w">   </span>Jaccard<span class="w"> </span>similarity<span class="w"> </span>threshold<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">[</span><span class="m">0</span>,1<span class="o">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>bead<span class="w"> </span>merging,<span class="w"> </span>or<span class="w"> </span><span class="s1">'auto'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>Otsu<span class="w"> </span>thresholding
+<span class="w">                             </span><span class="o">[</span>default:<span class="w"> </span>auto<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">0</span>.02<span class="sb">`</span><span class="o">)</span>.
 <span class="w">  </span>--merge_cutoff<span class="w"> </span>&lt;INT&gt;<span class="w">       </span>Minimum<span class="w"> </span>unique<span class="w"> </span>fragments<span class="w"> </span>per<span class="w"> </span>bead<span class="w"> </span><span class="k">for</span><span class="w"> </span>initial<span class="w"> </span>bead-merge<span class="w"> </span>candidates<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span><span class="m">500</span><span class="o">]</span>.
 <span class="w">  </span>Lowering<span class="w"> </span>it<span class="w"> </span>admits<span class="w"> </span>weaker<span class="w"> </span>evidence<span class="w"> </span>and<span class="w"> </span>can<span class="w"> </span>change<span class="w"> </span>merging<span class="w"> </span>and<span class="w"> </span>the<span class="w"> </span>filtered<span class="w"> </span>peak-calling
 <span class="w">  </span>input.
 
 Analysis<span class="w"> </span>Settings:
-<span class="w">  </span>--need_bam<span class="w">                 </span>Enable<span class="w"> </span>generation<span class="w"> </span>of<span class="w"> </span>BAM<span class="w"> </span>files<span class="w"> </span>containing<span class="w"> </span>aligned<span class="w"> </span>reads.
+<span class="w">  </span>--no_bam<span class="w">                   </span>Do<span class="w"> </span>not<span class="w"> </span>generate<span class="w"> </span>BAM<span class="w"> </span>files<span class="w"> </span>containing<span class="w"> </span>aligned<span class="w"> </span>reads.
 <span class="w">  </span>--sample_read_pairs<span class="w"> </span>&lt;INT&gt;<span class="w">  </span>Subsample<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span><span class="nb">read</span><span class="w"> </span>pairs<span class="w"> </span>from<span class="w"> </span>input<span class="w"> </span>FASTQ<span class="w"> </span>file<span class="o">(</span>s<span class="o">)</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">1000000</span><span class="sb">`</span><span class="o">)</span>.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings" title="Permanent link">&para;</a></h4>
 <table>
@@ -2012,6 +1949,44 @@ If different sequencing batches of the same library batch exhibit differing dark
 </tr>
 </tbody>
 </table>
+<h4 id="advanced-peak-calling-and-matrix-settings">Advanced peak calling and matrix settings<a class="headerlink" href="#advanced-peak-calling-and-matrix-settings" title="Permanent link">&para;</a></h4>
+<p>These options are accepted by <code>atac run</code> but omitted from the default help. In a Multi CSV, use the same names without <code>--</code> in <code>[atac]</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--peak_fragments</code></td>
+<td style="text-align: left;">Choice</td>
+<td style="text-align: left;"><code>all</code></td>
+<td style="text-align: left;">Use all fragments for peak calling or select <code>filtered</code> to use fragments from qualifying beads.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--peak_signal</code></td>
+<td style="text-align: left;">Choice</td>
+<td style="text-align: left;"><code>cutsite</code></td>
+<td style="text-align: left;">Supply MACS3 with insertion sites (<code>cutsite</code>) or whole fragments (<code>fragment</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--peak_snr_filter</code></td>
+<td style="text-align: left;">Flag</td>
+<td style="text-align: left;">Off</td>
+<td style="text-align: left;">Apply an additional signal-to-noise filter after peak calling.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--matrix_count_mode</code></td>
+<td style="text-align: left;">Choice</td>
+<td style="text-align: left;"><code>cutsite</code></td>
+<td style="text-align: left;">Count insertion sites or use <code>fragment</code> to count fragments in the peak matrix. This setting is independent of <code>--peak_signal</code>.</td>
+</tr>
+</tbody>
+</table>
 <h4 id="library-chemistry-read-structure">Library Chemistry &amp; Read Structure<a class="headerlink" href="#library-chemistry-read-structure" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -2049,10 +2024,10 @@ If different sequencing batches of the same library batch exhibit differing dark
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>--need_bam</code></td>
+<td style="text-align: left;"><code>--no_bam</code></td>
 <td style="text-align: left;">Flag</td>
 <td style="text-align: left;">Disabled</td>
-<td style="text-align: left;">Enables generation of aligned BAM files (increases runtime and disk usage by 30%–50%). Note: Due to slight discrepancies in how Chromap produces BED versus BAM outputs, enabling <code>--need_bam</code> may introduce minor differences in downstream analysis results</td>
+<td style="text-align: left;">Skips aligned BAM file generation to save runtime and disk space (BAM is generated by default). Note: Due to slight discrepancies in how Chromap produces BED versus SAM/BAM outputs, enabling <code>--no_bam</code> may introduce minor differences in downstream analysis results</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>--sample_read_pairs</code></td>
@@ -2086,7 +2061,7 @@ If different sequencing batches of the same library batch exhibit differing dark
 <li><strong><code>--jaccard_cutoff</code></strong>: Jaccard similarity cutoff measuring genomic accessibility overlap between beads. Defaults to <code>auto</code> (OTSU bimodal distribution estimation with a safety floor of 0.02 to prevent over-merging), or a float between 0–1. Beads with $\ge 500$ fragments that do not meet this cutoff are likewise preserved as singletons.</li>
 <li><strong><code>--forcecells</code></strong>: Forces retention of a specified number of authentic cells when automatic calling does not meet expectations. Cell calling evaluates the complete candidate pool (both merged multi-bead cells and all singleton beads), sorts candidates by unique fragments in descending order, and directly selects the top N cells.</li>
 <li><strong><code>--frags_cutoff</code> &amp; <code>--tss_cutoff</code></strong>: Downstream supplementary QC filters. Setting them to <code>0</code> leaves filtering to the cell calling algorithm. If damaged nuclei debris remains in the report, activate manual cutoffs (e.g., <code>--frags_cutoff 1000 --tss_cutoff 0.1</code>).</li>
-<li><strong><code>--need_bam</code> &amp; Alignment Differences Note</strong>: Chromap's direct BED export differs slightly from its SAM/BAM generation and subsequent fragment extraction pipeline in terms of fragment shifting (Tn5 shift) and deduplication boundaries. Consequently, enabling <code>--need_bam</code> may produce minor variations in downstream metrics (such as fragment counts and cell statistics), which is expected behavior.</li>
+<li><strong><code>--no_bam</code> &amp; Alignment Differences Note</strong>: By default, the pipeline generates SAM/BAM via Chromap and converts fragments; when <code>--no_bam</code> is enabled, Chromap exports BED fragments directly. The two paths differ slightly in fragment shifting (Tn5 shift) and deduplication boundaries, so toggling <code>--no_bam</code> may produce minor variations in downstream metrics, which is expected behavior.</li>
 </ul>
 <h4 id="3-dark-reaction-custom-read-structure">3. Dark Reaction &amp; Custom Read Structure <a id="darkreaction"></a><a class="headerlink" href="#3-dark-reaction-custom-read-structure" title="Permanent link">&para;</a></h4>
 <blockquote>
@@ -2112,7 +2087,8 @@ If different sequencing batches of the same library batch exhibit differing dark
 <span class="w">  </span>--fasta<span class="w"> </span>genome.fa<span class="w"> </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--species<span class="w"> </span>human<span class="w"> </span>--genomeDir<span class="w"> </span>/reference/atac
 </code></pre></div>
-<h3 id="full-command-line-help_1">Full Command-Line Help<a class="headerlink" href="#full-command-line-help_1" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools atac mkref --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>mkref<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -2147,6 +2123,7 @@ Advanced<span class="w"> </span>Settings:
 <span class="w">  </span>--window<span class="w"> </span>&lt;INT&gt;<span class="w">       </span>Window<span class="w"> </span>size<span class="w"> </span><span class="k">for</span><span class="w"> </span>Chromap<span class="w"> </span>index<span class="w"> </span>generation<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>Chromap<span class="w"> </span>built-in<span class="o">]</span><span class="w"> </span><span class="o">(</span>e.g.,<span class="w"> </span><span class="sb">`</span><span class="m">10</span><span class="sb">`</span><span class="o">)</span>.
 <span class="w">  </span>--noindex<span class="w">            </span>Generate<span class="w"> </span>reference<span class="w"> </span>files<span class="w"> </span>without<span class="w"> </span>building<span class="w"> </span>the<span class="w"> </span>Chromap<span class="w"> </span>genome<span class="w"> </span>index.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables_1">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables_1" title="Permanent link">&para;</a></h3>
 <h4 id="required-basic-settings_1">Required &amp; Basic Settings<a class="headerlink" href="#required-basic-settings_1" title="Permanent link">&para;</a></h4>
 <table>
@@ -2258,22 +2235,44 @@ Advanced<span class="w"> </span>Settings:
 <div class="highlight"><pre><span></span><code>genomeDir/
 ├── fasta/
 │   ├── genome.fa          # Unified FASTA sequence
-│   ├── genome.chrom.sizes # Chromosome lengths
+│   ├── genome.fa.fai      # FASTA index file
 │   └── genome.index       # Chromap index
 ├── genes/
-│   ├── genes.gtf          # Standardized GTF annotation
-│   └── tss.bed            # TSS annotation BED file
+│   └── genes.gtf          # Standardized GTF annotation
+├── regions/
+│   ├── chrom.sizes        # Chromosome lengths
+│   ├── tss.bed            # TSS annotation BED file
+│   └── promoter.bed       # Promoter region BED file
 └── ref.json               # Reference metadata and validation
 </code></pre></div>
 <p><strong>Dual-Species <code>ref.json</code> Example:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"chloroplast"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scATAC/human_and_mouse/fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scATAC/human_and_mouse"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/database/scATAC/human_and_mouse/genes/genes.gtf"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_and_mouse"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
+<span class="w">  </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"human.fa"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"mouse.fa"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"input_gtf_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"human.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"mouse.gtf"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.index"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"human_chrM,mouse_chrM"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chloroplast"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"chromeSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/chrom.sizes"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/tss.bed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"promoter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/promoter.bed"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blacklist"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"genomesize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4570000000"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"species_genomesize"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"human"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hs"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mouse"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
@@ -2282,7 +2281,8 @@ Advanced<span class="w"> </span>Settings:
 <h3 id="usage_2">Usage<a class="headerlink" href="#usage_2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>multi<span class="w"> </span>--list<span class="w"> </span>samples.tsv<span class="w"> </span>--genomeDir<span class="w"> </span>/reference/atac<span class="w"> </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="full-command-line-help_2">Full Command-Line Help<a class="headerlink" href="#full-command-line-help_2" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools atac multi --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>atac<span class="w"> </span>multi<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -2305,6 +2305,7 @@ Basic<span class="w"> </span>Settings:
 <span class="w">  </span>--threads<span class="w"> </span>&lt;INT&gt;<span class="w">    </span>Number<span class="w"> </span>of<span class="w"> </span>CPU<span class="w"> </span>threads<span class="w"> </span>written<span class="w"> </span>into<span class="w"> </span>each<span class="w"> </span>generated<span class="w"> </span>analysis<span class="w"> </span>script.<span class="w"> </span>If<span class="w"> </span>omitted,<span class="w"> </span>each<span class="w"> </span>analysis
 <span class="w">                     </span>detects<span class="w"> </span>available<span class="w"> </span>cores<span class="w"> </span>when<span class="w"> </span>it<span class="w"> </span>runs.
 </code></pre></div>
+</details>
 <h3 id="parameter-reference-tables_2">Parameter Reference Tables<a class="headerlink" href="#parameter-reference-tables_2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2392,7 +2393,7 @@ Sample2 /data/S2_L01_R1.fq.gz;/data/S2_L01_R2.fq.gz
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

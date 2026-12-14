@@ -22,7 +22,8 @@ dnbc4tools multi run \
 | `--outdir` | 否 | 分析输出根目录，默认当前目录 |
 | `--threads` | 否 | 总 CPU 线程数，默认全部可用核心 |
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools multi run --help</code>）</summary>
 
 ```shell
 $ dnbc4tools multi run --help
@@ -46,6 +47,8 @@ Basic Settings:
   --threads <INT>  Number of CPU threads to use [default: all available cores].
 ```
 
+</details>
+
 `rna multi` 和 `atac multi` 只生成逐样本脚本；这里的 `multi run` 会实际执行分析。
 
 ## CSV 配置规则 <a id="csv-配置规范"></a>
@@ -57,6 +60,7 @@ Basic Settings:
 | `[rna]` | RNA 参考、试剂和细胞识别等设置 |
 | `[atac]` | ATAC 参考、峰检测和过滤设置 |
 | `[vdj-t]` / `[vdj-b]` | TCR / BCR 参考及组装设置 |
+| `[crispr]` | C6 CRISPR 扰动捕获参考及调用设置（需搭配 `[samples]`） |
 | `[libraries]` | FASTQ 目录与模态对应关系，必填 |
 
 布尔值推荐 `true/false`。值含逗号时加双引号，例如 `darkreaction,"R1,R1R2"`。`[rna] expectcells` 和 `[atac] jaccard_cutoff` 可填 `auto`。输入目录建议使用绝对路径。
@@ -101,8 +105,9 @@ VDJ 默认复用 RNA 的细胞信息；可用 `beadstrans` 指定另一份细胞
 | 分段 | 常用设置 | 完整参数说明 |
 | :--- | :--- | :--- |
 | `[rna]` | `genomeDir`, `chemistry`, `darkreaction`, `expectcells`, `forcecells`, `minumi`, `consistent_cells`, `calling_method`, `no_introns`, `end5`, `no_bam`, `star_parameters`, `sample_read_pairs` | [RNA](scRNA.md) |
-| `[atac]` | `genomeDir`, `darkreaction`, `forcecells`, `frags_cutoff`, `tss_cutoff`, `jaccard_cutoff`, `merge_cutoff`, `need_bam`, `sample_read_pairs` | [ATAC](scATAC.md) |
+| `[atac]` | `genomeDir`, `darkreaction`, `forcecells`, `frags_cutoff`, `tss_cutoff`, `jaccard_cutoff`, `merge_cutoff`, `peak_fragments`, `peak_signal`, `peak_snr_filter`, `matrix_count_mode`, `no_bam`, `sample_read_pairs` | [ATAC](scATAC.md) |
 | `[vdj-t]` / `[vdj-b]` | `ref`, `beadstrans`, `darkreaction`, `customize`, `keep_all_cells`, `r2_only`, `enrichment_primers`, `sample_read_pairs` | [VDJ](scVDJ.md) |
+| `[crispr]` | `ref`, `darkreaction`, `read_order`, `min_crispr_umi`, `no_bam` | [C6 & CRISPR](c6.md#crispr-settings) |
 
 普通 RNA 显式 chemistry 与暗反应须成对设置。`customize` 可按对应文库规则填写多条，其余单值参数保留一份定义。
 

@@ -1576,16 +1576,16 @@
 <p><strong>Release history of DNBelab C Series™ HT Single-Cell Analysis Software</strong></p>
 <p><a href="#latest-release">Development Version</a> • <a href="#release-history">Previous Releases</a> • <a href="#version-selection-guide">Version Guide</a></p>
 <h2 id="development-version">Development Version <a id="latest-release"></a><a class="headerlink" href="#development-version" title="Permanent link">&para;</a></h2>
-<p><strong>dnbc4tools 3.2 — Development Documentation (unreleased)</strong>, updated October 23, 2026.</p>
+<p><strong>dnbc4tools 3.2 — Development Documentation (unreleased)</strong>, updated December 13, 2026.</p>
 <p>The formal release date, installation package and checksums await confirmation. The latest release documented before this update was 3.1 (May 15, 2026).</p>
 <h3 id="32-key-updates">3.2 Key Updates <a id="32-source"></a><a class="headerlink" href="#32-key-updates" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>C6 Multiplexed scRNA Analysis</strong>: Enables pooled sequencing within a single physical library with automatic Sample Barcode demultiplexing, delivering independent expression matrices (MEX / H5 / H5AD), aligned BAMs (when <code>[rna] no_bam</code> is <code>false</code>, the default), and interactive HTML reports for each sample.</li>
+<li><strong>C6 Multiplexed scRNA &amp; CRISPR Perturbation Analysis</strong>: Enables pooled sequencing within a single physical library with automatic Sample Barcode demultiplexing (default <code>read_order,R2R1</code>), delivering independent expression matrices (MEX / H5 / H5AD), aligned BAMs (when <code>[rna] no_bam</code> is <code>false</code>, the default), and interactive HTML reports for each sample; adds optional C6 CRISPR guide capture workflow (GMM protospacer calling, sSeq perturbation DE, and standalone HTML report; <code>[crispr] no_bam</code> defaults to <code>false</code>, outputting <code>unassigned_alignments.bam</code> and per-sample <code>samples/&lt;sample&gt;/crispr.bam</code>, with RNA ANCHOR reuse for CRISPR reruns); separates internal CRISPR publication metadata into <code>PUBLICATION_METADATA/</code>, formats <code>metrics_summary.csv</code> counts/percentages, and adds unassigned guide UMI, single-guide purity, and cohort saturation / sample coverage reporting.</li>
 <li><strong>Dual-Species Classification Upgrade</strong>: Introduces bidirectional background prediction bands and two-stage robust Huber regression to replace rigid cutoffs, to assess cell species assignments.</li>
 <li><strong>scRNA Algorithmic &amp; Filtering Optimizations</strong>: Updates Oligo Read 2 filtering rules; optimizes multi-gene duplicate UMI conflict resolution; adds bound safeguards for automatic cell calling.</li>
-<li><strong>scATAC Core Upgrades</strong>: Switches peak calling and matrix quantification to cutsite mode (9-bp offset adjusted Tn5 insertion sites); preserves fragment-based FRIP and TSS metrics.</li>
+<li><strong>scATAC Core Upgrades</strong>: Switches peak calling (migrated to MACS3 with optional <code>--peak_snr_filter</code>) and matrix quantification to cutsite mode (9-bp offset adjusted Tn5 insertion sites), unifies FRIP/TSS summary metrics and violin/targeting scatter plots on unique nuclear fragments (excluding mitochondrial and chloroplast fragments), and optimizes ATAC memory usage; unifies BAM toggle to <code>--no_bam</code> (BAM enabled by default); adds Chromap confident mapping metrics and <code>peak_region_cutsites</code>.</li>
 <li><strong>scVDJ Algorithmic Upgrades</strong>: Updates chain pairing, full-length contig assembly, and deterministic handling of multi-threaded sampling.</li>
-<li><strong>Standardized Outputs &amp; Infrastructure</strong>: Standardizes RNA/ATAC matrix directory structures with companion <code>.h5</code> files; decouples batch script generation to the working directory; adds startup preflight, process file locks, structured error tracking, and compressed diagnostic archives.</li>
+<li><strong>Standardized Outputs, Companion Tools &amp; Infrastructure</strong>: Standardizes RNA/ATAC matrix directory structures with companion <code>.h5</code> files; decouples batch script generation to the working directory; adds startup preflight, hardened CLI input validation and duplicate FASTQ option conflict checks, reference integrity validation (<code>genome_sha256</code> / <code>gtf_sha256</code>), <code>tools mkgtf --action check</code> check-only mode with optional <code>--fasta</code> contig/bounds verification, single-file atomic run locks, run-directory temp isolation, HDF5 file-locking probing in <code>logs/</code> with automatic shared-filesystem fallback, streaming BAM indexing for wide splits, detail error codes (<code>REF-001</code>–<code>SYS-001</code>), and compressed diagnostic archives; upgrades <code>bam2fastq</code> (now supports ATAC, CRISPR, and C6 RNA/oligo) and <code>fqsubC4</code> v2.0 (presets, paired-end, and <code>fqvalidator</code>), and introduces <code>library-pair-check</code> for C4 cDNA/oligo pairing verification.</li>
 </ul>
 <p>For detailed algorithmic rationale, parameter behavior, and migration guidelines, see the <a href="migration.html">Upgrade Guide</a>. Use the header menu to view the frozen 3.1 manual.</p>
 <h2 id="previous-release-history">Previous Release History <a id="release-history"></a> <a id="legacy-version-notes"></a><a class="headerlink" href="#previous-release-history" title="Permanent link">&para;</a></h2>
@@ -1744,7 +1744,7 @@
 </li>
 </ul>
 </details>
-<h2 id="version-selection-guide">Version Selection Guide <a id="version-selection-guide"></a><a class="headerlink" href="#version-selection-guide" title="Permanent link">&para;</a></h2>
+<h2 id="version-selection-guide">Version Selection Guide<a class="headerlink" href="#version-selection-guide" title="Permanent link">&para;</a></h2>
 <table>
   <thead>
     <tr>
@@ -1829,7 +1829,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

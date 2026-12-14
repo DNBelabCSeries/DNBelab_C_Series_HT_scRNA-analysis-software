@@ -1837,15 +1837,15 @@
 <p><strong>技术优势</strong>: V(D)J 分析流程可精确识别并提供框架区（FWR）和互补决定区（CDR）的氨基酸与核苷酸序列。所有组装重叠群和克隆型共识序列的 V(D)J 注释信息均以多种标准格式输出。</p>
 </blockquote>
 <h4 id="_5">重要注释标准说明<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
-<h5 id="full-length">全长序列判定标准 (Full Length)<a class="headerlink" href="#full-length" title="Permanent link">&para;</a></h5>
+<p><strong>全长序列判定标准 (Full Length)</strong></p>
 <p>重叠群序列被认定为 <strong>全长序列</strong> 须同时满足以下条件：</p>
 <ul>
 <li>重叠群序列完全匹配已注释 V 基因的 5' 起始区域</li>
 <li>重叠群序列完整延伸至 J 基因的 3' 末端区域</li>
 </ul>
-<h5 id="productive">生产性序列判定标准 (Productive)<a class="headerlink" href="#productive" title="Permanent link">&para;</a></h5>
+<p><strong>生产性序列判定标准 (Productive)</strong></p>
 <p>以 V(D)J 注释生成的 <code>productive</code> 标记为准。它与 <code>full_length</code> 是不同字段，输出发布阶段不会根据链数量或 FASTA 长度重新判定生产性。过滤后重叠群要求 <code>productive</code>、<code>is_cell</code>、<code>high_confidence</code> 同时为真。</p>
-<h5 id="high-confidence">高置信度序列判定 (High Confidence)<a class="headerlink" href="#high-confidence" title="Permanent link">&para;</a></h5>
+<p><strong>高置信度序列判定 (High Confidence)</strong></p>
 <p><code>high_confidence</code> 由组装与克隆型阶段生成，不能仅用“每种链各一条”的固定规则代替。过滤注释表按 <code>productive &amp;&amp; is_cell &amp;&amp; high_confidence</code> 输出；同一细胞仍可对应多条重叠群记录。链配对应结合输出标记与克隆型归属解释。</p>
 <h4 id="airr_annotationstsv">airr_annotations.tsv<a class="headerlink" href="#airr_annotationstsv" title="Permanent link">&para;</a></h4>
 <p>包含 V(D)J 重排的注释序列和共识序列，严格遵循国际 AIRR Community 格式规范。</p>
@@ -2534,7 +2534,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

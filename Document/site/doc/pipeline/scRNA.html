@@ -1832,8 +1832,14 @@ IG_V_gene<span class="w">       </span><span class="m">145</span>
 ......
 </code></pre></div>
 <h4 id="gtf_1">GTF 文件校正<a class="headerlink" href="#gtf_1" title="Permanent link">&para;</a></h4>
-<p>当 GTF 文件内容不完整时，主分析流程可能会因无法完全注释而中断。此功能能够自动填补基因（gene）与转录本（transcript）条目中的缺失信息，确保流程顺利进行。</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># 校正GTF 文件</span>
+<p>当 GTF 文件内容不完整时，主分析流程可能会因无法完全注释而中断。<code>--action check</code> 支持仅校验模式（省略 <code>--output</code>，可选配合 <code>--fasta</code> 校验染色体/contig 名称与坐标边界），或指定 <code>--output</code> 自动填补基因（gene）与转录本（transcript）条目中的缺失信息：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 仅校验 GTF（可选附带 FASTA 一致性检查）</span>
+<span class="nv">$dnbc4tools</span><span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--fasta<span class="w"> </span>genome.fa
+
+<span class="c1"># 校正 GTF 文件</span>
 <span class="nv">$dnbc4tools</span><span class="w"> </span>tools<span class="w"> </span>mkgtf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--action<span class="w"> </span>check<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--ingtf<span class="w"> </span>genes.gtf<span class="w"> </span><span class="se">\</span>
@@ -1935,18 +1941,20 @@ TR_C_gene
 <p><strong>ref.json 示例：</strong></p>
 <p>其中 <code>ref.json</code> 文件记录了数据库的主要信息。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"input_fasta_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="s2">"genome.fa"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"input_gtf_files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="s2">"genes.filter.gtf"</span>
 <span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genomeDir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"mtgenes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"star/mtgene.list"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"species"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Homo_sapiens"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2136,7 +2144,7 @@ TR_C_gene
 </tbody>
 </table>
 <blockquote>
-<p><strong>注意</strong>：多个 FASTQ 文件以逗号分隔，R1 和 R2 文件以分号分隔。</p>
+<p><strong>注意</strong>：多个 FASTQ 文件以逗号分隔，R1 和 R2 文件以分号分隔；以 <code>#</code> 开头的注释行默认不读取。</p>
 </blockquote>
 <div class="highlight"><pre><span></span><code>sample1 /data/cDNA1_R1.fq.gz;/data/cDNA1_R2.fq.gz   /data/oligo1_R1.fq.gz,/data/oligo4_R1.fq.gz;/data/oligo1_R2.fq.gz,/data/oligo4_R2.fq.gz
 sample2 /data/cDNA2_R1.fq.gz;/data/cDNA2_R2.fq.gz   /data/oligo2_R1.fq.gz;/data/oligo2_R2.fq.gz
@@ -2153,14 +2161,16 @@ sample3.sh
 </code></pre></div>
 <p>随后可执行这些脚本进行主流程分析。</p>
 <h2 id="_14">结果解析 <a id="结果解析"></a><a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
-<p>分析完成后，将生成 <code>outs</code>（结果输出）和 <code>logs</code>（日志）目录。<code>outs</code> 目录结构如下：</p>
-<div class="highlight"><pre><span></span><code>.
+<p>分析完成后，将生成 <code>outs</code>（结果输出）和 <code>logs</code>（日志）目录。下例列出默认生成 BAM 时的主要文件。使用 <code>--no_bam</code> 可跳过 BAM 和索引。索引后缀可能为 <code>.bai</code> 或 <code>.csi</code>。仅在提供 Oligo 文库时输出 <code>oligo.records.bam</code>。</p>
+<div class="highlight"><pre><span></span><code>outs/
 ├── analysis/
 │   ├── cluster.csv
 │   ├── marker.csv
 │   └── QC_Cluster.h5ad
 ├── anno_decon_sorted.bam
 ├── anno_decon_sorted.bam.bai
+├── oligo.records.bam
+├── filtered_feature_bc_matrix.h5
 ├── filtered_feature_bc_matrix.h5ad
 ├── filtered_feature_bc_matrix/
 │   ├── barcodes.tsv.gz
@@ -2171,9 +2181,13 @@ sample3.sh
 │   ├── barcodes.tsv.gz
 │   ├── features.tsv.gz
 │   └── matrix.mtx.gz
+├── raw_feature_bc_matrix.h5
 ├── *_scRNA_report.html
 └── singlecell.csv
 </code></pre></div>
+<blockquote>
+<p><strong>详细输出说明</strong>　文件格式和报告指标请参阅 <a href="../outs/scRNA.html">scRNA 输出说明</a>。</p>
+</blockquote>
 
 
 
@@ -2209,7 +2223,7 @@ sample3.sh
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

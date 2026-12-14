@@ -10,6 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **操作系统** | 64 位 Linux | CentOS 7.x+ / Ubuntu 20.04+ | 兼容主流 64 位 Linux 发行版 |
 | **CPU / 架构** | 8 核（x86-64） | 16 核及以上 | 需支持 x86-64 架构处理器 |
+| **运行时与依赖** | Python 3.14 | 随安装包内置分发 | 解压即用，无需手动安装配置依赖 |
 | **内存 (RAM)** | 50 GB | 128 GB 及以上 | 实际资源消耗依据分析样本数与数据量而定 |
 | **磁盘存储** | 保证项目数据空间 | 高速 NVMe / SSD | 用于存放 FASTQ、参考基因组与分析中间结果 |
 
@@ -22,16 +23,18 @@
 !!! note "开发版文档：安装包尚不可下载"
     3.2 尚未正式发布，目前未提供可下载的安装包；正式发布日期、下载地址、软件包名称和校验值待确认。下文中的安装路径与命令为示例，待取得正式发布包后使用。
 
-<div style="margin-top: 15px;">
-  <strong>需要历史版本？</strong><br>
-  3.1 完整文档可通过顶部版本菜单切换查阅；更早版本下载和安装说明请参考 <a href="./installation_previous.md">历史版本安装指南</a>。
+<div class="doc-callout doc-callout-info" markdown="block">
+<strong>需要历史版本？</strong> 3.1 完整文档可通过顶部版本菜单切换查阅；更早版本下载和安装说明请参考 <a href="./installation_previous.md">历史版本安装指南</a>。
 </div>
 
 ---
 
-## 安装流程 <a id="installation-process"></a>
+## 安装流程与验证 <a id="installation-process"></a><a id="verification--testing"></a>
 
-### 第一步：解压安装包
+<div class="qs-stepper" markdown="block">
+<div class="qs-step" markdown="block">
+
+<div class="qs-step-title">解压安装包</div>
 
 将安装包解压到您的目标安装目录（示例为 `/opt/software`）：
 
@@ -43,7 +46,10 @@ cd /opt/software
 tar -xzvf dnbc4tools-3.2.tar.gz
 ```
 
-### 第二步：确认目录结构
+</div>
+<div class="qs-step" markdown="block">
+
+<div class="qs-step-title">确认目录结构</div>
 
 解压完成后，软件包目录结构如下：
 
@@ -56,11 +62,10 @@ dnbc4tools3.2/
 └── sourceC4.bash       # 环境变量配置脚本
 ```
 
----
+</div>
+<div class="qs-step" markdown="block">
 
-## 安装验证 <a id="verification--testing"></a>
-
-### 基础功能测试
+<div class="qs-step-title">基础功能验证</div>
 
 进入解压目录，直接执行主程序验证安装状态：
 
@@ -90,8 +95,11 @@ Commands:
     multi        Integrated multi-omics analysis
 
 Options:
-  -h, --help     show this help message and exit
-  -v, --version  show program's version number and exit
+  --help     show this help message and exit
+  --version  show program's version number and exit
 ```
+
+</div>
+</div>
 
 安装验证完成后，即可参考[快速开始](./quickstart.md)开始您的第一个单细胞分析任务。

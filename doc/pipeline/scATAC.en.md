@@ -2,7 +2,7 @@
 
 Single-Cell ATAC Sequencing Data Analysis Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 This document provides a detailed guide for analyzing single-cell ATAC sequencing data using dnbc4tools.
 
@@ -16,7 +16,7 @@ This document provides a detailed guide for analyzing single-cell ATAC sequencin
 <strong>Usage Note:</strong> <code>$dnbc4tools</code> represents the executable path and must be replaced with the actual installation path. The backslash <code>\</code> is used to split a command across multiple lines for readability.
 </div>
 
-## File Preparation <a id="file-preparation"></a>
+## File Preparation {#file-preparation}
 
 The analysis requires FASTQ files:
 
@@ -26,7 +26,7 @@ The analysis requires FASTQ files:
 
 > **Note**: Ensure that the FASTQ files are of good quality and record their paths for subsequent analysis.
 
-## Reference Data <a id="reference-data"></a>
+## Reference Data {#reference-data}
 
 ### Reference Database Input Files
 
@@ -46,7 +46,7 @@ The analysis requires FASTQ files:
 
 ### GTF File Processing (Optional)
 
-For details on GTF file filtering, please [refer to the scRNA analysis pipeline](scRNA.md#gtf-file-processing-optional).
+For details on GTF file filtering, please [refer to the scRNA analysis pipeline](scRNA.en.md#gtf-file-processing-optional).
 
 ### Reference Database Construction
 
@@ -118,8 +118,10 @@ The `ref.json` file records the main information of the database:
         "genes.gtf"
     ],
     "genome": "fasta/genome.fa",
+    "genome_sha256": "<sha256>",
     "index": "fasta/genome.index",
     "gtf": "genes/genes.gtf",
+    "gtf_sha256": "<sha256>",
     "chrmt": "chrM",
     "chloroplast": "None",
     "chromeSize": "regions/chrom.sizes",
@@ -127,7 +129,10 @@ The `ref.json` file records the main information of the database:
     "promoter": "regions/promoter.bed",
     "version": "3.2",
     "blacklist": "None",
-    "genomesize": "mm"
+    "genomesize": "mm",
+    "species_genomesize": {
+        "Mus_musculus": "mm"
+    }
 }
 ```
 
@@ -161,7 +166,7 @@ The following information will be printed during runtime:
 Analysis Complete
 ```
 
-## Main Pipeline <a id="main-pipeline"></a>
+## Main Pipeline {#main-pipeline}
 
 The main pipeline can be used in two ways:
 
@@ -294,7 +299,7 @@ The `sample.tsv` file is tab-separated (`\t`) and contains two columns:
 | 1 | Sample Name | Unique sample identifier (e.g., `sample1`) |
 | 2 | Library Sequencing Data | Paired FASTQs, `R1;R2` format, multiple files per read separated by commas `,` |
 
-> **Note**: Multiple FASTQ files within one end should be separated by commas (`,`), and R1/R2 files by semicolons (`;`).
+> **Note**: Multiple FASTQ files within one end should be separated by commas (`,`), and R1/R2 files by semicolons (`;`). Comment lines starting with `#` are ignored by default.
 
 ```tsv
 sample1	/data/sample1_R1.fq.gz;/data/sample1_R2.fq.gz
@@ -319,17 +324,20 @@ $cat sample1.sh
 
 You can then execute these scripts to run the main analysis.
 
-## Results Interpretation <a id="results-interpretation"></a>
+## Results Interpretation {#results-interpretation}
 
-Upon completion, `outs` (outputs) and `logs` directories will be generated.
+Upon completion, `outs` (outputs) and `logs` directories will be generated. The example shows the main outputs with BAM enabled. Use `--no_bam` to skip BAM files and indexes. The index may use `.csi` instead of `.bai`.
 
-```
-.
+```text
+outs/
 ├── *_scATAC_report.html
 ├── filtered_peak_bc_matrix/
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
+├── filtered_peak_bc_matrix.h5
+├── filtered.fragments.tsv.gz
+├── filtered.fragments.tsv.gz.tbi
 ├── fragments.tsv.gz
 ├── fragments.tsv.gz.tbi
 ├── metrics_summary.xls
@@ -337,5 +345,10 @@ Upon completion, `outs` (outputs) and `logs` directories will be generated.
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
-└── singlecell.csv
+├── raw_peak_bc_matrix.h5
+├── singlecell.csv
+├── alignment.fragments.sorted.tagged.bam
+└── alignment.fragments.sorted.tagged.bam.bai
 ```
+
+> **Output details** See the [scATAC output guide](../outs/scATAC.en.md) for file formats and report metrics.

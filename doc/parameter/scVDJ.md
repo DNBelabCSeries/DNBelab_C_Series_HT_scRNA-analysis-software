@@ -20,7 +20,8 @@ dnbc4tools vdj run \
   --threads 20
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools vdj run --help</code>）</summary>
 
 ```shell
 $ dnbc4tools vdj run --help
@@ -68,6 +69,8 @@ Analysis Settings:
   --sample_read_pairs <INT>    Subsample the specified number of read pairs from input FASTQ file(s) (e.g.,
                                `1000000`).
 ```
+
+</details>
 
 ### 参数速查表
 

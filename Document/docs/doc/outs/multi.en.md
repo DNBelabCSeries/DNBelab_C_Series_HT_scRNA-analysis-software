@@ -4,7 +4,7 @@
 
 Single-Cell Multi-Omics Integrated Analysis Output Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 The multi-omics workflow coordinates RNA, ATAC, and V(D)J analysis from one configuration file and organizes their outputs by modality. The combined HTML report presents QC metrics and analysis results from the enabled modalities. ATAC is analyzed independently and summarized; RNA and V(D)J support cell association analysis. A combined report does not itself perform joint dimensionality reduction or clustering across modalities.
 
@@ -19,11 +19,12 @@ The table below summarizes the key deliverables of multi-omics analysis, file fo
 | **Chromatin Accessibility Outputs**<br>• `outs/atac/` | `Directory` | Complete scATAC output directory containing filtered and raw peak matrices (MEX / H5), high-confidence cell fragments (`filtered.fragments.tsv.gz` and Tabix index), TSS enrichment, and cell metadata. |
 | **TCR Immune Repertoire Outputs**<br>• `outs/vdj-t/` | `Directory` | Complete TCR repertoire outputs containing filtered contig annotations (`filtered_contig_annotations.csv`), FASTA sequences, clonotype statistics (`clonotypes.csv`), and international AIRR annotations (`airr_annotations.tsv`). |
 | **BCR Immune Repertoire Outputs**<br>• `outs/vdj-b/` | `Directory` | Complete BCR repertoire outputs containing paired heavy/light chain contig annotations, consensus sequences (`consensus.fasta`), clonotype frequencies, and AIRR standard files. |
+| **CRISPR Perturbation Outputs (Optional)**<br>• `outs/crispr/` | `Directory` | Generated when `[crispr]` is enabled with C6 `[samples]` RNA; includes global and per-sample guide matrices (MEX / H5), protospacer calling, sSeq perturbation DE, and `crispr_report.html`. |
 | **Pipeline Run Manifest**<br>• `logs/run_manifest.json` | `JSON` | Audit log recording execution time and status (`success`, `success_existing` cache hit, or `failed`) per modality, facilitating automated operations and provenance tracking. |
 
 ---
 
-## Output Directory Structure <a id="output-directory-structure"></a>
+## Output Directory Structure {#output-directory-structure}
 
 Upon completion, results are archived under `<outdir>/<sample>/outs/`:
 
@@ -61,7 +62,7 @@ Upon completion, results are archived under `<outdir>/<sample>/outs/`:
 
 ---
 
-## Detailed File Description <a id="detailed-file-description"></a>
+## Detailed File Description {#detailed-file-description}
 
 ### 1. Combined Multi-Omics Report (`outs/<sample>_multi_report.html`) {#1-integrated-multi-omics-report-outssample_multi_reporthtml}
 
@@ -91,7 +92,7 @@ Records execution runtime and completion status per modality:
 
 ---
 
-## Web Report Interpretation <a id="web-report-interpretation"></a>
+## Web Report Interpretation {#web-report-interpretation}
 
 **Overview**: The integrated multi-omics HTML report features a two-tier navigation architecture, decoupling overall summary metrics from modality-specific cell QC and physical library statistics.
 

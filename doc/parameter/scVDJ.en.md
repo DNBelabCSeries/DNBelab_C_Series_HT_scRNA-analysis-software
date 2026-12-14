@@ -10,7 +10,7 @@ This document explains the parameter definitions, default behaviors, and standar
 
 ## Main Analysis Workflow (run) <a id="主分析流程-run"></a>
 
-### Usage <a id="usage"></a>
+### Usage {#usage}
 
 ```bash
 dnbc4tools vdj run \
@@ -20,7 +20,8 @@ dnbc4tools vdj run \
   --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools vdj run --help</code>)</summary>
 
 ```shell
 $ dnbc4tools vdj run --help
@@ -69,6 +70,8 @@ Analysis Settings:
                                `1000000`).
 ```
 
+</details>
+
 ### Parameter Reference Tables
 
 #### Required & Basic Settings
@@ -94,7 +97,7 @@ Choose one input mode: directory-based (`--fastqs`) or explicit files (`--fastq1
 
 > **Tip: Sequencing Consistency & Batch Handling**
 > All FASTQ inputs in a single run must originate from the same library batch with identical sequencing modes and dark reaction settings; data from different libraries cannot be mixed.
-> If different sequencing batches of the same library batch exhibit differing dark reaction cycles or read lengths, use the FASTQ trimming tool [`fqsubC4`](tools.md#fastq-切割-fqsubc4) to trim reads to match the standard library structure (see [Library Structure](../library_structure.md#scvdj)).
+> If different sequencing batches of the same library batch exhibit differing dark reaction cycles or read lengths, use the FASTQ trimming tool [`fqsubC4`](tools.en.md#fastq-切割-fqsubc4) to trim reads to match the standard library structure (see [Library Structure](../library_structure.en.md#scvdj)).
 
 #### Library Chemistry & Read Structure
 
@@ -155,7 +158,7 @@ VDJ_fastq_dir/
 
 #### 4. Dark Reaction & Custom Read Structure <a id="darkreaction"></a>
 
-> **Library Structure Reference**: For complete VDJ library linker sequences, TSO regions, and dark reaction schematics, see [Library Structure](../library_structure.md#scvdj).
+> **Library Structure Reference**: For complete VDJ library linker sequences, TSO regions, and dark reaction schematics, see [Library Structure](../library_structure.en.md#scvdj).
 
 - **Dark Reaction (`--darkreaction`)**: VDJ libraries support only Read 1 dark cycles or unset:
   - `auto`: Automatically inferred

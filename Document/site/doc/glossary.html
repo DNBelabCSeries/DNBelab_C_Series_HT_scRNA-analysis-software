@@ -1610,6 +1610,36 @@
 <td style="text-align: left;">batch summary report</td>
 <td style="text-align: left;">C6 中汇总共享文库指标和样本间比较的报告，与各样本报告区分。</td>
 </tr>
+<tr>
+<td style="text-align: left;">切割位点</td>
+<td style="text-align: left;">cutsite</td>
+<td style="text-align: left;">经 9 bp Tn5 转座酶交错切割偏移修正后的片段端点。3.2 版本 scATAC 的 Peak Calling 与矩阵计数默认统计 cutsite，而 FRIP、TSS 与细胞识别仍基于唯一 fragment。</td>
+</tr>
+<tr>
+<td style="text-align: left;">读段顺序</td>
+<td style="text-align: left;">read_order</td>
+<td style="text-align: left;">物理双端 FASTQ 到逻辑端点的映射顺序（<code>R2R1</code> 或 <code>R1R2</code>）。C6 RNA 与 CRISPR 默认 <code>R2R1</code>（物理 R2 含 Barcode/UMI/Probe）。</td>
+</tr>
+<tr>
+<td style="text-align: left;">扰动捕获与阳性调用</td>
+<td style="text-align: left;">guide capture &amp; protospacer calling</td>
+<td style="text-align: left;">C6 CRISPR 流程中的 guide 序列匹配（含 Hamming-1 先验纠错）、基于 <code>log10(1 + UMI)</code> 双高斯模型的阳性调用，以及基于 sSeq 的靶基因敲低差异分析。</td>
+</tr>
+<tr>
+<td style="text-align: left;">双向背景预测带</td>
+<td style="text-align: left;">bidirectional background prediction bands</td>
+<td style="text-align: left;">3.2 双物种分类采用的连续背景拟合模型（两阶段稳健 Huber 回归），取代固定硬阈值规则。</td>
+</tr>
+<tr>
+<td style="text-align: left;">跨基因同 UMI 冲突裁决</td>
+<td style="text-align: left;">cross-gene duplicate UMI arbitration</td>
+<td style="text-align: left;">同一细胞内相同 UMI 比对到多个基因时，保留 read 支持数严格最高的主基因；计数打平时剔除该歧义分子。</td>
+</tr>
+<tr>
+<td style="text-align: left;">阶段指纹</td>
+<td style="text-align: left;">stage fingerprint</td>
+<td style="text-align: left;">绑定阶段契约、输入数据与参数哈希的校验标识，用于 <code>--resume</code> 断点续跑时安全判定是否复用已完成阶段。</td>
+</tr>
 </tbody>
 </table>
 <h2 id="related-documentation">相关文档<a class="headerlink" href="#related-documentation" title="Permanent link">&para;</a></h2>
@@ -1654,7 +1684,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

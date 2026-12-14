@@ -27,6 +27,12 @@
 | 数据整合 | data integration | 下游对多个样本或组学进行联合建模；是否需要批次校正取决于实验设计。 |
 | 组合报告 | combined report | 集中展示各模块的指标和图表。生成组合报告本身不表示执行了跨组学联合降维、聚类或批次校正。 |
 | 批次汇总报告 | batch summary report | C6 中汇总共享文库指标和样本间比较的报告，与各样本报告区分。 |
+| 切割位点 | cutsite | 经 9 bp Tn5 转座酶交错切割偏移修正后的片段端点。3.2 版本 scATAC 的 Peak Calling 与矩阵计数默认统计 cutsite，而 FRIP、TSS 与细胞识别仍基于唯一 fragment。 |
+| 读段顺序 | read_order | 物理双端 FASTQ 到逻辑端点的映射顺序（`R2R1` 或 `R1R2`）。C6 RNA 与 CRISPR 默认 `R2R1`（物理 R2 含 Barcode/UMI/Probe）。 |
+| 扰动捕获与阳性调用 | guide capture & protospacer calling | C6 CRISPR 流程中的 guide 序列匹配（含 Hamming-1 先验纠错）、基于 `log10(1 + UMI)` 双高斯模型的阳性调用，以及基于 sSeq 的靶基因敲低差异分析。 |
+| 双向背景预测带 | bidirectional background prediction bands | 3.2 双物种分类采用的连续背景拟合模型（两阶段稳健 Huber 回归），取代固定硬阈值规则。 |
+| 跨基因同 UMI 冲突裁决 | cross-gene duplicate UMI arbitration | 同一细胞内相同 UMI 比对到多个基因时，保留 read 支持数严格最高的主基因；计数打平时剔除该歧义分子。 |
+| 阶段指纹 | stage fingerprint | 绑定阶段契约、输入数据与参数哈希的校验标识，用于 `--resume` 断点续跑时安全判定是否复用已完成阶段。 |
 
 ## 相关文档 {#related-documentation}
 

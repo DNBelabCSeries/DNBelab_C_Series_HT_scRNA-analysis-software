@@ -1,23 +1,22 @@
 # JSON Configuration Guide
 
-This document explains the JSON configuration used to define the library structure for `dnbc4tools`.
+> **Note**: This document describes the legacy JSON library structure configuration format (for `scRNAv2HT` compatibility). In v3.2, command-line customization should prefer `--customize`; see [Library Structure](library_structure.md) for current schematics and coordinates.
 
 ## Library Structures
 
 The configuration accommodates the specific structures of the `scRNAv2HT` reagent libraries.
 
-
-
-
 #### cDNA Library Structure
-<img src="./images/cDNA_library.jpg" alt="cDNA Library Structure">
 
-
-
-
+<div style="text-align: center; margin: 16px 0;" markdown="block">
+<img src="./images/cDNA_library.jpg" alt="cDNA Library Structure" style="max-width: 100%; border-radius: 8px;">
+</div>
 
 #### Oligo Library Structure
-<img src="./images/oligo_library.jpg" alt="Oligo Library Structure">
+
+<div style="text-align: center; margin: 16px 0;" markdown="block">
+<img src="./images/oligo_library.jpg" alt="Oligo Library Structure" style="max-width: 100%; border-radius: 8px;">
+</div>
 
 
 ## JSON Configuration Explained

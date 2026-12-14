@@ -1827,8 +1827,10 @@
 <span class="w">        </span><span class="s2">"genes.gtf"</span>
 <span class="w">    </span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"genome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.fa"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"genome_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fasta/genome.index"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"gtf"</span><span class="p">:</span><span class="w"> </span><span class="s2">"genes/genes.gtf"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gtf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;sha256&gt;"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"chrmt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chrM"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"chloroplast"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"chromeSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/chrom.sizes"</span><span class="p">,</span>
@@ -1836,7 +1838,10 @@
 <span class="w">    </span><span class="nt">"promoter"</span><span class="p">:</span><span class="w"> </span><span class="s2">"regions/promoter.bed"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.2"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"blacklist"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"genomesize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span>
+<span class="w">    </span><span class="nt">"genomesize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"species_genomesize"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Mus_musculus"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mm"</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <blockquote>
@@ -1996,7 +2001,7 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>注意</strong>：多个 FASTQ 文件以逗号（<code>,</code>）分隔，R1 和 R2 文件以分号（<code>;</code>）分隔。</p>
+<p><strong>注意</strong>：多个 FASTQ 文件以逗号（<code>,</code>）分隔，R1 和 R2 文件以分号（<code>;</code>）分隔；以 <code>#</code> 开头的注释行默认不读取。</p>
 </blockquote>
 <div class="highlight"><pre><span></span><code>sample1 /data/sample1_R1.fq.gz;/data/sample1_R2.fq.gz
 sample2 /data/sample2_R1.fq.gz;/data/sample2_R2.fq.gz
@@ -2013,13 +2018,16 @@ sample3.sh
 </code></pre></div>
 <p>随后可执行这些脚本进行主流程分析。</p>
 <h2 id="_12">结果解析 <a id="结果解析"></a><a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
-<p>分析完成后，将生成 <code>outs</code>（结果输出）和 <code>logs</code>（日志）目录。</p>
-<div class="highlight"><pre><span></span><code>.
+<p>分析完成后，将生成 <code>outs</code>（结果输出）和 <code>logs</code>（日志）目录。下例列出默认生成 BAM 时的主要文件。使用 <code>--no_bam</code> 可跳过 BAM 和索引。索引后缀可能为 <code>.bai</code> 或 <code>.csi</code>。</p>
+<div class="highlight"><pre><span></span><code>outs/
 ├── *_scATAC_report.html
 ├── filtered_peak_bc_matrix/
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
+├── filtered_peak_bc_matrix.h5
+├── filtered.fragments.tsv.gz
+├── filtered.fragments.tsv.gz.tbi
 ├── fragments.tsv.gz
 ├── fragments.tsv.gz.tbi
 ├── metrics_summary.xls
@@ -2027,8 +2035,14 @@ sample3.sh
 │   ├── barcodes.tsv.gz
 │   ├── matrix.mtx.gz
 │   └── peaks.bed.gz
-└── singlecell.csv
+├── raw_peak_bc_matrix.h5
+├── singlecell.csv
+├── alignment.fragments.sorted.tagged.bam
+└── alignment.fragments.sorted.tagged.bam.bai
 </code></pre></div>
+<blockquote>
+<p><strong>详细输出说明</strong>　文件格式和报告指标请参阅 <a href="../outs/scATAC.html">scATAC 输出说明</a>。</p>
+</blockquote>
 
 
 
@@ -2064,7 +2078,7 @@ sample3.sh
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

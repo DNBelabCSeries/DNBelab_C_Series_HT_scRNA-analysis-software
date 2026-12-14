@@ -10,7 +10,7 @@ This document explains the parameter definitions, default behaviors, and standar
 
 ## Main Analysis Workflow (run) <a id="主分析流程-run"></a>
 
-### Usage <a id="usage"></a>
+### Usage {#usage}
 
 ```bash
 dnbc4tools vdj run \
@@ -20,7 +20,8 @@ dnbc4tools vdj run \
   --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools vdj run --help</code>)</summary>
 
 ```shell
 $ dnbc4tools vdj run --help
@@ -68,6 +69,8 @@ Analysis Settings:
   --sample_read_pairs <INT>    Subsample the specified number of read pairs from input FASTQ file(s) (e.g.,
                                `1000000`).
 ```
+
+</details>
 
 ### Parameter Reference Tables
 

@@ -1833,15 +1833,15 @@
 </table>
 </div>
 <p>除批次报告位于 <code>outs/</code> 外，表中文件均相对于 <code>outs/rna/</code>；完整路径见下方目录树。</p>
-<p>MEX 矩阵为目录，H5 和 H5AD 为同级文件。全局计数不包含跨样本联合降维和聚类。读取 <code>singlecell.csv.gz</code> 时，通过 <code>is_cell_barcode == 1</code> 筛选有效细胞，大表建议分块读取。BAM 及其索引仅在 <code>[rna] no_bam</code> 为 <code>false</code>（默认）时生成。批次与样本 HTML 报告可在桌面浏览器中本地打开。文件字段、读取方法和报告模块见下方<a href="#detailed-files">文件详解</a>与<a href="#report-guide">报告释义</a>。</p>
+<p>MEX 矩阵为目录，H5 和 H5AD 为同级文件。全局计数不包含跨样本联合降维和聚类。读取 <code>singlecell.csv.gz</code> 时，通过 <code>is_cell_barcode == 1</code> 筛选有效细胞，大表建议分块读取。RNA 模块的 BAM 及其索引仅在 <code>[rna] no_bam</code> 为 <code>false</code>（默认）时生成。批次与样本 HTML 报告可在桌面浏览器中本地打开。文件字段、读取方法和报告模块见下方<a href="#detailed-files">文件详解</a>与<a href="#report-guide">报告释义</a>。</p>
 <hr />
 <p>全局与各样本的 <code>filtered_feature_bc_matrix.h5ad</code> 均保存下游分析前的原始计数。读取聚类或降维结果时，应使用各样本的 <code>analysis/QC_Cluster.h5ad</code>。空样本或在 <code>sample_failure_policy=skip</code> 下失败的样本可能没有分析文件或 HTML 报告；应结合报告状态与 <code>logs/run_manifest.json</code> 判读，不能将目录树视为每个样本都必有的文件清单。</p>
 <h2 id="output-directory">输出目录结构 <a id="输出目录结构"></a> <a id="_2"></a><a class="headerlink" href="#output-directory" title="Permanent link">&para;</a></h2>
-<p>流程运行完成后，全部分析结果统一归档在 <code>&lt;outdir&gt;/&lt;name&gt;/outs/</code> 目录下。下列目录树中的 BAM 及其索引仅在 <code>[rna] no_bam</code> 为 <code>false</code>（默认）时生成；设置 <code>no_bam,true</code> 会跳过全部 BAM 输出：</p>
+<p>结果保存在 <code>&lt;outdir&gt;/&lt;name&gt;/outs/</code> 下。RNA 和 CRISPR 分别控制 BAM 输出，默认均为 <code>no_bam,false</code>。在 <code>[rna]</code> 中设置 <code>no_bam,true</code> 可跳过 RNA 和 Oligo 的 BAM 输出。如需同时跳过 CRISPR 的 BAM 输出，还需在 <code>[crispr]</code> 中设置 <code>no_bam,true</code>。</p>
 <div class="highlight"><pre><span></span><code>&lt;outdir&gt;/&lt;name&gt;/
 ├── outs/
 │   ├── &lt;name&gt;_multi_report.html              # 批次多样本综合分析汇总报告 (四大交互模块)
-│   └── rna/
+│   ├── rna/
 │       ├── raw_feature_bc_matrix/            # 全局未过滤表达矩阵 (MEX 目录)
 │       ├── raw_feature_bc_matrix.h5          # 全局未过滤表达矩阵 (HDF5 格式)
 │       ├── filtered_feature_bc_matrix/       # 全局有效细胞表达矩阵 (MEX 目录)
@@ -1875,9 +1875,30 @@
 │               ├── filter_QCplot.png         # 过滤后质控小提琴图
 │               ├── cluster_annotation.png    # 细胞类型注释散点图 (启用注释参考库时)
 │               └── cell_classification.csv   # 双物种细胞归属与多胞判定 (仅多物种时)
+│   └── crispr/                               # 【可选】C6 CRISPR 扰动捕获输出 (启用 [crispr] 时)
+│       ├── crispr_report.html                # CRISPR 独立交互式报告
+│       ├── metrics_summary.csv               # CRISPR 全局指标汇总
+│       ├── feature_reference.csv             # 解析后的 guide 与靶基因参考表
+│       ├── raw_feature_bc_matrix/            # 全局未过滤 guide 矩阵 (MEX 及 .h5)
+│       ├── filtered_feature_bc_matrix/       # 全局过滤 guide 矩阵 (MEX 及 .h5)
+│       ├── unassigned_alignments.bam         # 未分配/纠错失败/QC 跳过 CRISPR BAM (默认生成；[crispr] no_bam=true 时跳过)
+│       └── samples/&lt;sample&gt;/                 # 逐样本 CRISPR 矩阵、calling、BAM 与扰动分析
+│           ├── crispr.bam                    # 样本级 CRISPR BAM (默认生成；[crispr] no_bam=true 时跳过)
+│           ├── raw_feature_bc_matrix/        # 样本级原始 guide 矩阵 (MEX 及 .h5)
+│           ├── filtered_feature_bc_matrix/   # 样本级过滤 guide 矩阵 (MEX 及 .h5，与 RNA 细胞轴对齐)
+│           ├── molecule_support.tsv.gz       # 分子支持读数明细
+│           ├── crispr_analysis/              # protospacer_calls_per_cell.csv / protospacer_calls_summary.csv 等
+│           └── perturbation_analysis/        # 扰动分组效应 (transcriptome_analysis.csv.gz) 与效率表
 └── logs/
     └── run_manifest.json                      # 流程执行耗时与完成状态审计清单
 </code></pre></div>
+<blockquote>
+<p><strong>提示</strong>：
+- 启用 CRISPR 时，RNA 与 CRISPR 矩阵保持分开交付，其中各样本 <code>filtered_feature_bc_matrix</code> 严格对齐同一样本的 RNA 过滤细胞轴并保留无 guide 的零计数细胞列。
+- <code>outs/crispr/metrics_summary.csv</code> 中的百分比统一格式化为 <code>XX.XX%</code>、计数统一输出整数；CRISPR 报告涵盖未分配向导 UMI、单导向纯度（Single-guide purity）以及队列饱和度与样本覆盖率统计。
+- 发布审计与流程元数据（<code>crispr_completion.json</code>、<code>library_qc.json</code>、<code>calling_summary.json</code>、<code>measurement.json</code> 等）统一存放在内部处理目录 <code>PUBLICATION_METADATA/</code> 中，不再暴露于公开 <code>outs/crispr/</code> 目录。
+- 若已有完成归档的 C6 RNA 结果目录，后续追加或重跑 <code>[crispr]</code> 时可直接复用本地保留的 RNA ANCHOR 映射重建交接，无需重跑 RNA 阶段。</p>
+</blockquote>
 <hr />
 <h2 id="detailed-files">核心交付文件详解 <a id="核心交付文件详解"></a> <a id="_3"></a><a class="headerlink" href="#detailed-files" title="Permanent link">&para;</a></h2>
 <h3 id="summary-report">1. 批次多样本汇总报告 <a id="1-outsname_multi_reporthtml"></a><a class="headerlink" href="#summary-report" title="Permanent link">&para;</a></h3>
@@ -2179,7 +2200,7 @@
 <p><img src="../images/html_c6_multi_library.png" alt="C6 多样本网页报告 - Library 文库与比对" style="max-width: 560px; width: 100%; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 1px solid var(--doc-border);"></p>
 </div>
 <h4 id="sequencing-metrics">1. 测序文库质量指标 (Sequencing Metrics) <a id="1-sequencing-metrics"></a><a class="headerlink" href="#sequencing-metrics" title="Permanent link">&para;</a></h4>
-<p>分别统计共建的转录组 cDNA 文库与样本标记 Oligo 文库：</p>
+<p>分别统计共建的转录组 cDNA 文库与微珠连接 Oligo 文库：</p>
 <table>
 <thead>
 <tr>
@@ -2191,13 +2212,13 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>cDNA 文库</strong></td>
-<td style="text-align: left;">• <code>Number of reads</code>: 输入的原始测序读段总数<br>• <code>Valid cell barcodes</code>: 细胞条形码匹配至白名单比例（推荐 ≥ 80%）<br>• <code>Valid probe barcodes</code>: 探针条形码有效匹配比例（若适用）<br>• <code>Corrected barcodes</code>: 容错 1bp 校正的条形码比例（通常 5%–10%）<br>• <code>Valid UMIs</code>: 有效无 N 且非均聚物的分子标签比例（通常 &gt; 99%）<br>• <code>Q30 bases in barcode / UMI / RNA read</code>: 碱基测序质量（推荐 &gt; 85%）</td>
-<td style="text-align: left;">评估测序仪物理运行状态与转录组建库完整性。</td>
+<td style="text-align: left;">• <code>Number of reads</code>: 输入的原始测序读段总数<br>• <code>Valid barcodes in cell barcode</code>: 细胞条形码（cDNA 逻辑 R1）匹配白名单比例（推荐 ≥ 80%）<br>• <code>Valid barcodes in probe barcode</code>: Sample/Probe Barcode（cDNA 逻辑 R1）匹配白名单比例<br>• <code>Corrected barcodes</code>: 容错 1bp 校正的条形码比例（通常 5%–10%）<br>• <code>Valid UMIs</code>: 有效无 N 且非均聚物的分子标签比例（通常 &gt; 99%）<br>• <code>Q30 bases in barcode / UMI / RNA read</code>: 碱基测序质量（推荐 &gt; 85%）</td>
+<td style="text-align: left;">评估测序仪物理运行状态、转录组建库完整性及样本标签匹配率（直接影响多样本拆分效率）。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Oligo 文库</strong></td>
-<td style="text-align: left;">• <code>Number of reads</code>: Oligo 测序读段总量<br>• <code>Valid barcodes in Read1 / Read2</code>: 双端条形码匹配白名单比例（推荐 ≥ 85%）<br>• <code>Corrected barcodes in Read1 / Read2</code>: 容错校正比例<br>• <code>Q30 bases in barcode / index read</code>: 条形码与样本标签的 Q30 质量</td>
-<td style="text-align: left;">评估多样本标记引物（Sample Tag）的物理测序保真度，直接决定多样本拆分的准确性。</td>
+<td style="text-align: left;">• <code>Number of reads</code>: Oligo 测序读段总量<br>• <code>Valid barcodes in Read1 / Read2</code>: 双端微珠条形码匹配白名单比例（推荐 ≥ 85%）<br>• <code>Corrected barcodes in Read1 / Read2</code>: 容错校正比例<br>• <code>Q30 bases in barcode / index read</code>: 微珠条形码与索引读段的 Q30 质量</td>
+<td style="text-align: left;">评估微珠连接（Bead-to-Bead Linking）Oligo 文库的测序保真度，支撑同液滴多微珠聚合准确性。</td>
 </tr>
 </tbody>
 </table>
@@ -2287,7 +2308,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Mapping Quality</strong></td>
-<td style="text-align: left;">计算分母为该样本的 All Reads，绝不混入全局或非细胞读段的比例。</td>
+<td style="text-align: left;">计算分母为该样本的 All Reads，不混入全局或 Filtered Cells 比例。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>cDNA Valid Barcodes</strong></td>
@@ -2299,7 +2320,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Sample Barcode 有效率</strong></td>
-<td style="text-align: left;">统计 Oligo 中成功匹配至设计 Sample Barcode 白名单的比例，由真实统计得出。</td>
+<td style="text-align: left;">统计 cDNA 条形码纠错阶段（<code>c4_barcode_correction</code>）中成功匹配至设计 Sample/Probe Barcode 白名单的读段比例（对应 <code>Valid barcodes in probe barcode</code>）。</td>
 </tr>
 </tbody>
 </table>
@@ -2338,7 +2359,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

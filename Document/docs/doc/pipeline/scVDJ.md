@@ -240,3 +240,5 @@ VDJ          | custom sequence structure
 ├── filtered_contig.fasta.fai
 └── metrics_summary.xls
 ```
+
+> **详细输出说明**　文件格式和报告指标请参阅 [scVDJ 输出说明](../outs/scVDJ.md)。

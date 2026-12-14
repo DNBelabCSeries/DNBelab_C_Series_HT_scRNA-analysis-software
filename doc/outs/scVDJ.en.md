@@ -4,7 +4,7 @@
 
 Single-Cell V(D)J Sequencing Output File Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 After single-cell V(D)J analysis is complete, a standardized set of files and subdirectories is generated in the specified output directory for immune receptor repertoire analysis. All output files adhere to international AIRR Community standards and are fully compatible with mainstream single-cell immunoinformatics tools (such as `scRepertoire`, `immunarch`, and `scirpy`).
 
@@ -25,7 +25,7 @@ The table below summarizes the key deliverables of scVDJ analysis, file formats,
 | **Analysis Metrics Summary**<br>• `metrics_summary.xls` | `TSV Text` | Global summary of sequencing quality, cell yield, V(D)J mapping rates, and productive pairing percentages.<br>• **Format**: Tab-delimited text; read with `read.delim()` in R or `pd.read_csv(sep='\t')` in Python. |
 | **Interactive Web Report**<br>• `<sample>_scVDJ_TR(IG)_report.html` | `HTML` | Comprehensive offline visual report for reviewing barcode rank curves, V(D)J enrichment, and top 10 dominant clonotypes.<br>• **How to Open**: No internet connection required; double-click to open in any desktop browser. |
 
-## Output Directory Structure <a id="output-directory-structure"></a>
+## Output Directory Structure {#output-directory-structure}
 
 FASTA indexes (`*.fasta.fai`) are copied only when produced and are not required outputs. Zero-contig results may contain empty FASTAs and header-only CSV/TSV files with a reduced column set. Contig CSV booleans are `true`/`false`; AIRR booleans are `T`/`F`. The report filename is `<sample>_scVDJ_TR_report.html` for TCR or `<sample>_scVDJ_IG_report.html` for BCR; `TR(IG)` below is shorthand, not a literal filename.
 
@@ -46,9 +46,9 @@ outs/
 └── <sample>_scVDJ_TR(IG)_report.html       # Comprehensive interactive web QC and clonotype report
 ```
 
-## Detailed File Description <a id="detailed-file-description"></a>
+## Detailed File Description {#detailed-file-description}
 
-### V(D)J Assembly and Annotation Files <a id="vdj-assembly-and-annotation-files"></a>
+### V(D)J Assembly and Annotation Files {#vdj-assembly-and-annotation-files}
 
 **Core Content**: Assembled V(D)J contig sequences, precise structural annotations, and quality evaluations covering TCR and BCR rearrangements.
 
@@ -72,18 +72,18 @@ outs/
 
 #### Key Annotation Criteria
 
-##### Full-Length Contig Criteria
+**Full-Length Contig Criteria**
 
 A contig is declared **Full Length** when it meets both conditions:
 
 - Fully spans the annotated 5' start of the V gene.
 - Fully extends through the 3' end of the J gene.
 
-##### Productive Contig Criteria
+**Productive Contig Criteria**
 
 Use the `productive` flag emitted by V(D)J annotation. It is distinct from `full_length` and is not recomputed from chain count or FASTA length when publishing outputs. Filtered contigs require `productive`, `is_cell`, and `high_confidence` to all be true.
 
-##### High Confidence & Receptor Configuration
+**High Confidence & Receptor Configuration**
 
 The assembly and clonotype stages produce `high_confidence`. A fixed “one chain of each type” rule does not define this output flag. The filtered annotation writer applies `productive && is_cell && high_confidence`; a cell may still have multiple contig rows. Interpret chain pairing alongside the reported flags and clonotype assignments.
 
@@ -161,7 +161,7 @@ Curated subset of `all_contig_annotations.csv` containing only high-confidence, 
 
 FASTA file containing high-confidence, real cell contig sequences.
 
-### Clonotype Analysis Files <a id="clonotype-analysis-files"></a>
+### Clonotype Analysis Files {#clonotype-analysis-files}
 
 **Core Content**: Precise clonal lineage identification, clonal frequency calculation, and CDR3 sequence diversity.
 
@@ -189,7 +189,7 @@ Detailed annotation table for the consensus sequence of each clonotype.
 
 FASTA file containing representative consensus sequences for all clonotypes.
 
-### Analysis Metrics Summary <a id="analysis-metrics-summary"></a>
+### Analysis Metrics Summary {#analysis-metrics-summary}
 
 **Core Content**: Structured evaluation of sequencing quality, cell recovery, V(D)J mapping, and assembly performance.
 
@@ -215,7 +215,7 @@ Self-contained visual report in HTML format.
 *   **Core Purpose**: Provides interactive charts for barcode ranking, receptor recombination, and clonotype abundance.
 *   **Convenient Sharing**: Single offline file; opens in any desktop browser without an internet connection.
 
-## Web Report Interpretation <a id="web-report-interpretation"></a>
+## Web Report Interpretation {#web-report-interpretation}
 
 **Overview**: The HTML report provides visual summaries and quality metrics for single-cell V(D)J sequencing, evaluating library quality, assembly efficiency, and immune repertoire diversity.
 
@@ -232,7 +232,7 @@ Self-contained visual report in HTML format.
 
 ### Detailed Analysis Metrics
 
-#### V(D)J Analysis Metrics <a id="vdj-analysis-metrics"></a>
+#### V(D)J Analysis Metrics {#vdj-analysis-metrics}
 
 **Core Function**: Assesses cell recovery, UMI capture depth, and immune receptor assembly efficiency.
 
@@ -256,7 +256,7 @@ Self-contained visual report in HTML format.
 | **Cells with productive TRA/TRB or IGH/IGK/IGL contig** | Number of cells with an in-frame, full-length, stop-codon-free contig and complete CDR3. | Measures functionally competent receptor recovery, providing the basis for clonotype definition. |
 | **Paired clonotype diversity** | Inverse Simpson Index calculated from paired clonotype frequencies. | A value of 1 indicates total dominance by a single clone; values approaching cell count indicate a diverse polyclonal repertoire. |
 
-#### Sequencing Metrics <a id="sequencing-metrics"></a>
+#### Sequencing Metrics {#sequencing-metrics}
 
 **Core Function**: Assesses primary sequencing quality, barcode validity, and UMI integrity.
 
@@ -276,7 +276,7 @@ Self-contained visual report in HTML format.
 | **Valid UMIs** | Percentage of reads whose UMI sequence contains no `N` bases and is not a homopolymer. | Ensures reliable molecular deduplication and accurate transcript quantification. Recommended ≥ 80%. |
 | **Q30 Base Quality** | Percentage of bases in barcode, UMI, and RNA reads with quality score ≥ 30 (error rate < 0.1%). | Primary sequencing fidelity metric ensuring robust contig assembly and accurate somatic hypermutation calling. |
 
-#### Gene Enrichment Metrics <a id="gene-enrichment-metrics"></a>
+#### Gene Enrichment Metrics {#gene-enrichment-metrics}
 
 **Core Function**: Evaluates targeted V(D)J amplification specificity and capture efficiency.
 
@@ -293,7 +293,7 @@ Self-contained visual report in HTML format.
 | **Reads mapped to any V(D)J gene** | Percentage of valid barcode reads aligning partially or fully to known germline V(D)J gene segments. | Recommended ≥ 50%. Values < 30% suggest low lymphocyte purity, non-specific PCR amplification, or reference segment mismatches. |
 | **Reads mapped to TRA/TRB/IGH/IGK/IGL** | Fraction of reads aligning to specific receptor chains (TRA, TRB, IGH, IGK, IGL). | Confirms whether individual chain abundances align with biological expectations (e.g., balanced heavy/light chain capture). |
 
-#### V(D)J Annotation Analysis <a id="vdj-annotation-analysis"></a>
+#### V(D)J Annotation Analysis {#vdj-annotation-analysis}
 
 **Core Function**: Assesses productive receptor pairing and functional chain recovery.
 

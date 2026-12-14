@@ -1610,6 +1610,36 @@
 <td style="text-align: left;">batch summary report</td>
 <td style="text-align: left;">A C6 report summarizing shared library metrics and cross-sample comparisons, distinct from per-sample reports.</td>
 </tr>
+<tr>
+<td style="text-align: left;">切割位点</td>
+<td style="text-align: left;">cutsite</td>
+<td style="text-align: left;">Tn5 transposition cleavage endpoint after 9-bp staggered-cut offset adjustment. In v3.2 scATAC, peak calling and matrix counts default to cutsites, whereas FRIP, TSS, and cell calling remain unique-fragment based.</td>
+</tr>
+<tr>
+<td style="text-align: left;">读段顺序</td>
+<td style="text-align: left;">read_order</td>
+<td style="text-align: left;">Mapping order from physical paired-end FASTQs to logical ends (<code>R2R1</code> or <code>R1R2</code>). C6 RNA and CRISPR default to <code>R2R1</code> (physical R2 carries barcode/UMI/probe).</td>
+</tr>
+<tr>
+<td style="text-align: left;">扰动捕获与阳性调用</td>
+<td style="text-align: left;">guide capture &amp; protospacer calling</td>
+<td style="text-align: left;">C6 CRISPR guide matching (with Hamming-1 posterior rescue), two-component GMM protospacer calling on <code>log10(1 + UMI)</code>, and sSeq target-gene perturbation DE.</td>
+</tr>
+<tr>
+<td style="text-align: left;">双向背景预测带</td>
+<td style="text-align: left;">bidirectional background prediction bands</td>
+<td style="text-align: left;">Continuous mixed-species classification bands fitted via two-stage robust Huber regression, replacing legacy rigid cutoffs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">跨基因同 UMI 冲突裁决</td>
+<td style="text-align: left;">cross-gene duplicate UMI arbitration</td>
+<td style="text-align: left;">Resolves UMIs mapped to multiple genes within the same cell by keeping the strictly highest-read gene and discarding ties.</td>
+</tr>
+<tr>
+<td style="text-align: left;">阶段指纹</td>
+<td style="text-align: left;">stage fingerprint</td>
+<td style="text-align: left;">Integrity hash binding stage contract, inputs, and parameters to determine safe stage reuse during <code>--resume</code>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="related-documentation">Related Documentation<a class="headerlink" href="#related-documentation" title="Permanent link">&para;</a></h2>
@@ -1654,7 +1684,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

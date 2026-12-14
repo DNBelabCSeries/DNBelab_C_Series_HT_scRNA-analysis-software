@@ -1486,66 +1486,82 @@
 
 <h1 id="_1">参数总览<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>按分析类型查找命令、参数规范与默认值配置说明。各模块详细参数页面提供完整的参数速查表、参数明细与命令行帮助。</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">模块</th>
-<th style="text-align: left;">核心命令</th>
-<th style="text-align: left;">适用场景</th>
-<th style="text-align: left;">详细参数文档</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>scRNA</strong></td>
-<td style="text-align: left;"><code>rna run</code>、<code>rna mkref</code>、<code>rna multi</code></td>
-<td style="text-align: left;">单细胞转录组（3' / 5'）分析、参考库构建与批量脚本生成</td>
-<td style="text-align: left;"><a href="scRNA.html">RNA 参数</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>scATAC</strong></td>
-<td style="text-align: left;"><code>atac run</code>、<code>atac mkref</code>、<code>atac multi</code></td>
-<td style="text-align: left;">染色质可及性分析、Chromap 索引与参考构建、批量处理</td>
-<td style="text-align: left;"><a href="scATAC.html">ATAC 参数</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>scVDJ</strong></td>
-<td style="text-align: left;"><code>vdj run</code></td>
-<td style="text-align: left;">TCR/BCR 全长免疫组库组装与克隆型分析</td>
-<td style="text-align: left;"><a href="scVDJ.html">VDJ 参数</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>多组学 (Multi)</strong></td>
-<td style="text-align: left;"><code>multi run</code>（分段配置 CSV）</td>
-<td style="text-align: left;">同一样本多模态（RNA + ATAC + VDJ）统一调度与跨组学整合报告</td>
-<td style="text-align: left;"><a href="multi.html">Multi 参数</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>C6 多样本</strong></td>
-<td style="text-align: left;"><code>multi run</code>（含 <code>[samples]</code> 配置）</td>
-<td style="text-align: left;">基于 Sample Barcode 混样测序的 C6 拆分与逐样本独立分析</td>
-<td style="text-align: left;"><a href="c6.html">C6 参数</a></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>GTF 工具</strong></td>
-<td style="text-align: left;"><code>tools mkgtf</code></td>
-<td style="text-align: left;">GTF 注释过滤、基因类型筛选与格式规范性验证</td>
-<td style="text-align: left;"><a href="tools.html">工具参数</a></td>
-</tr>
-</tbody>
-</table>
+<div class="qs-workflow-grid" markdown="0">
+<a class="qs-card mod-rna" href="scRNA.html">
+<span class="qs-card-top"><span class="doc-module-tag">scRNA</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">RNA 参数</span>
+<span class="qs-card-desc">单细胞转录组（3' / 5'）分析、参考库构建与批量脚本生成</span>
+<span class="qs-card-cmd">rna run / mkref / multi</span>
+</a>
+<a class="qs-card mod-atac" href="scATAC.html">
+<span class="qs-card-top"><span class="doc-module-tag">scATAC</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">ATAC 参数</span>
+<span class="qs-card-desc">染色质可及性分析、Chromap 索引与参考构建、批量处理</span>
+<span class="qs-card-cmd">atac run / mkref / multi</span>
+</a>
+<a class="qs-card mod-vdj" href="scVDJ.html">
+<span class="qs-card-top"><span class="doc-module-tag">scVDJ</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">VDJ 参数</span>
+<span class="qs-card-desc">TCR/BCR 全长免疫组库组装与克隆型分析</span>
+<span class="qs-card-cmd">vdj run</span>
+</a>
+<a class="qs-card mod-multi" href="multi.html">
+<span class="qs-card-top"><span class="doc-module-tag">Multi</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">Multi 参数</span>
+<span class="qs-card-desc">同一样本多模态（RNA + ATAC + VDJ）统一调度与整合报告</span>
+<span class="qs-card-cmd">multi run (sectioned CSV)</span>
+</a>
+<a class="qs-card mod-c6" href="c6.html">
+<span class="qs-card-top"><span class="doc-module-tag">C6</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">C6 参数</span>
+<span class="qs-card-desc">Sample Barcode 混样拆分、逐样本分析及可选 [crispr] 扰动捕获</span>
+<span class="qs-card-cmd">multi run ([samples])</span>
+</a>
+<a class="qs-card mod-tools" href="tools.html">
+<span class="qs-card-top"><span class="doc-module-tag">Tools</span><span class="qs-card-arrow">→</span></span>
+<span class="qs-card-title">工具参数</span>
+<span class="qs-card-desc">GTF 处理、BAM 转 FASTQ、长染色体切分、FASTQ 裁剪校验与配对检查</span>
+<span class="qs-card-cmd">mkgtf / bam2fastq / fqsubC4</span>
+</a>
+</div>
+
 <h2 id="_2">入口选择建议<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>独立单样本分析</strong>：独立文库直接使用对应模块的 <code>run</code> 命令（如 <code>rna run</code>、<code>atac run</code>、<code>vdj run</code>）。</li>
-<li><strong>批量脚本生成</strong>：<code>rna multi</code> 与 <code>atac multi</code> 用于根据制表符分隔列表一次性生成各样本的独立执行脚本；生成确认无误后再调度执行。</li>
-<li><strong>多组学及多样本混合</strong>：统一使用 <code>multi run</code> 命令。根据需求编写 CSV 配置文件：多模态实验声明 <code>[rna]</code>、<code>[atac]</code>、<code>[vdj-*]</code> 等区块；C6 实验追加 <code>[samples]</code> 区块进行条形码分配。</li>
-</ul>
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">入口 01 · 单样本</span>
+<span class="qs-guide-title">独立单样本分析</span>
+<span class="qs-guide-body">独立文库直接使用对应模块的 <code>run</code> 命令（如 <code>rna run</code>、<code>atac run</code>、<code>vdj run</code>）即可启动端到端分析。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">入口 02 · 批量脚本</span>
+<span class="qs-guide-title">批量脚本生成</span>
+<span class="qs-guide-body"><code>rna multi</code> 与 <code>atac multi</code> 依据制表符清单在当前目录批量生成独立 <code>.sh</code> 脚本，核对无误后再投递集群。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">入口 03 · 联合 / 混样</span>
+<span class="qs-guide-title">多组学及多样本混合</span>
+<span class="qs-guide-body">统一使用 <code>multi run</code>：多模态实验在 CSV 中声明 <code>[rna]</code>、<code>[atac]</code>、<code>[vdj-*]</code>；C6 混样实验追加 <code>[samples]</code>（及可选 <code>[crispr]</code>）。</span>
+</div>
+</div>
+
 <h2 id="_3">参数配置核心原则<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>默认值机制</strong>：省略的可选参数均采用推荐默认值，但注意并非所有参数都接受显式传入字符串 <code>auto</code>。</li>
-<li><strong>参数类型规范</strong>：CLI 命令行中的布尔开关（flag）无需传值（如 <code>--no_bam</code>、<code>--end5</code>）；而在 Multi CSV 配置文件中，布尔值需明确写作 <code>true</code> 或 <code>false</code>。</li>
-<li><strong>优先级与覆盖</strong>：在多样本或多组学流程中，样本级特定配置与全局设置冲突时，以具体参数页面的分段继承与覆盖规则为准。</li>
-</ul>
+<div class="qs-guide-grid" markdown="0">
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">原则 01 · 默认值</span>
+<span class="qs-guide-title">默认值机制</span>
+<span class="qs-guide-body">省略的可选参数均采用推荐默认值，但注意并非所有参数都接受显式传入字符串 <code>auto</code>。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">原则 02 · 类型规范</span>
+<span class="qs-guide-title">参数类型规范</span>
+<span class="qs-guide-body">CLI 命令行中的布尔开关（如 <code>--no_bam</code>、<code>--end5</code>）无需传值；而在 Multi CSV 配置中，布尔值须明确写作 <code>true</code> 或 <code>false</code>。</span>
+</div>
+<div class="qs-guide-card" markdown="0">
+<span class="qs-guide-kicker">原则 03 · 覆盖规则</span>
+<span class="qs-guide-title">优先级与覆盖</span>
+<span class="qs-guide-body">在多样本或多组学流程中，样本级特定配置与全局设置冲突时，以具体参数页面的分段继承与覆盖规则为准。</span>
+</div>
+</div>
 
 
 
@@ -1581,7 +1597,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

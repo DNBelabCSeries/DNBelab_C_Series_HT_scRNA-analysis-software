@@ -812,23 +812,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="运行命令">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        完整命令行帮助
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -843,7 +826,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         普通多组学配置
@@ -854,7 +837,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         模块参数映射
@@ -1493,23 +1476,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="运行命令">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        完整命令行帮助
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1524,7 +1490,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         普通多组学配置
@@ -1535,7 +1501,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         模块参数映射
@@ -1606,7 +1572,8 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_2">完整命令行帮助<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<details>
+<summary>展开查看完整命令行帮助（<code>dnbc4tools multi run --help</code>）</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>multi<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1627,6 +1594,7 @@ Basic<span class="w"> </span>Settings:
 <span class="w">  </span>--outdir<span class="w"> </span>&lt;DIR&gt;<span class="w">   </span>Output<span class="w"> </span>directory<span class="w"> </span>path<span class="w"> </span><span class="k">for</span><span class="w"> </span>analysis<span class="w"> </span>results.
 <span class="w">  </span>--threads<span class="w"> </span>&lt;INT&gt;<span class="w">  </span>Number<span class="w"> </span>of<span class="w"> </span>CPU<span class="w"> </span>threads<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>all<span class="w"> </span>available<span class="w"> </span>cores<span class="o">]</span>.
 </code></pre></div>
+</details>
 <p><code>rna multi</code> 和 <code>atac multi</code> 只生成逐样本脚本；这里的 <code>multi run</code> 会实际执行分析。</p>
 <h2 id="csv">CSV 配置规则 <a id="csv-配置规范"></a><a class="headerlink" href="#csv" title="Permanent link">&para;</a></h2>
 <p>模态分段使用 <code>参数名,值</code>；<code>[libraries]</code> 使用带表头的行表。</p>
@@ -1651,6 +1619,10 @@ Basic<span class="w"> </span>Settings:
 <td style="text-align: left;">TCR / BCR 参考及组装设置</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>[crispr]</code></td>
+<td style="text-align: left;">C6 CRISPR 扰动捕获参考及调用设置（需搭配 <code>[samples]</code>）</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>[libraries]</code></td>
 <td style="text-align: left;">FASTQ 目录与模态对应关系，必填</td>
 </tr>
@@ -1663,7 +1635,7 @@ Basic<span class="w"> </span>Settings:
 Multi 允许在同一次运行中配置独立的 RNA、ATAC、TCR 和 BCR 文库。对同一模态输入项，合并的 FASTQ 应来自对应文库，并保持读段结构及暗反应设置兼容；不要将无关文库混入同一模态输入目录。不同模态分别配置。
 如果同一文库批次的不同测序批次存在暗反应模式或者测序长度不一致的情况，则需要使用 FASTQ 裁剪工具 <a href="tools.html#fastq-切割-fqsubc4"><code>fqsubC4</code></a> 对 reads 进行裁剪，具体裁剪位置请参考<a href="../library_structure.html">文库结构识别</a>。</p>
 </blockquote>
-<h2 id="_3">普通多组学配置 <a id="配置示例"></a><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_2">普通多组学配置 <a id="配置示例"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>以下为 5′ RNA + TCR 的最小示例，保存为 <code>multi.config.csv</code> 后使用上方命令运行。</p>
 <div class="highlight"><pre><span></span><code>[rna]
 genomeDir,/database/scRNA/Human
@@ -1685,7 +1657,7 @@ fastqs,feature_types
 <p><strong>提示：C6 多样本参数配置</strong></p>
 <p>C6 多样本单细胞 RNA 分析的配置规则、<code>[samples]</code> 样本表格式及 Sample Barcode 映射参数已独立成章，详情请参阅 <a href="c6.html">C6 多样本分析参数说明</a>。</p>
 </blockquote>
-<h2 id="_4">模块参数映射 <a id="模块参数映射"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_3">模块参数映射 <a id="模块参数映射"></a><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1702,13 +1674,18 @@ fastqs,feature_types
 </tr>
 <tr>
 <td style="text-align: left;"><code>[atac]</code></td>
-<td style="text-align: left;"><code>genomeDir</code>, <code>darkreaction</code>, <code>forcecells</code>, <code>frags_cutoff</code>, <code>tss_cutoff</code>, <code>jaccard_cutoff</code>, <code>merge_cutoff</code>, <code>need_bam</code>, <code>sample_read_pairs</code></td>
+<td style="text-align: left;"><code>genomeDir</code>, <code>darkreaction</code>, <code>forcecells</code>, <code>frags_cutoff</code>, <code>tss_cutoff</code>, <code>jaccard_cutoff</code>, <code>merge_cutoff</code>, <code>peak_fragments</code>, <code>peak_signal</code>, <code>peak_snr_filter</code>, <code>matrix_count_mode</code>, <code>no_bam</code>, <code>sample_read_pairs</code></td>
 <td style="text-align: left;"><a href="scATAC.html">ATAC</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[vdj-t]</code> / <code>[vdj-b]</code></td>
 <td style="text-align: left;"><code>ref</code>, <code>beadstrans</code>, <code>darkreaction</code>, <code>customize</code>, <code>keep_all_cells</code>, <code>r2_only</code>, <code>enrichment_primers</code>, <code>sample_read_pairs</code></td>
 <td style="text-align: left;"><a href="scVDJ.html">VDJ</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[crispr]</code></td>
+<td style="text-align: left;"><code>ref</code>, <code>darkreaction</code>, <code>read_order</code>, <code>min_crispr_umi</code>, <code>no_bam</code></td>
+<td style="text-align: left;"><a href="c6.html#crispr-settings">C6 &amp; CRISPR</a></td>
 </tr>
 </tbody>
 </table>
@@ -1748,7 +1725,7 @@ fastqs,feature_types
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

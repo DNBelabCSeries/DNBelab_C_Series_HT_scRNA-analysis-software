@@ -11,7 +11,7 @@ This document explains the parameter definitions, default behaviors, and standar
 
 ## Main Analysis Workflow (run) <a id="v32-options"></a> <a id="主分析流程-run"></a>
 
-### Usage <a id="usage"></a>
+### Usage {#usage}
 
 ```bash
 dnbc4tools rna run \
@@ -21,7 +21,8 @@ dnbc4tools rna run \
   --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools rna run --help</code>)</summary>
 
 ```shell
 $ dnbc4tools rna run --help
@@ -89,6 +90,8 @@ Analysis Settings:
                              are rejected.
 ```
 
+</details>
+
 ### Parameter Reference Tables
 
 #### Required & Basic Settings
@@ -114,7 +117,7 @@ Choose one input mode: directory-based (`--fastqs`) or explicit files (`--cDNAfa
 
 > **Tip: Sequencing Consistency & Batch Handling**
 > All FASTQ inputs in a single run must originate from the same library batch with identical sequencing modes and dark reaction settings; data from different libraries cannot be mixed.
-> If different sequencing batches of the same library batch exhibit differing dark reaction cycles or read lengths, use the FASTQ trimming tool [`fqsubC4`](tools.md#fastq-切割-fqsubc4) to trim reads to match the standard library structure (see [Library Structure](../library_structure.md#scrna)).
+> If different sequencing batches of the same library batch exhibit differing dark reaction cycles or read lengths, use the FASTQ trimming tool [`fqsubC4`](tools.en.md#fastq-切割-fqsubc4) to trim reads to match the standard library structure (see [Library Structure](../library_structure.en.md#scrna)).
 
 #### Cell Calling & QC Settings
 
@@ -209,9 +212,9 @@ Injects prior cell information during barcode merging and cell identification (e
 
 For non-standard, modified, or third-party library protocols, use `--customize` to define exact 1-based closed-interval intervals for barcodes, UMIs, and reads (cannot exceed sequencing read length).
 
-> **Library Structure Reference**: For complete library linker sequences, physical segment coordinates, and dark reaction schematics, see [Library Structure](../library_structure.md).
+> **Library Structure Reference**: For complete library linker sequences, physical segment coordinates, and dark reaction schematics, see [Library Structure](../library_structure.en.md).
 
-##### Syntax Rules & Requirements
+**Syntax Rules & Requirements**
 
 - **Syntax**: `"<type>,<read>:<start>-<end>"`, delimited by semicolons `;`.
   - `cb`: Cell Barcode (composed of 2 or 3 segments);
@@ -219,7 +222,7 @@ For non-standard, modified, or third-party library protocols, use `--customize` 
   - `R1` / `R2`: Usable read sequence interval.
 - **Rule**: Must be passed **twice sequentially** for scRNA: first for cDNA, second for oligo.
 
-##### Scenario Comparisons: How to Strip Fixed Linker Sequences
+**Scenario Comparisons: How to Strip Fixed Linker Sequences**
 
 ###### Example A: Non-Dark Reaction Mode (Full Sequencing, Stripping Fixed Linkers)
 In standard sequencing mode or sequencing without dark reactions, reads contain invariant linker sequences. If invariant bases are incorporated into barcodes, demultiplexing will fail. **Directly skipping linker intervals safely removes them**:
@@ -287,7 +290,8 @@ dnbc4tools rna mkref \
   --species human --genomeDir /reference/rna --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools rna mkref --help</code>)</summary>
 
 ```shell
 $ dnbc4tools rna mkref --help
@@ -325,6 +329,8 @@ Advanced Settings:
                       --genomeSAsparseD 2"`). Preflight rejects alignment-only, unknown and mkref-managed parameters.
   --noindex           Skip the STAR index-generation step.
 ```
+
+</details>
 
 ### Parameter Reference Tables
 
@@ -395,18 +401,20 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "chrM",
-  "genome": "/database/scRNA/Homo_sapiens/fasta/genome.fa",
-  "genomeDir": "/database/scRNA/Homo_sapiens/star",
-  "gtf": "/database/scRNA/Homo_sapiens/genes/genes.gtf",
+  "species": "Homo_sapiens",
   "input_fasta_files": [
     "genome.fa"
   ],
   "input_gtf_files": [
     "genes.gtf"
   ],
-  "mtgenes": "/database/scRNA/Homo_sapiens/star/mtgene.list",
-  "species": "Homo_sapiens",
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "genomeDir": "star",
+  "chrmt": "chrM",
+  "mtgenes": "star/mtgene.list",
   "version": "3.2"
 }
 ```
@@ -415,10 +423,7 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "human_chrM,mouse_chrM",
-  "genome": "/database/scRNA/human_and_mouse/fasta/genome.fa",
-  "genomeDir": "/database/scRNA/human_and_mouse/star",
-  "gtf": "/database/scRNA/human_and_mouse/genes/genes.gtf",
+  "species": "human_and_mouse",
   "input_fasta_files": [
     "human.fa",
     "mouse.fa"
@@ -427,8 +432,13 @@ genomeDir/
     "human.gtf",
     "mouse.gtf"
   ],
-  "mtgenes": "/database/scRNA/human_and_mouse/star/mtgene.list",
-  "species": "human_and_mouse",
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "genomeDir": "star",
+  "chrmt": "human_chrM,mouse_chrM",
+  "mtgenes": "star/mtgene.list",
   "version": "3.2"
 }
 ```
@@ -445,7 +455,8 @@ genomeDir/
 dnbc4tools rna multi --list samples.tsv --genomeDir /reference/rna --threads 20
 ```
 
-### Full Command-Line Help
+<details markdown="block">
+<summary>Show full CLI help (<code>dnbc4tools rna multi --help</code>)</summary>
 
 ```shell
 $ dnbc4tools rna multi --help
@@ -474,6 +485,8 @@ Analysis Settings:
   --end5             Enable 5'-end single-cell transcriptome analysis.
   --no_bam           Skip BAM file generation for every sample in the generated scripts.
 ```
+
+</details>
 
 ### Parameter Reference Tables
 

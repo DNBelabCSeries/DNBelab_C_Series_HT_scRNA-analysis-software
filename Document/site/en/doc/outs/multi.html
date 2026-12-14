@@ -1767,7 +1767,7 @@
 <p><strong>Output scope</strong>: Directory trees describe a typical completed run. Optional outputs depend on enabled modules and successful stages. Quality ranges below are interpretation guidance, not software pass/fail rules; use the configured thresholds and report status for this run.</p>
 </blockquote>
 <p>Single-Cell Multi-Omics Integrated Analysis Output Guide</p>
-<h2 id="overview">Overview <a id="overview"></a><a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>The multi-omics workflow coordinates RNA, ATAC, and V(D)J analysis from one configuration file and organizes their outputs by modality. The combined HTML report presents QC metrics and analysis results from the enabled modalities. ATAC is analyzed independently and summarized; RNA and V(D)J support cell association analysis. A combined report does not itself perform joint dimensionality reduction or clustering across modalities.</p>
 <h3 id="deliverables-at-a-glance">Deliverables at a Glance<a class="headerlink" href="#deliverables-at-a-glance" title="Permanent link">&para;</a></h3>
 <p>The table below summarizes the key deliverables of multi-omics analysis, file formats, primary use cases, and recommended downstream ecosystem integrations:</p>
@@ -1806,6 +1806,11 @@
 <td style="text-align: left;">Complete BCR repertoire outputs containing paired heavy/light chain contig annotations, consensus sequences (<code>consensus.fasta</code>), clonotype frequencies, and AIRR standard files.</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>CRISPR Perturbation Outputs (Optional)</strong><br>• <code>outs/crispr/</code></td>
+<td style="text-align: left;"><code>Directory</code></td>
+<td style="text-align: left;">Generated when <code>[crispr]</code> is enabled with C6 <code>[samples]</code> RNA; includes global and per-sample guide matrices (MEX / H5), protospacer calling, sSeq perturbation DE, and <code>crispr_report.html</code>.</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>Pipeline Run Manifest</strong><br>• <code>logs/run_manifest.json</code></td>
 <td style="text-align: left;"><code>JSON</code></td>
 <td style="text-align: left;">Audit log recording execution time and status (<code>success</code>, <code>success_existing</code> cache hit, or <code>failed</code>) per modality, facilitating automated operations and provenance tracking.</td>
@@ -1813,7 +1818,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="output-directory-structure">Output Directory Structure <a id="output-directory-structure"></a><a class="headerlink" href="#output-directory-structure" title="Permanent link">&para;</a></h2>
+<h2 id="output-directory-structure">Output Directory Structure<a class="headerlink" href="#output-directory-structure" title="Permanent link">&para;</a></h2>
 <p>Upon completion, results are archived under <code>&lt;outdir&gt;/&lt;sample&gt;/outs/</code>:</p>
 <div class="highlight"><pre><span></span><code>&lt;outdir&gt;/&lt;sample&gt;/
 ├── outs/
@@ -1846,7 +1851,7 @@
     └── run_manifest.json                      # Per-modality execution manifest and audit log
 </code></pre></div>
 <hr />
-<h2 id="detailed-file-description">Detailed File Description <a id="detailed-file-description"></a><a class="headerlink" href="#detailed-file-description" title="Permanent link">&para;</a></h2>
+<h2 id="detailed-file-description">Detailed File Description<a class="headerlink" href="#detailed-file-description" title="Permanent link">&para;</a></h2>
 <h3 id="1-integrated-multi-omics-report-outssample_multi_reporthtml">1. Combined Multi-Omics Report (<code>outs/&lt;sample&gt;_multi_report.html</code>)<a class="headerlink" href="#1-integrated-multi-omics-report-outssample_multi_reporthtml" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Content</strong>: Centralized visual presentation of core metric cards, barcode rank curves, cluster plots, cell annotations, and sequencing/mapping quality across RNA, ATAC, VDJ-T, and VDJ-B.</li>
@@ -1872,7 +1877,7 @@
 Outputs and directory structures for C6 multi-sample single-cell RNA analysis based on Sample Barcode pooling are documented separately; please refer to <a href="c6.html">C6 Multi-Sample Output Guide</a>.</p>
 </blockquote>
 <hr />
-<h2 id="web-report-interpretation">Web Report Interpretation <a id="web-report-interpretation"></a><a class="headerlink" href="#web-report-interpretation" title="Permanent link">&para;</a></h2>
+<h2 id="web-report-interpretation">Web Report Interpretation<a class="headerlink" href="#web-report-interpretation" title="Permanent link">&para;</a></h2>
 <p><strong>Overview</strong>: The integrated multi-omics HTML report features a two-tier navigation architecture, decoupling overall summary metrics from modality-specific cell QC and physical library statistics.</p>
 <div class="admonition info">
 <p class="admonition-title">Multi-Omics Quality Assessment Principles &amp; Review Guide</p>
@@ -2044,7 +2049,7 @@ Outputs and directory structures for C6 multi-sample single-cell RNA analysis ba
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

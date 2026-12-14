@@ -2,7 +2,7 @@
 
 Single-Cell Multi-omics Integrated Analysis Guide
 
-## Overview <a id="overview"></a>
+## Overview {#overview}
 
 The Multi-omics workflow unifies orchestration and generates combined reports; ATAC is analyzed independently and summarized, while RNA and VDJ support cell association analysis. A single configuration file coordinates all sub-pipelines and generates combined reports for cross-omics inspection.
 
@@ -23,7 +23,7 @@ The Multi-omics workflow unifies orchestration and generates combined reports; A
 | **Combined Report** | Generates combined HTML report supporting cross-omics browsing and comparison |
 | **Flexible Configuration** | Supports arbitrary module combinations (single / dual / all modules) |
 
-## Input Configuration <a id="input-configuration"></a>
+## Input Configuration {#input-configuration}
 
 ### Configuration File Structure
 
@@ -32,12 +32,13 @@ The Multi-omics workflow unifies orchestration and generates combined reports; A
 | Section | Purpose | Key Parameters |
 | :--- | :--- | :--- |
 | `[rna]` | RNA analysis module configuration | `genomeDir`, `expectcells`, `no_bam`... |
-| `[atac]` | ATAC analysis module configuration | `genomeDir`, `frags_cutoff`, `need_bam`... |
+| `[atac]` | ATAC analysis module configuration | `genomeDir`, `frags_cutoff`, `no_bam`, `peak_signal`... |
 | `[vdj-t]` | T-cell VDJ analysis configuration | `ref`, `beadstrans`... |
 | `[vdj-b]` | B-cell VDJ analysis configuration | `ref`, `beadstrans`... |
+| `[crispr]` | C6 CRISPR guide capture configuration (requires C6 `[samples]` RNA) | `ref`, `min_crispr_umi`, `no_bam`... |
 | `[libraries]` | Input data mapping (required) | `fastqs`, `feature_types` |
 
-> **Detailed Configuration**: Please refer to the [Multi Parameter Documentation](../parameter/multi.md) for complete CSV configuration specifications and parameter mappings.
+> **Detailed Configuration**: Please refer to the [Multi Parameter Documentation](../parameter/multi.en.md) for complete CSV configuration specifications and parameter mappings.
 
 > **`[libraries]` Input Directory Guidelines**:
 >
@@ -122,7 +123,7 @@ $dnbc4tools multi run \
 
 </div>
 
-## Main Pipeline <a id="main-pipeline"></a>
+## Main Pipeline {#main-pipeline}
 
 ### Execution Flow
 
@@ -400,9 +401,9 @@ Analysis finished successfully!
 
 > **Note: C6 Multiplexed RNA Pipeline**
 >
-> The C6 multiplexed single-cell RNA analysis pipeline has been moved to its own dedicated chapter. Please refer to the [C6 Pipeline Guide](c6.md).
+> The C6 multiplexed single-cell RNA analysis pipeline has been moved to its own dedicated chapter. Please refer to the [C6 Pipeline Guide](c6.en.md).
 
-## Results <a id="results"></a>
+## Results {#results}
 
 ### Output Directory Structure
 
@@ -430,9 +431,9 @@ After completion, results are organized under `<outdir>/<name>/`:
 | File/Directory | Description |
 | :--- | :--- |
 | `outs/<sample>_multi_report.html` | Multi-omics combined report displaying core QC and analysis charts from all modules |
-| `outs/rna/` | RNA module standard outputs (matrix, statistics, module report, etc.) |
-| `outs/atac/` | ATAC module standard outputs (fragment files, peaks, module report, etc.) |
+| `outs/rna/` | RNA module standard outputs (MEX / H5 / H5AD matrices, statistics, module report, etc.) |
+| `outs/atac/` | ATAC module standard outputs (fragment files, peak MEX / H5 matrices, module report, etc.) |
 | `outs/vdj-t/` / `outs/vdj-b/` | VDJ module standard outputs (clonotypes, annotations, module report, etc.) |
 | `logs/run_manifest.json` | Module runtime status summary including return codes, runtime, and reuse status |
 
-> **Detailed Output Description**: Please refer to the [Multi Output Documentation](../outs/multi.md) for detailed interpretation of the combined report.
+> **Detailed Output Description**: Please refer to the [Multi Output Documentation](../outs/multi.en.md) for detailed interpretation of the combined report.

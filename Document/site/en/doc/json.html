@@ -1561,13 +1561,19 @@
 
 
 <h1 id="json-configuration-guide">JSON Configuration Guide<a class="headerlink" href="#json-configuration-guide" title="Permanent link">&para;</a></h1>
-<p>This document explains the JSON configuration used to define the library structure for <code>dnbc4tools</code>.</p>
+<blockquote>
+<p><strong>Note</strong>: This document describes the legacy JSON library structure configuration format (for <code>scRNAv2HT</code> compatibility). In v3.2, command-line customization should prefer <code>--customize</code>; see <a href="library_structure.html">Library Structure</a> for current schematics and coordinates.</p>
+</blockquote>
 <h2 id="library-structures">Library Structures<a class="headerlink" href="#library-structures" title="Permanent link">&para;</a></h2>
 <p>The configuration accommodates the specific structures of the <code>scRNAv2HT</code> reagent libraries.</p>
 <h4 id="cdna-library-structure">cDNA Library Structure<a class="headerlink" href="#cdna-library-structure" title="Permanent link">&para;</a></h4>
-<p><img src="./images/cDNA_library.jpg" alt="cDNA Library Structure"></p>
+<div style="text-align: center; margin: 16px 0;">
+<p><img src="./images/cDNA_library.jpg" alt="cDNA Library Structure" style="max-width: 100%; border-radius: 8px;"></p>
+</div>
 <h4 id="oligo-library-structure">Oligo Library Structure<a class="headerlink" href="#oligo-library-structure" title="Permanent link">&para;</a></h4>
-<p><img src="./images/oligo_library.jpg" alt="Oligo Library Structure"></p>
+<div style="text-align: center; margin: 16px 0;">
+<p><img src="./images/oligo_library.jpg" alt="Oligo Library Structure" style="max-width: 100%; border-radius: 8px;"></p>
+</div>
 <h2 id="json-configuration-explained">JSON Configuration Explained<a class="headerlink" href="#json-configuration-explained" title="Permanent link">&para;</a></h2>
 <p>The JSON configuration file defines how to parse barcodes, UMIs, and effective read sequences from FASTQ files. The key concepts are:</p>
 <ul>
@@ -1690,7 +1696,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

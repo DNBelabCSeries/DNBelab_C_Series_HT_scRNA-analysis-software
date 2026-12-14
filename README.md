@@ -29,11 +29,11 @@ A high-performance single-cell analysis toolkit for DNBelab C Series™ data. CL
 
 ## What's New in v3.2 Beta
 
-- **C6 multiplexed RNA**: Demultiplex sample barcodes and generate per-sample matrices, analyses and reports.
+- **C6 multiplexed RNA & CRISPR**: Demultiplex sample barcodes (default `read_order=R2R1`) and generate per-sample matrices, analyses and reports, with optional C6 CRISPR guide capture and perturbation DE.
 - **RNA and mixed-species analysis**: Update oligo filtering, UMI conflict handling, cell calling safeguards and species classification.
-- **ATAC analysis**: Use cutsite-based peak calling and matrix counts by default; FRIP and TSS metrics remain fragment-based.
+- **ATAC analysis**: Use cutsite-based peak calling (MACS3) and matrix counts by default, unify BAM toggle to `--no_bam` (BAM enabled by default); FRIP and TSS metrics remain fragment-based.
 - **V(D)J analysis**: Update chain pairing, contig assembly and multithreaded sampling.
-- **Outputs and operation**: Standardize RNA and ATAC matrices and H5 files, and add startup checks, process locks and structured diagnostics.
+- **Outputs, tools & operation**: Standardize RNA and ATAC matrices and H5 files, add startup checks, process locks and structured diagnostics, and update companion tools (`bam2fastq`, `fqsubC4` v2.0, `library-pair-check`).
 
 See the [Upgrade Guide](https://lishuangshuang0616.github.io/DNBelab_C_Series_HT_scRNA-analysis-software/Document/site/en/doc/migration.html) and [Release Notes](https://lishuangshuang0616.github.io/DNBelab_C_Series_HT_scRNA-analysis-software/Document/site/en/doc/release.html).
 

@@ -1,6 +1,6 @@
 # Library Structure
 
-DNBelab C4 series single-cell technology encompasses three major omics platforms: **scRNA-seq (transcriptome)**, **scATAC-seq (chromatin accessibility)**, and **scVDJ (immune repertoire)**. Each library features specialized physical architectures, adapter compositions, cell barcodes (CB), and unique molecular identifiers (UMI).
+DNBelab C series single-cell platforms encompass **scRNA-seq (transcriptome)**, **scATAC-seq (chromatin accessibility)**, **scVDJ (immune repertoire)**, and **C6 Multiplexed RNA / CRISPR perturbation capture**. Each library features specialized physical architectures, adapter compositions, cell barcodes (CB), and unique molecular identifiers (UMI).
 
 This document provides a comprehensive reference for physical library architectures, base coordinate intervals, invariant linker sequences, and `--customize` parameter configurations across all modalities.
 
@@ -58,7 +58,7 @@ The Oligo library resolves bead barcodes co-encapsulated in droplets, distinguis
   - **Tag 1 (10 bp)**: 11–20 bp, extracted as `R1,R2:11-20`
   - **Tag 2 (10 bp)**: 21–30 bp, extracted as `R1,R2:21-30`
 
-> For detailed scRNA command arguments, see [scRNA Parameters: Custom Read Structure](parameter/scRNA.md#customize).
+> For detailed scRNA command arguments, see [scRNA Parameters: Custom Read Structure](parameter/scRNA.en.md#customize).
 
 ---
 
@@ -94,7 +94,7 @@ DNBelab C4 single-cell ATAC sequencing profiles accessible chromatin landscapes.
   - Sequencer hardware skips the 19 bp fixed adapter:
   - **Chromatin DNA insert 2 (50 bp)**: 1–50 bp, pure genomic DNA sequence (extracted as `R2,R2:1-50`)
 
-> For scATAC parameter configurations and dark reaction options, see [scATAC Parameters: Dark Reaction & Customization](parameter/scATAC.md#darkreaction).
+> For scATAC parameter configurations and dark reaction options, see [scATAC Parameters: Dark Reaction & Customization](parameter/scATAC.en.md#darkreaction).
 
 ---
 
@@ -130,11 +130,27 @@ DNBelab C4 single-cell V(D)J sequencing utilizes 5' transcript barcoding combine
   - Read 2 always reads target transcript sequence starting from base 1 (derived from C-region specific primer extension, covering CDR3 and rearranged V/D/J elements), extracted as `R2,R2:1-150`.
   - *Note: scVDJ sequencing supports R1 dark reaction or non-dark mode only. Read 2 dark reaction is neither supported nor required.*
 
-> For scVDJ parameter options and custom structure syntax, see [scVDJ Parameters: Dark Reaction & Custom Read Structure](parameter/scVDJ.md#darkreaction).
+> For scVDJ parameter options and custom structure syntax, see [scVDJ Parameters: Dark Reaction & Custom Read Structure](parameter/scVDJ.en.md#darkreaction).
 
 ---
 
-## 4. Cross-Modality Library Feature & Configuration Matrix
+## 4. C6 Multiplexed RNA & CRISPR Library Structure <a id="c6-crispr"></a>
+
+C6 multiplexed libraries (`scRNAC6`) and C6 CRISPR guide capture share the same three-segment cell barcode, UMI, and sample probe layout. Physical paired-end sequencing **defaults to `read_order = R2R1`** (physical R2 carries barcode/UMI/probe, while physical R1 carries cDNA or CRISPR guide reads; set `read_order,R1R2` if physical reads are not swapped).
+
+Coordinates below refer to **logical R1** (the barcode-bearing end after `read_order` mapping, 1-based inclusive):
+
+| Dark Reaction | Cell Barcode (3 segments, 30 bp) | UMI (10 bp) | Sample Probe (10 bp) |
+| :--- | :--- | :--- | :--- |
+| **Non-dark (`unset`)** | `1–10`, `14–23`, `27–36` | `43–52` | `85–94` |
+| **Dark (`R1`)** | `1–10`, `11–20`, `21–30` | `31–40` | `41–50` |
+
+* **C6 Oligo Library**: Logical R1 carries 3-segment CB (`1–10`, `14–23`, `27–36`) and UMI (`43–52`); logical R2 carries UMI and bead tags (`1–10`, `17–26`, `30–39`, `43–52`).
+* **C6 CRISPR Library**: Logical R2 carries the guide protospacer and scaffold (default pattern `(BC)GTTTTAGAGCTAGAAATAGC`), customizable per guide via the `pattern` column in `guides.csv`.
+
+---
+
+## 5. Cross-Modality Library Feature & Configuration Matrix
 
 | Modality | Library Type | Cell Barcode (CB) | UMI Length | Key Invariant Adapters | Supported Dark Reactions | Typical `--customize` Syntax (Non-dark) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

@@ -21,7 +21,8 @@ dnbc4tools rna run \
   --threads 20
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools rna run --help</code>）</summary>
 
 ```shell
 $ dnbc4tools rna run --help
@@ -88,6 +89,8 @@ Analysis Settings:
                              `"--outFilterMismatchNmax 10 --outFilterMultimapNmax 1"`). Unknown or ineffective options
                              are rejected.
 ```
+
+</details>
 
 ### 参数速查表
 
@@ -211,7 +214,7 @@ fastq_directory/
 
 > **文库结构参考**：完整的文库接头序列、区段物理坐标与暗反应图解请参阅 [文库结构识别](../library_structure.md)。
 
-##### 语法规则与传参要求
+**语法规则与传参要求**
 
 - **语法结构**：`"<type>,<read>:<start>-<end>"`，多个片段用分号 `;` 连接。
   - `cb`：细胞条形码 (Cell Barcode)
@@ -219,7 +222,7 @@ fastq_directory/
   - `R1` / `R2`：有效读段序列（用于配对校验或转录本比对）
 - **配置规则**：RNA 流程包含 cDNA 与 Oligo 两个文库，因此需要**按顺序连续传入两次 `--customize`**（第一次针对 cDNA，第二次针对 oligo）。
 
-##### 场景配置对比：如何正确去除固定序列
+**场景配置对比：如何正确去除固定序列**
 
 ###### 示例 A：无暗反应模式（从头完整测序，去除固定序列）
 在标准测序模式或未开启暗反应的测序中，测序结果包含固定接头（Linker）。若将固定接头作为 Barcode 会造成识别失败。**配置时通过指定区间直接跳过固定序列，即可实现安全去除**：
@@ -287,7 +290,8 @@ dnbc4tools rna mkref \
   --species human --genomeDir /reference/rna --threads 20
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools rna mkref --help</code>）</summary>
 
 ```shell
 $ dnbc4tools rna mkref --help
@@ -325,6 +329,8 @@ Advanced Settings:
                       --genomeSAsparseD 2"`). Preflight rejects alignment-only, unknown and mkref-managed parameters.
   --noindex           Skip the STAR index-generation step.
 ```
+
+</details>
 
 ### 参数速查表
 
@@ -396,18 +402,20 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "chrM",
-  "genome": "/database/scRNA/Homo_sapiens/fasta/genome.fa",
-  "genomeDir": "/database/scRNA/Homo_sapiens/star",
-  "gtf": "/database/scRNA/Homo_sapiens/genes/genes.gtf",
+  "species": "Homo_sapiens",
   "input_fasta_files": [
     "genome.fa"
   ],
   "input_gtf_files": [
     "genes.gtf"
   ],
-  "mtgenes": "/database/scRNA/Homo_sapiens/star/mtgene.list",
-  "species": "Homo_sapiens",
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "genomeDir": "star",
+  "chrmt": "chrM",
+  "mtgenes": "star/mtgene.list",
   "version": "3.2"
 }
 ```
@@ -416,10 +424,7 @@ genomeDir/
 
 ```json
 {
-  "chrmt": "human_chrM,mouse_chrM",
-  "genome": "/database/scRNA/human_and_mouse/fasta/genome.fa",
-  "genomeDir": "/database/scRNA/human_and_mouse/star",
-  "gtf": "/database/scRNA/human_and_mouse/genes/genes.gtf",
+  "species": "human_and_mouse",
   "input_fasta_files": [
     "human.fa",
     "mouse.fa"
@@ -428,8 +433,13 @@ genomeDir/
     "human.gtf",
     "mouse.gtf"
   ],
-  "mtgenes": "/database/scRNA/human_and_mouse/star/mtgene.list",
-  "species": "human_and_mouse",
+  "genome": "fasta/genome.fa",
+  "genome_sha256": "<sha256>",
+  "gtf": "genes/genes.gtf",
+  "gtf_sha256": "<sha256>",
+  "genomeDir": "star",
+  "chrmt": "human_chrM,mouse_chrM",
+  "mtgenes": "star/mtgene.list",
   "version": "3.2"
 }
 ```
@@ -446,7 +456,8 @@ genomeDir/
 dnbc4tools rna multi --list samples.tsv --genomeDir /reference/rna --threads 20
 ```
 
-### 完整命令行帮助
+<details markdown="block">
+<summary>展开查看完整命令行帮助（<code>dnbc4tools rna multi --help</code>）</summary>
 
 ```shell
 $ dnbc4tools rna multi --help
@@ -475,6 +486,8 @@ Analysis Settings:
   --end5             Enable 5'-end single-cell transcriptome analysis.
   --no_bam           Skip BAM file generation for every sample in the generated scripts.
 ```
+
+</details>
 
 ### 参数速查表
 

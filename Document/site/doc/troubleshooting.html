@@ -1228,6 +1228,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="错误代码分类与排查指南">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detail-error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        明细错误码速查（Detail Error Codes）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1647,6 +1664,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="错误代码分类与排查指南">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detail-error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        明细错误码速查（Detail Error Codes）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1723,13 +1757,14 @@
 <h3 id="1">1. 基础环境核验<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <p>在执行大规模分析前，请确保：
 * 软件版本确认：执行 <code>dnbc4tools --version</code>，确认为当前最新版本（如 <code>3.2</code>）；
-* 依赖工具完备：确保原生环境依赖（如 STAR、SAMtools、MACS2 等）在系统 <code>$PATH</code> 中可用；
+* 依赖工具完备：确保原生环境依赖（如 STAR、SAMtools、MACS3 等）在系统 <code>$PATH</code> 中可用；
 * 输入数据完整性：FASTQ 文件成对匹配、未发生意外损坏或截断（建议校验 MD5 值）；
 * 参考基因组正确性：确认使用的物种参考基因组（FASTA、GTF、STAR 索引）与实验物种及建库化学版本匹配。</p>
 <h3 id="2">2. 预检快照与运行锁<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <p>流程启动初期会在内存与磁盘执行严格的预检（Preflight）：
 * <strong>环境预检快照 (<code>logs/preflight.json</code>)</strong>：记录流程解析出的执行线程数（<code>Threads</code>）、运行步骤（<code>Steps</code>）、参考基因组路径（<code>Reference</code>）、建库试剂体系（<code>Chemistry</code>）以及系统内存预算（<code>resource_budget</code>，包含当前可用物理内存与配置的内存上限）；
-* <strong>独占运行锁 (<code>logs/run.lock</code>)</strong>：流程运行期间会在输出日志目录下创建 <code>run.lock</code> 文件锁，防止针对同一输出目录的并发重复调用。若作业被非正常外部信号中断（如 <code>kill -9</code>），需在确认原作业彻底结束后再进行清理或重试。</p>
+* <strong>独占运行锁 (<code>logs/run.lock</code>)</strong>：流程运行期间会在输出日志目录下创建单文件原子独占锁 <code>run.lock</code>，防止针对同一输出目录的并发重复调用。若作业被非正常外部信号中断（如 <code>kill -9</code>），可在确认原作业彻底结束后通过 <code>--force-unlock</code> 显式恢复或清理重试；
+* <strong>运行期临时目录与 HDF5 文件锁自适应</strong>：所有运行期临时文件均隔离在 <code>&lt;outdir&gt;/&lt;name&gt;/logs/</code> 内，不会写入系统 <code>/tmp</code>。对于 <code>rna</code>、<code>atac</code> 与 <code>crispr</code> 流程，软件会在启动时自动探测共享/网络文件系统（如 NFS、Lustre、GPFS）上的 HDF5 文件锁可用性并在必要时自动降级，无需手工设置 <code>HDF5_USE_FILE_LOCKING=FALSE</code>。</p>
 <div class="admonition tip">
 <p class="admonition-title">脚本批量生成与执行说明</p>
 <ul>
@@ -1769,7 +1804,7 @@
 </code></pre></div></li>
 <li><strong>记录内容</strong>：</li>
 <li>每个生信分析阶段（如 <code>data/QC</code>、<code>alignment</code>、<code>count</code>、<code>similarity</code>、<code>analysis</code>、<code>report</code> 等）的启动、传参、实时进展与完成状态；</li>
-<li>底层核心算法及外部工具（如 STAR 比对、SAMtools 排序、MACS2 寻峰）调用的确切命令行、工作路径及执行输出流；</li>
+<li>底层核心算法及外部工具（如 STAR 比对、SAMtools 排序、MACS3 寻峰）调用的确切命令行、工作路径及执行输出流；</li>
 <li>各阶段处理的细胞数、特征数、数据矩阵维度等生信统计值；</li>
 <li><strong>资源消耗与耗时分析</strong>：每个阶段完成时均会记录运行耗时（秒）。若开启了环境变量 <code>export DNBC4TOOLS_PROFILE_RESOURCES=1</code>，主日志中还会输出详细的 CPU 耗时与内存峰值统计（如 <code>process CPU user=142.50s, system=18.20s; process lifetime peak RSS=12.45 GiB</code>）。</li>
 </ul>
@@ -1851,7 +1886,7 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>TOOL</code></strong></td>
-<td style="text-align: left;"><strong>底层外部工具执行失败</strong><br>• STAR 比对内存溢出（OOM Killed）<br>• MACS2 或 SAMtools 执行抛错或被系统终止<br>• 底层 C/C++ 二进制依赖与当前操作系统动态链接库不匹配</td>
+<td style="text-align: left;"><strong>底层外部工具执行失败</strong><br>• STAR 比对内存溢出（OOM Killed）<br>• MACS3 或 SAMtools 执行抛错或被系统终止<br>• 底层 C/C++ 二进制依赖与当前操作系统动态链接库不匹配</td>
 <td style="text-align: left;">• 打开 <code>logs/errors.jsonl</code> 查看失败命令与 <code>context.stderr_tail</code>；<br>• 若提示内存不足，增加可用内存分配或调低线程数；<br>• 检查系统动态库依赖（如 <code>libz</code>、<code>glibc</code>）。</td>
 </tr>
 <tr>
@@ -1868,6 +1903,54 @@
 <td style="text-align: left;"><strong><code>INTERNAL</code></strong></td>
 <td style="text-align: left;"><strong>未知 Python 运行时异常</strong><br>• 未被预期捕获的边界情况或代码逻辑异常</td>
 <td style="text-align: left;">• 记录控制台显示的 12 位 <code>Error ID</code>；<br>• 打开 <code>logs/errors.jsonl</code> 提取完整的 <code>traceback</code> 与环境信息进行深入排查。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="detail-error-codes">明细错误码速查（Detail Error Codes）<a class="headerlink" href="#detail-error-codes" title="Permanent link">&para;</a></h3>
+<p><code>rna mkref</code> 与 <code>atac mkref</code> 会在参考清单中记录 <code>genome_sha256</code> / <code>gtf_sha256</code> 校验摘要并在比对前自动核验。当底层报错命中已知场景时，终端与 <code>logs/errors.jsonl</code> 会附带明细错误码及修复建议：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">明细码</th>
+<th style="text-align: left;">触发场景</th>
+<th style="text-align: left;">建议排查与修复操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>REF-001</code></strong></td>
+<td style="text-align: left;">GTF 行或属性校验失败</td>
+<td style="text-align: left;">修复报错行与属性格式（或改用 Ensembl/GENCODE GTF）后重新执行 <code>mkref</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>REF-002</code></strong></td>
+<td style="text-align: left;">STAR 索引目录不完整</td>
+<td style="text-align: left;">重新运行 <code>dnbc4tools rna mkref</code> 构建完整 RNA 参考目录</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>REF-003</code></strong></td>
+<td style="text-align: left;">参考目录 FASTA / GTF 校验失败（SHA-256 摘要不匹配或文件损坏）</td>
+<td style="text-align: left;">恢复原始未修改的 FASTA/GTF 文件，或使用 <code>mkref</code> 重建参考目录</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>INPUT-001</code></strong></td>
+<td style="text-align: left;">FASTQ 路径缺失、R1/R2 配对命名异常或无读取权限</td>
+<td style="text-align: left;">检查 FASTQ 路径、配对命名规则及文件读写权限</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>INPUT-002</code></strong></td>
+<td style="text-align: left;"><code>consistent_cells</code> 条形码长度或格式与当前样本矩阵不匹配</td>
+<td style="text-align: left;">核对传入的细胞条形码文件来源与格式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>CFG-001</code></strong></td>
+<td style="text-align: left;">CLI 参数或 <code>multi.csv</code> 配置冲突（如同时设置互斥的 <code>no_bam</code> 与旧 <code>need_bam</code>）</td>
+<td style="text-align: left;">移除冲突参数或配置文件字段后重试</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>SYS-001</code></strong></td>
+<td style="text-align: left;">计算节点打开文件数超限（<code>Too many open files</code>）</td>
+<td style="text-align: left;">在计算节点提高句柄上限（如 <code>ulimit -n 65536</code> 或更高）后重试</td>
 </tr>
 </tbody>
 </table>
@@ -1940,7 +2023,7 @@ dnbc4tools<span class="w"> </span>validate-artifacts<span class="w"> </span>--sa
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

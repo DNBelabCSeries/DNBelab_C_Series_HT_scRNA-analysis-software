@@ -32,6 +32,19 @@
     if (match) url.hash = fragments.aliases[match] || match;
     return url;
   };
+  if (config.current === '3.2' && window.location.protocol === 'file:') {
+    // Material writes browser history before switching a tab. Local files
+    // can reject that write, so activate the associated radio directly.
+    document.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const label = event.target.closest('.tabbed-set > .tabbed-labels > label');
+      if (!label?.control?.matches('input[type="radio"]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      label.control.focus({preventScroll: true});
+      label.control.click();
+    }, {capture: true});
+  }
   const ready = () => {
     const header = document.querySelector('.md-header__inner');
     if (!header || header.querySelector('.doc-version')) return;
@@ -112,6 +125,19 @@
 
     // Enhance parameter badges and semantic callouts in 3.2
     if (config.current === '3.2') {
+      document.querySelectorAll('article img[src*="/html_"]').forEach(image => {
+        if (image.closest('a')) return;
+        const link = document.createElement('a');
+        link.className = 'report-preview';
+        link.href = image.src;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = english ? 'Open full-size image in a new tab' : '在新标签页查看原图';
+        link.setAttribute('aria-label', [image.alt, link.title].join(' '));
+        image.replaceWith(link);
+        link.append(image);
+      });
+
       document.querySelectorAll('.md-typeset h4').forEach(h4 => {
         h4.childNodes.forEach(node => {
           if (node.nodeType === Node.TEXT_NODE && node.nodeValue) {

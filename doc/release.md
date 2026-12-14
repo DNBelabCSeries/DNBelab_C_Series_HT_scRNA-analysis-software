@@ -6,18 +6,18 @@
 
 ## 开发版本 <a id="latest-release"></a>
 
-**dnbc4tools 3.2 — 开发版文档（未发布）**，文档更新于 2026 年 10 月 23 日。
+**dnbc4tools 3.2 — 开发版文档（未发布）**，文档更新于 2026 年 12 月 13 日。
 
 正式发布日期、安装包和校验值待确认。本次更新前记录的最新发布版本为 3.1（2026 年 5 月 15 日）。
 
 ### 3.2 主要更新内容 <a id="32-source"></a>
 
-- **C6 多样本 RNA 分析**：支持在单个物理文库中混合测序并通过 Sample Barcode 自动拆分样本，独立交付各样本的表达矩阵（MEX / H5 / H5AD）、比对 BAM（`[rna] no_bam` 默认为 `false` 时生成）及交互式 HTML 报告。
+- **C6 多样本 RNA 与 CRISPR 扰动分析**：支持在单个物理文库中混合测序并通过 Sample Barcode 自动拆分样本（默认 `read_order,R2R1`），独立交付各样本的表达矩阵（MEX / H5 / H5AD）、比对 BAM（`[rna] no_bam` 默认为 `false` 时生成）及交互式 HTML 报告；新增可选 C6 CRISPR 扰动捕获工作流（GMM Protospacer calling、sSeq 扰动差异分析与独立报告；`[crispr] no_bam` 默认 `false`，输出 `unassigned_alignments.bam` 与逐样本 `samples/<sample>/crispr.bam`，支持复用 RNA ANCHOR 补跑）；分离 CRISPR 内部发布元数据至处理目录 `PUBLICATION_METADATA/`，完善 `metrics_summary.csv` 格式化输出并新增未分配向导 UMI、单导向纯度及队列饱和度/样本覆盖率指标。
 - **双物种区分算法升级**：引入双向背景预测带模型与两阶段稳健 Huber 回归，替代固定硬阈值规则，用于评估细胞物种归属。
 - **scRNA 算法与过滤优化**：更新 Oligo Read 2 过滤规则；完善跨基因同 UMI 冲突裁决；增加 Cell Calling 自动预测上下限保护。
-- **scATAC 核心升级**：Peak 召回与表达矩阵计数口径切换为 cutsite（经 9 bp 偏移修正的实际 Tn5 切割位点）；FRIP 与 TSS 保持基于唯一 fragment 统计。
+- **scATAC 核心升级**：Peak 召回（迁移至 MACS3 并新增可选 `--peak_snr_filter`）与表达矩阵计数口径切换为 cutsite（经 9 bp 偏移修正的实际 Tn5 切割位点），FRIP、TSS 汇总及小提琴/Targeting 散点图统一基于细胞核唯一片段统计（剔除线粒体和叶绿体片段），并优化 ATAC 内存占用；统一 BAM 开关为 `--no_bam`（默认输出 BAM）；新增 Chromap 可信比对率指标与 `peak_region_cutsites`。
 - **scVDJ 算法升级**：更新链配对、全长重叠群（Full-length Contigs）拼接和多线程抽样的确定性处理。
-- **输出规范与工程底座**：统一 RNA/ATAC 表达矩阵目录命名并同级提供 `.h5` 文件；批处理脚本解耦至当前目录生成；引入启动预检、运行锁、结构化错误跟踪及日志诊断压缩包。
+- **输出规范、工具生态与工程底座**：统一 RNA/ATAC 表达矩阵目录命名并同级提供 `.h5` 文件；批处理脚本解耦至当前目录生成；引入启动预检、CLI 输入路径校验与重复 FASTQ 传参冲突检测、参考完整性校验（`genome_sha256` / `gtf_sha256`）、`tools mkgtf --action check` 仅校验模式与 `--fasta` contig/坐标一致性检查、单文件原子运行锁、运行目录临时文件隔离、HDF5 文件锁探测（`logs/`）与共享文件系统自动降级、宽表 BAM 流式建索引、明细错误码（`REF-001`–`SYS-001`）与日志诊断压缩包；升级 `bam2fastq`（支持 ATAC、CRISPR 与 C6 RNA/Oligo）、`fqsubC4` v2.0（预设模式、双端与 `fqvalidator`）并新增 `library-pair-check`（C4 cDNA/Oligo 配对指纹检查）。
 
 更详尽的算法原理、参数与输出适配说明请参阅[升级指南](migration.md)。顶部版本菜单可打开冻结的 3.1 完整文档。
 

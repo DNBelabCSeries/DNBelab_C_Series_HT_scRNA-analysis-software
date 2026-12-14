@@ -813,17 +813,6 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        完整命令行帮助
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         参数速查表
       
     </span>
@@ -832,7 +821,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         关键参数深度解析
@@ -1533,17 +1522,6 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        完整命令行帮助
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         参数速查表
       
     </span>
@@ -1552,7 +1530,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         关键参数深度解析
@@ -1599,7 +1577,8 @@
 <span class="w">  </span>--beadstrans<span class="w"> </span>/results/rna/outs/singlecell.csv<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--threads<span class="w"> </span><span class="m">20</span>
 </code></pre></div>
-<h3 id="_3">完整命令行帮助<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<details>
+<summary>展开查看完整命令行帮助（<code>dnbc4tools vdj run --help</code>）</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>vdj<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1645,8 +1624,9 @@ Analysis<span class="w"> </span>Settings:
 <span class="w">  </span>--sample_read_pairs<span class="w"> </span>&lt;INT&gt;<span class="w">    </span>Subsample<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span><span class="nb">read</span><span class="w"> </span>pairs<span class="w"> </span>from<span class="w"> </span>input<span class="w"> </span>FASTQ<span class="w"> </span>file<span class="o">(</span>s<span class="o">)</span><span class="w"> </span><span class="o">(</span>e.g.,
 <span class="w">                               </span><span class="sb">`</span><span class="m">1000000</span><span class="sb">`</span><span class="o">)</span>.
 </code></pre></div>
-<h3 id="_4">参数速查表<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<h4 id="_5">必需与基本设置<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+</details>
+<h3 id="_3">参数速查表<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h4 id="_4">必需与基本设置<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -1695,7 +1675,7 @@ Analysis<span class="w"> </span>Settings:
 </tr>
 </tbody>
 </table>
-<h4 id="_6">输入文件参数<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<h4 id="_5">输入文件参数<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
 <p>输入方式二选一：使用 <code>--fastqs</code> 指定统一目录，或显式分别指定 <code>--fastq1</code> 与 <code>--fastq2</code>。</p>
 <table>
 <thead>
@@ -1732,7 +1712,7 @@ Analysis<span class="w"> </span>Settings:
 同一分析中的所有测序文件必须来自同一文库批次，测序模式与暗反应设置须保持一致；不同文库的数据不能混合输入。
 如果同一文库批次的不同测序批次存在暗反应模式或者测序长度不一致的情况，则需要使用 FASTQ 裁剪工具 <a href="tools.html#fastq-切割-fqsubc4"><code>fqsubC4</code></a> 对 reads 进行裁剪，具体裁剪位置请参考<a href="../library_structure.html#scvdj">文库结构识别</a>。</p>
 </blockquote>
-<h4 id="_7">文库化学与测序结构参数<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<h4 id="_6">文库化学与测序结构参数<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -1763,7 +1743,7 @@ Analysis<span class="w"> </span>Settings:
 </tr>
 </tbody>
 </table>
-<h4 id="_8">分析设置与调优参数<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<h4 id="_7">分析设置与调优参数<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -1795,7 +1775,7 @@ Analysis<span class="w"> </span>Settings:
 </tbody>
 </table>
 <hr />
-<h3 id="_9">关键参数深度解析<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<h3 id="_8">关键参数深度解析<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <h4 id="1-fastq">1. FASTQ 输入方式与目录结构<a class="headerlink" href="#1-fastq" title="Permanent link">&para;</a></h4>
 <p>VDJ 流程的 <code>--fastqs</code> 指向一个<strong>平级目录</strong>，内部直接放置当前 VDJ 文库的配对测序文件：</p>
 <div class="highlight"><pre><span></span><code>VDJ_fastq_dir/
@@ -1884,7 +1864,7 @@ CCTGGACTCCTGGGCCCCAG
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

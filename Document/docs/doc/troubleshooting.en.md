@@ -9,14 +9,15 @@ This guide provides comprehensive information on execution workflows, log auditi
 ### 1. Basic Environment Verification
 Before launching large-scale production analyses, verify the following prerequisites:
 * **Software Version**: Confirm your installation by running `dnbc4tools --version` (ensuring it matches `3.2` or higher);
-* **Tool Dependencies**: Ensure that native system dependencies (such as STAR, SAMtools, MACS2, etc.) are available in the system `$PATH`;
+* **Tool Dependencies**: Ensure that native system dependencies (such as STAR, SAMtools, MACS3, etc.) are available in the system `$PATH`;
 * **Input Integrity**: Paired-end FASTQ files must be intact, uncorrupted, and properly paired (MD5 checksum validation is recommended);
 * **Reference Compatibility**: Ensure reference files (FASTA, GTF, and aligner indexes) match the experimental organism and library chemistry version.
 
 ### 2. Preflight Snapshot & Run Locking
 At startup, the pipeline executes strict preflight checks before any heavy computation:
 * **Preflight Snapshot (`logs/preflight.json`)**: Records resolved execution parameters including thread count (`Threads`), requested execution steps (`Steps`), reference genome directory (`Reference`), library chemistry protocol (`Chemistry`), and the memory budget (`resource_budget`, detailing available system RAM and configured ceilings);
-* **Exclusive Run Lock (`logs/run.lock`)**: An exclusive filesystem lock file is established under the log directory during execution to prevent concurrent write collisions on the same output directory. If a run is terminated abnormally by external signals (e.g. `kill -9`), confirm the previous process is dead before removing the lock or retrying.
+* **Exclusive Run Lock (`logs/run.lock`)**: A single-file atomic exclusive lock (`run.lock`) is established under the log directory during execution to prevent concurrent write collisions on the same output directory. If a run is terminated abnormally by external signals (e.g., `kill -9`), confirm the previous process has exited and use `--force-unlock` to recover safely;
+* **Run-Directory Temp Isolation & Automatic HDF5 Lock Fallback**: All runtime temporary directories are isolated inside `<outdir>/<name>/logs/` rather than leaking into system `/tmp`. For `rna`, `atac`, and `crispr` pipelines, `dnbc4tools` automatically detects HDF5 file-locking failures on shared/network filesystems (such as NFS, Lustre, or GPFS) at startup and falls back gracefully without requiring manual `HDF5_USE_FILE_LOCKING=FALSE`.
 
 !!! tip "Batch Script Generation vs. Execution"
     - Commands such as `dnbc4tools rna multi` and `atac multi` only generate `.sh` batch shell scripts in the working directory; **they do not create analysis logs by themselves**;
@@ -62,7 +63,7 @@ Once a pipeline run starts, all terminal logs, subprocess command invocations, p
   ```
 * **Recorded Information**:
   * Initialization, input parameters, progress milestones, and completion status for every bioinformatics stage (`data/QC`, `alignment`, `count`, `similarity`, `analysis`, `report`, etc.);
-  * Exact shell invocations, working directories, and standard output streams for underlying algorithms and external tools (STAR, SAMtools, MACS2);
+  * Exact shell invocations, working directories, and standard output streams for underlying algorithms and external tools (STAR, SAMtools, MACS3);
   * Processed biological metrics including cell counts, feature dimensions, and matrix shapes;
   * **Resource Profiling & Timing**: Stage elapsed durations (seconds) are always recorded. When `export DNBC4TOOLS_PROFILE_RESOURCES=1` is set, the main log also outputs detailed CPU and resident memory usage (e.g., `process CPU user=142.50s, system=18.20s; process lifetime peak RSS=12.45 GiB`).
 
@@ -123,10 +124,24 @@ When a run exits with an error, the terminal and logs report a standardized `Err
 | **`CLI-CONFIG`** | **Option or syntax misconfiguration**<br>• Misspelled options or missing required parameters<br>• Missing section headers in multi-omics configs (e.g. missing `[libraries]`, `[rna]`, `[samples]`) | • Inspect CLI syntax and option spellings;<br>• Check that configuration CSVs adhere to required section syntax. |
 | **`INPUT`** | **Input files missing, unreadable, or truncated**<br>• FASTQ path does not exist or lacks read permission<br>• Paired FASTQ line counts do not match or file truncated<br>• Barcode whitelist file missing | • Verify file paths and Linux read permissions;<br>• Test archive integrity using `gzip -t <file.fq.gz>`;<br>• Ensure paired R1 and R2 files contain identical numbers of reads. |
 | **`REFERENCE`** | **Reference genome or annotation issue**<br>• Genome directory invalid or missing required index files<br>• STAR index version mismatch with installed STAR binary<br>• GTF missing `gene_id` or `transcript_id` attributes | • Verify genome directory contains intact FASTA, GTF, and index files;<br>• Confirm species configuration (e.g. `Human` / `Mouse`) matches the experimental chemistry. |
-| **`TOOL`** | **External tool or binary failure**<br>• STAR out of memory (OOM killed)<br>• MACS2 or SAMtools error or terminated by signal<br>• Shared dynamic library incompatibilities (`glibc`, `libz`) | • Open `logs/errors.jsonl` to review the command and `context.stderr_tail`;<br>• Increase RAM allocation or reduce thread counts if out-of-memory occurs;<br>• Verify system shared libraries. |
+| **`TOOL`** | **External tool or binary failure**<br>• STAR out of memory (OOM killed)<br>• MACS3 or SAMtools error or terminated by signal<br>• Shared dynamic library incompatibilities (`glibc`, `libz`) | • Open `logs/errors.jsonl` to review the command and `context.stderr_tail`;<br>• Increase RAM allocation or reduce thread counts if out-of-memory occurs;<br>• Verify system shared libraries. |
 | **`OUTPUT`** | **Output filesystem or disk errors**<br>• Output directory does not exist and cannot be created<br>• Disk storage capacity exhausted (No space left on device)<br>• Disk quota or inode quota exceeded | • Check available space using `df -h`;<br>• Verify write permissions on `<outdir>`;<br>• Check cluster storage quota or inode limits. |
 | **`INTERRUPTED`** | **Process terminated externally**<br>• Cluster schedulers (SLURM/SGE/PBS) sending SIGKILL/SIGTERM due to timeout or memory limits<br>• Manual `Ctrl+C` or `kill` termination | • Inspect cluster job logs (e.g. `slurm-<jobid>.out`) for node eviction or timeout reasons;<br>• Confirm prior processes are terminated, then restart with resume options if desired. |
 | **`INTERNAL`** | **Unexpected Python runtime exception**<br>• Unhandled corner case or internal logic exception | • Note the 12-character `Error ID` from the console;<br>• Extract the complete `traceback` from `logs/errors.jsonl` for in-depth resolution. |
+
+### Detail Error Codes Quick Reference
+
+`rna mkref` and `atac mkref` record `genome_sha256` and `gtf_sha256` digests in the reference manifest and validate them automatically before alignment. When a failure matches a known condition, the console and `logs/errors.jsonl` display a fine-grained detail code and remediation hint:
+
+| Detail Code | Trigger Condition | Recommended Remediation |
+| :--- | :--- | :--- |
+| **`REF-001`** | GTF line or attribute validation failed | Fix the reported GTF line/attribute issue (or use Ensembl/GENCODE GTF) and rebuild with `mkref` |
+| **`REF-002`** | Incomplete STAR index directory | Rebuild the RNA reference directory with `dnbc4tools rna mkref` before running alignment |
+| **`REF-003`** | Reference FASTA/GTF validation failed (SHA-256 mismatch or corrupted file) | Restore the unmodified FASTA/GTF files or rebuild the reference directory with `mkref` |
+| **`INPUT-001`** | Missing FASTQ path, R1/R2 pairing mismatch, or permission error | Verify FASTQ paths, read-pair naming, and file permissions |
+| **`INPUT-002`** | `consistent_cells` barcode length or format mismatch | Check that `consistent_cells` barcode lengths and formats match the current sample/matrix |
+| **`CFG-001`** | Conflicting CLI flags or `multi.csv` options (e.g., conflicting `no_bam` and legacy `need_bam`) | Remove conflicting options from the CLI flags or configuration CSV and retry |
+| **`SYS-001`** | Open file descriptor limit exceeded (`Too many open files`) | Increase the open-file limit (`ulimit -n 65536` or higher) on the compute node and retry |
 
 ---
 

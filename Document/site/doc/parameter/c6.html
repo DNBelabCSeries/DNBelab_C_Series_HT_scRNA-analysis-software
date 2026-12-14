@@ -937,6 +937,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#crispr-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] 扰动文库配置（可选）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[crispr] 扰动文库配置（可选）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crispr-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] 参数说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guide-csv-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guide 参考表 (guides.csv) 格式规范
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1635,6 +1674,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#crispr-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] 扰动文库配置（可选）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[crispr] 扰动文库配置（可选）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crispr-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] 参数说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guide-csv-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guide 参考表 (guides.csv) 格式规范
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1700,9 +1778,8 @@
 <p>C6 配置文件包含三个核心分段：<code>[rna]</code>（全局 RNA 与实验级参数）、<code>[libraries]</code>（测序文库路径）以及 <code>[samples]</code>（样本与 Sample Barcode 对应表）。</p>
 <h3 id="minimal-configuration">最小可用配置示例 <a id="_3"></a><a class="headerlink" href="#minimal-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>[rna]
-genomeDir,/database/scRNA/Human
-chemistry,scRNAC6
-darkreaction,auto
+genomeDir,/database/scRNA/Homo_sapiens
+no_bam,true
 
 [libraries]
 fastqs,feature_types
@@ -1710,11 +1787,11 @@ fastqs,feature_types
 
 [samples]
 sample_id,probe_barcode_ids
-S1,BC01
-S2,BC02;BC03
+Sample_1,BC01
+Sample_2,BC02;BC03
 </code></pre></div>
 <blockquote>
-<p><strong>可选 BAM 输出设置</strong>：本示例保留默认的 <code>[rna] no_bam,false</code>，生成逐样本 BAM、未分配 BAM 和 Oligo BAM 及其适用的索引。若需节省存储空间，可在 <code>[rna]</code> 中添加 <code>no_bam,true</code>；此时不生成 BAM 文件及其索引。</p>
+<p><strong>BAM 输出</strong>　本例在 <code>[rna]</code> 中设置 <code>no_bam,true</code>，跳过 RNA 和 Oligo 的 BAM 文件及索引。如需生成这些文件，可删除该行。</p>
 </blockquote>
 <hr />
 <h2 id="libraries-specification"><code>[libraries]</code> 文库路径配置 <a id="libraries-配置规范"></a> <a id="libraries"></a><a class="headerlink" href="#libraries-specification" title="Permanent link">&para;</a></h2>
@@ -1736,7 +1813,7 @@ S2,BC02;BC03
 <tr>
 <td style="text-align: left;"><code>feature_types</code></td>
 <td style="text-align: left;"><strong>是</strong></td>
-<td style="text-align: left;">测序数据模态类型，C6 RNA 固定填写 <code>rna</code>。</td>
+<td style="text-align: left;">测序数据模态类型，C6 RNA 填 <code>rna</code>；若联合分析 C6 CRISPR 扰动捕获文库，另增一行填 <code>crispr</code>。</td>
 </tr>
 </tbody>
 </table>
@@ -1812,6 +1889,11 @@ Sample_B,BC02;BC03,5000,,1000
 <td style="text-align: left;">C6 试剂类型，固定为 <code>scRNAC6</code>（省略或设为 <code>auto</code> 会自动归一化为该名称）</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>read_order</code></td>
+<td style="text-align: left;"><code>R2R1</code></td>
+<td style="text-align: left;">物理双端测序读段顺序：C6 默认 <code>R2R1</code>（物理 R2 含 Barcode/UMI/Probe，物理 R1 含 cDNA）；未交换时设为 <code>R1R2</code></td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>darkreaction</code></td>
 <td style="text-align: left;"><code>auto</code></td>
 <td style="text-align: left;">暗反应检测。<code>auto</code> 自动检测 cDNA 与 Oligo 的暗反应周期</td>
@@ -1829,10 +1911,95 @@ Sample_B,BC02;BC03,5000,,1000
 <tr>
 <td style="text-align: left;"><code>no_bam</code></td>
 <td style="text-align: left;"><code>false</code></td>
-<td style="text-align: left;">设为 <code>true</code> 时跳过所有 BAM 生成（包括逐样本 BAM、未分配 BAM 和 Oligo BAM），减少 BAM 写入所需的存储空间和运行时间</td>
+<td style="text-align: left;">设为 <code>true</code> 时跳过 RNA 模块的 BAM 输出（包括逐样本 BAM、未分配 BAM 和 Oligo BAM），减少 BAM 写入所需的存储空间和运行时间</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="crispr-settings"><code>[crispr]</code> 扰动文库配置（可选）<a class="headerlink" href="#crispr-settings" title="Permanent link">&para;</a></h2>
+<p>当在 <code>[libraries]</code> 中同时输入 <code>rna</code> 与 <code>crispr</code>（仅支持搭配包含 <code>[samples]</code> 的 C6 RNA 上游）时，需增加 <code>[crispr]</code> 分段：</p>
+<div class="highlight"><pre><span></span><code>[rna]
+genomeDir,/database/scRNA/Human
+read_order,R2R1
+
+[libraries]
+fastqs,feature_types
+/rawdata/c6_rna,rna
+/rawdata/c6_crispr,crispr
+
+[samples]
+sample_id,probe_barcode_ids
+S1,BC01
+S2,BC02
+
+[crispr]
+ref,/rawdata/guides.csv
+darkreaction,auto
+min_crispr_umi,3
+no_bam,false
+</code></pre></div>
+<h3 id="crispr-parameters"><code>[crispr]</code> 参数说明<a class="headerlink" href="#crispr-parameters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">默认值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ref</code></td>
+<td style="text-align: left;"><strong>必需</strong></td>
+<td style="text-align: left;">Guide 参考表 CSV 文件路径（格式见下文）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>darkreaction</code></td>
+<td style="text-align: left;"><code>auto</code></td>
+<td style="text-align: left;">暗反应检测，默认基于逻辑 R1 自动识别（<code>auto</code>、<code>R1</code>、<code>unset</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>read_order</code></td>
+<td style="text-align: left;">继承 <code>[rna]</code>（默认 <code>R2R1</code>）</td>
+<td style="text-align: left;">CRISPR 文库读段顺序，未填写时继承 <code>[rna]</code> 设置</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>min_crispr_umi</code></td>
+<td style="text-align: left;"><code>3</code></td>
+<td style="text-align: left;">Protospacer calling 阳性的最低 UMI 门槛（需同时满足 GMM 高均值分量与 <code>UMI &gt;= min_crispr_umi</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>no_bam</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">默认生成未分配 BAM（<code>outs/crispr/unassigned_alignments.bam</code>）及逐样本 BAM（<code>outs/crispr/samples/&lt;sample&gt;/crispr.bam</code>）；设为 <code>true</code> 时跳过 CRISPR BAM 输出（兼容旧字段 <code>need_bam</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="guide-csv-schema">Guide 参考表 (<code>guides.csv</code>) 格式规范<a class="headerlink" href="#guide-csv-schema" title="Permanent link">&para;</a></h3>
+<p>Guide 参考表是一个独立的 CSV 文件。第一行为表头，之后每行记录一条 Guide，各列用英文逗号分隔。上方配置示例中的 <code>ref,/rawdata/guides.csv</code> 指向这份文件。若文件名为 <code>guide_reference.csv</code>，请将 <code>ref</code> 改为对应的实际路径。</p>
+<h4 id="guide-csv-example">文件示例<a class="headerlink" href="#guide-csv-example" title="Permanent link">&para;</a></h4>
+<p>必需列为 <code>id</code> 和 <code>sequence</code>。本例增加了 <code>target_gene_name</code> 列，用于标记阴性对照和区分靶基因。</p>
+<div class="highlight"><pre><span></span><code>id,sequence,target_gene_name
+F8_1,TCTCCAATGAAGCTTGACGG,Non-Targeting
+F8_2,TAATAGCGGGTCAGGCACCG,Non-Targeting
+F8_3,AGGTACATGAGACCCAACAA,Non-Targeting
+Cxcl1_1,CAGCGCAGCTCATTGGCGAT,Cxcl1
+Cxcl1_2,ACTTCGGTTTGGGTGCAGTG,Cxcl1
+Cxcl1_3,CTTGAGGTGAATCCCAGCCA,Cxcl1
+Cxcl10_1,ACTCACATGATCTCAACACG,Cxcl10
+Cxcl10_2,CAGCGGACCGTCCTTGCGAG,Cxcl10
+Cxcl10_3,ACTGCATCCATATCGATGAC,Cxcl10
+</code></pre></div>
+<p>示例中共有 9 条 Guide。前 3 条是阴性对照，<code>Non-Targeting</code> 填在 <strong><code>target_gene_name</code> 列</strong>，对应的 <code>id</code> 分别为 <code>F8_1</code>、<code>F8_2</code> 和 <code>F8_3</code>。后 6 条分别对应 <code>Cxcl1</code> 和 <code>Cxcl10</code>，每个基因各有 3 条 Guide。同一基因的多条 Guide 共用靶基因名称，每条 Guide 各占一行，并使用独立的 <code>id</code>。</p>
+<h4 id="guide-csv-fields">字段说明<a class="headerlink" href="#guide-csv-fields" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>必需列</strong>：<code>id,sequence</code>（<code>id</code> 唯一且不可使用保留字 <code>None</code>、<code>Ignore</code>、<code>Non-Targeting</code>；<code>sequence</code> 为正向 <code>A/C/G/T/N</code> 序列）。</li>
+<li><strong>可选列</strong>：</li>
+<li><code>name</code>：写入矩阵 <code>features.tsv.gz</code> 第二列的展示名称（留空则沿用 <code>id</code>）；</li>
+<li><code>read</code>：指定从 <code>R1</code> 或 <code>R2</code> 提取；</li>
+<li><code>pattern</code>：自定义匹配结构，默认 <code>(BC)GTTTTAGAGCTAGAAATAGC</code>；支持变长 guide（如 19 bp / 20 bp 混用）、<code>(BC)</code> 前后固定侧翼序列、<code>5P</code>/<code>3P</code>/<code>^</code>/<code>$</code> 端点锚点及裸 <code>(BC)</code>；</li>
+<li><code>target_gene_id</code> / <code>target_gene_name</code>：靶基因 ID 或名称（阴性对照填写 <code>Non-Targeting</code>）。若仅提供 <code>target_gene_name</code>，预检会从 <code>[rna] genomeDir</code> 的 GTF 精确反查 <code>gene_id</code>；若未提供靶基因或缺少 <code>Non-Targeting</code> 对照，则仅执行 guide calling 并跳过扰动差异分析。</li>
+</ul>
 
 
 
@@ -1868,7 +2035,7 @@ Sample_B,BC02;BC03,5000,,1000
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

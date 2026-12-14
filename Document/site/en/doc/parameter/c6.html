@@ -937,6 +937,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#crispr-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] Guide Capture Configuration (Optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[crispr] Guide Capture Configuration (Optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crispr-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guide-csv-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guide Reference CSV (guides.csv) Schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1635,6 +1674,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#crispr-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] Guide Capture Configuration (Optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[crispr] Guide Capture Configuration (Optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#crispr-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [crispr] Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guide-csv-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guide Reference CSV (guides.csv) Schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1700,9 +1778,8 @@
 <p>A standard C6 configuration file contains three essential sections: <code>[rna]</code> (global RNA and experiment-level settings), <code>[libraries]</code> (paths to input sequencing data), and <code>[samples]</code> (mapping of sample names to Sample Barcodes).</p>
 <h3 id="minimal-configuration">Minimal Configuration Example <a id="minimal-configuration-example"></a><a class="headerlink" href="#minimal-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>[rna]
-genomeDir,/database/scRNA/Human
-chemistry,scRNAC6
-darkreaction,auto
+genomeDir,/database/scRNA/Homo_sapiens
+no_bam,true
 
 [libraries]
 fastqs,feature_types
@@ -1710,11 +1787,11 @@ fastqs,feature_types
 
 [samples]
 sample_id,probe_barcode_ids
-S1,BC01
-S2,BC02;BC03
+Sample_1,BC01
+Sample_2,BC02;BC03
 </code></pre></div>
 <blockquote>
-<p><strong>Optional BAM output setting</strong>: This example uses the default <code>[rna] no_bam,false</code>, generating per-sample BAMs, unassigned BAM, and oligo BAM with their applicable indexes. To save disk space, add <code>no_bam,true</code> to <code>[rna]</code>; BAM files and their indexes will then be omitted.</p>
+<p><strong>BAM output</strong> This example sets <code>no_bam,true</code> in <code>[rna]</code> to skip RNA and Oligo BAM files and their indexes. Omit this line to generate them by default.</p>
 </blockquote>
 <hr />
 <h2 id="libraries-specification"><code>[libraries]</code> Specification<a class="headerlink" href="#libraries-specification" title="Permanent link">&para;</a></h2>
@@ -1736,7 +1813,7 @@ S2,BC02;BC03
 <tr>
 <td style="text-align: left;"><code>feature_types</code></td>
 <td style="text-align: left;"><strong>Yes</strong></td>
-<td style="text-align: left;">Modality type; fixed to <code>rna</code> for C6 RNA.</td>
+<td style="text-align: left;">Modality type; set <code>rna</code> for C6 RNA, and optionally add a second row with <code>crispr</code> for C6 CRISPR guide capture.</td>
 </tr>
 </tbody>
 </table>
@@ -1812,6 +1889,11 @@ Sample_B,BC02;BC03,5000,,1000
 <td style="text-align: left;">C6 chemistry name, fixed to <code>scRNAC6</code> (omitted or set to <code>auto</code> normalizes to this name)</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>read_order</code></td>
+<td style="text-align: left;"><code>R2R1</code></td>
+<td style="text-align: left;">Physical paired-end read order: defaults to <code>R2R1</code> for C6 (physical R2 = barcode/UMI/probe, physical R1 = cDNA); set <code>R1R2</code> if not swapped</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>darkreaction</code></td>
 <td style="text-align: left;"><code>auto</code></td>
 <td style="text-align: left;">Dark cycle detection. <code>auto</code> automatically identifies dark reaction cycles across cDNA and Oligo reads</td>
@@ -1829,10 +1911,95 @@ Sample_B,BC02;BC03,5000,,1000
 <tr>
 <td style="text-align: left;"><code>no_bam</code></td>
 <td style="text-align: left;"><code>false</code></td>
-<td style="text-align: left;">When true, skips all BAM generation (sample BAMs, unassigned BAM, and oligo BAM) to conserve disk space and execution time</td>
+<td style="text-align: left;">When true, skips RNA module BAM output (sample BAMs, unassigned BAM, and oligo BAM) to conserve disk space and execution time</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="crispr-settings"><code>[crispr]</code> Guide Capture Configuration (Optional)<a class="headerlink" href="#crispr-settings" title="Permanent link">&para;</a></h2>
+<p>When <code>crispr</code> is included alongside C6 <code>[samples]</code> RNA in <code>[libraries]</code>, add a <code>[crispr]</code> section:</p>
+<div class="highlight"><pre><span></span><code>[rna]
+genomeDir,/database/scRNA/Human
+read_order,R2R1
+
+[libraries]
+fastqs,feature_types
+/rawdata/c6_rna,rna
+/rawdata/c6_crispr,crispr
+
+[samples]
+sample_id,probe_barcode_ids
+S1,BC01
+S2,BC02
+
+[crispr]
+ref,/rawdata/guides.csv
+darkreaction,auto
+min_crispr_umi,3
+no_bam,false
+</code></pre></div>
+<h3 id="crispr-parameters"><code>[crispr]</code> Parameters<a class="headerlink" href="#crispr-parameters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ref</code></td>
+<td style="text-align: left;"><strong>Required</strong></td>
+<td style="text-align: left;">Path to the guide reference CSV file (schema below)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>darkreaction</code></td>
+<td style="text-align: left;"><code>auto</code></td>
+<td style="text-align: left;">Dark-reaction detection on logical R1 (<code>auto</code>, <code>R1</code>, or <code>unset</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>read_order</code></td>
+<td style="text-align: left;">Inherits <code>[rna]</code> (default <code>R2R1</code>)</td>
+<td style="text-align: left;">Read order for CRISPR FASTQs; inherits <code>[rna]</code> if omitted</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>min_crispr_umi</code></td>
+<td style="text-align: left;"><code>3</code></td>
+<td style="text-align: left;">Minimum UMI floor for positive protospacer calling (requires both GMM high-mean assignment and <code>UMI &gt;= min_crispr_umi</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>no_bam</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Generates unassigned BAM (<code>outs/crispr/unassigned_alignments.bam</code>) and per-sample BAMs (<code>outs/crispr/samples/&lt;sample&gt;/crispr.bam</code>) by default; set <code>true</code> to skip CRISPR BAM generation (legacy <code>need_bam</code> is also accepted)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="guide-csv-schema">Guide Reference CSV (<code>guides.csv</code>) Schema<a class="headerlink" href="#guide-csv-schema" title="Permanent link">&para;</a></h3>
+<p>The guide reference is a separate comma-delimited file. The first row contains column names, followed by one row per guide. The example above uses <code>ref,/rawdata/guides.csv</code>. If you save the file as <code>guide_reference.csv</code>, update <code>ref</code> to match its path.</p>
+<h4 id="guide-csv-example">Example with nine guides<a class="headerlink" href="#guide-csv-example" title="Permanent link">&para;</a></h4>
+<p>Only <code>id</code> and <code>sequence</code> are required. This example adds <code>target_gene_name</code> to identify controls and group guides by target gene.</p>
+<div class="highlight"><pre><span></span><code>id,sequence,target_gene_name
+F8_1,TCTCCAATGAAGCTTGACGG,Non-Targeting
+F8_2,TAATAGCGGGTCAGGCACCG,Non-Targeting
+F8_3,AGGTACATGAGACCCAACAA,Non-Targeting
+Cxcl1_1,CAGCGCAGCTCATTGGCGAT,Cxcl1
+Cxcl1_2,ACTTCGGTTTGGGTGCAGTG,Cxcl1
+Cxcl1_3,CTTGAGGTGAATCCCAGCCA,Cxcl1
+Cxcl10_1,ACTCACATGATCTCAACACG,Cxcl10
+Cxcl10_2,CAGCGGACCGTCCTTGCGAG,Cxcl10
+Cxcl10_3,ACTGCATCCATATCGATGAC,Cxcl10
+</code></pre></div>
+<p>Each of the nine guides has a unique <code>id</code>. The first three rows use <code>Non-Targeting</code> in <strong><code>target_gene_name</code></strong>, while their IDs remain <code>F8_1</code>, <code>F8_2</code>, and <code>F8_3</code>. The other six rows describe three guides each for <code>Cxcl1</code> and <code>Cxcl10</code>. Guides for the same gene share a gene name but have distinct IDs and sequences.</p>
+<h4 id="guide-csv-fields">Column definitions<a class="headerlink" href="#guide-csv-fields" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Required columns</strong>: <code>id,sequence</code> (<code>id</code> must be unique and cannot use reserved words <code>None</code>, <code>Ignore</code>, or <code>Non-Targeting</code>; <code>sequence</code> must be forward <code>A/C/G/T/N</code>).</li>
+<li><strong>Optional columns</strong>:</li>
+<li><code>name</code>: Display name written to column 2 of <code>features.tsv.gz</code> (defaults to <code>id</code> if empty);</li>
+<li><code>read</code>: Restrict extraction to <code>R1</code> or <code>R2</code>;</li>
+<li><code>pattern</code>: Custom capture pattern (default: <code>(BC)GTTTTAGAGCTAGAAATAGC</code>). Supports variable-length guides (e.g., mixed 19 bp / 20 bp), flanking sequences around <code>(BC)</code>, <code>5P</code>/<code>3P</code>/<code>^</code>/<code>$</code> anchors, and bare <code>(BC)</code>;</li>
+<li><code>target_gene_id</code> / <code>target_gene_name</code>: Target gene ID or symbol (<code>Non-Targeting</code> for negative controls). If only <code>target_gene_name</code> is supplied, preflight resolves the exact <code>gene_id</code> from the <code>[rna] genomeDir</code> GTF. If target genes or <code>Non-Targeting</code> controls are absent, guide calling still runs while perturbation DE is skipped.</li>
+</ul>
 
 
 
@@ -1868,7 +2035,7 @@ Sample_B,BC02;BC03,5000,,1000
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

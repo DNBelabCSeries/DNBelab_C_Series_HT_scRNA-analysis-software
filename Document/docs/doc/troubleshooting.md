@@ -9,14 +9,15 @@
 ### 1. 基础环境核验
 在执行大规模分析前，请确保：
 * 软件版本确认：执行 `dnbc4tools --version`，确认为当前最新版本（如 `3.2`）；
-* 依赖工具完备：确保原生环境依赖（如 STAR、SAMtools、MACS2 等）在系统 `$PATH` 中可用；
+* 依赖工具完备：确保原生环境依赖（如 STAR、SAMtools、MACS3 等）在系统 `$PATH` 中可用；
 * 输入数据完整性：FASTQ 文件成对匹配、未发生意外损坏或截断（建议校验 MD5 值）；
 * 参考基因组正确性：确认使用的物种参考基因组（FASTA、GTF、STAR 索引）与实验物种及建库化学版本匹配。
 
 ### 2. 预检快照与运行锁
 流程启动初期会在内存与磁盘执行严格的预检（Preflight）：
 * **环境预检快照 (`logs/preflight.json`)**：记录流程解析出的执行线程数（`Threads`）、运行步骤（`Steps`）、参考基因组路径（`Reference`）、建库试剂体系（`Chemistry`）以及系统内存预算（`resource_budget`，包含当前可用物理内存与配置的内存上限）；
-* **独占运行锁 (`logs/run.lock`)**：流程运行期间会在输出日志目录下创建 `run.lock` 文件锁，防止针对同一输出目录的并发重复调用。若作业被非正常外部信号中断（如 `kill -9`），需在确认原作业彻底结束后再进行清理或重试。
+* **独占运行锁 (`logs/run.lock`)**：流程运行期间会在输出日志目录下创建单文件原子独占锁 `run.lock`，防止针对同一输出目录的并发重复调用。若作业被非正常外部信号中断（如 `kill -9`），可在确认原作业彻底结束后通过 `--force-unlock` 显式恢复或清理重试；
+* **运行期临时目录与 HDF5 文件锁自适应**：所有运行期临时文件均隔离在 `<outdir>/<name>/logs/` 内，不会写入系统 `/tmp`。对于 `rna`、`atac` 与 `crispr` 流程，软件会在启动时自动探测共享/网络文件系统（如 NFS、Lustre、GPFS）上的 HDF5 文件锁可用性并在必要时自动降级，无需手工设置 `HDF5_USE_FILE_LOCKING=FALSE`。
 
 !!! tip "脚本批量生成与执行说明"
     - `dnbc4tools rna multi` 与 `atac multi` 命令仅负责根据输入列表在当前目录生成 `.sh` 批处理脚本，**本身不创建分析日志目录**；
@@ -62,7 +63,7 @@
   ```
 * **记录内容**：
   * 每个生信分析阶段（如 `data/QC`、`alignment`、`count`、`similarity`、`analysis`、`report` 等）的启动、传参、实时进展与完成状态；
-  * 底层核心算法及外部工具（如 STAR 比对、SAMtools 排序、MACS2 寻峰）调用的确切命令行、工作路径及执行输出流；
+  * 底层核心算法及外部工具（如 STAR 比对、SAMtools 排序、MACS3 寻峰）调用的确切命令行、工作路径及执行输出流；
   * 各阶段处理的细胞数、特征数、数据矩阵维度等生信统计值；
   * **资源消耗与耗时分析**：每个阶段完成时均会记录运行耗时（秒）。若开启了环境变量 `export DNBC4TOOLS_PROFILE_RESOURCES=1`，主日志中还会输出详细的 CPU 耗时与内存峰值统计（如 `process CPU user=142.50s, system=18.20s; process lifetime peak RSS=12.45 GiB`）。
 
@@ -123,10 +124,24 @@
 | **`CLI-CONFIG`** | **参数与配置格式错误**<br>• 参数拼写错误、遗漏必需参数<br>• 多组学配置文件分段格式缺失（如缺少 `[libraries]`、`[rna]`、`[samples]` 等） | • 检查命令行语法与参数拼写；<br>• 核对配置文件 CSV 是否符合分段规范（参阅各流程参数说明）。 |
 | **`INPUT`** | **输入文件不可用或损坏**<br>• FASTQ 路径不存在、无读取权限<br>• 双端 FASTQ 读段数不匹配或文件意外被截断<br>• 条形码白名单文件缺失或格式不符 | • 检查文件路径拼写与 Linux 文件读写权限；<br>• 检查 FASTQ 文件是否完整（可使用 `gzip -t` 测试压缩包完整性）；<br>• 核查双端 FASTQ 文件的 Read 行数是否完全一致。 |
 | **`REFERENCE`** | **参考基因组与注释库异常**<br>• 参考基因组目录路径错误或缺少必需索引<br>• STAR 索引版本与当前 STAR 运行版本不兼容<br>• GTF 注释文件缺少 `gene_id` 或 `transcript_id` 属性 | • 检查参考基因组路径是否存在完整的 FASTA、GTF 及构建好的索引；<br>• 核查物种名配置（如 `Human` / `Mouse`）是否与实际建库体系对应。 |
-| **`TOOL`** | **底层外部工具执行失败**<br>• STAR 比对内存溢出（OOM Killed）<br>• MACS2 或 SAMtools 执行抛错或被系统终止<br>• 底层 C/C++ 二进制依赖与当前操作系统动态链接库不匹配 | • 打开 `logs/errors.jsonl` 查看失败命令与 `context.stderr_tail`；<br>• 若提示内存不足，增加可用内存分配或调低线程数；<br>• 检查系统动态库依赖（如 `libz`、`glibc`）。 |
+| **`TOOL`** | **底层外部工具执行失败**<br>• STAR 比对内存溢出（OOM Killed）<br>• MACS3 或 SAMtools 执行抛错或被系统终止<br>• 底层 C/C++ 二进制依赖与当前操作系统动态链接库不匹配 | • 打开 `logs/errors.jsonl` 查看失败命令与 `context.stderr_tail`；<br>• 若提示内存不足，增加可用内存分配或调低线程数；<br>• 检查系统动态库依赖（如 `libz`、`glibc`）。 |
 | **`OUTPUT`** | **输出目录与磁盘写入错误**<br>• 输出路径不存在且无创建权限<br>• 磁盘存储空间耗尽（Disk full）<br>• 存储配额（Quota）超限或文件系统只读 | • 执行 `df -h` 检查目标磁盘分区剩余可用空间；<br>• 检查当前用户对 `<outdir>` 是否具有写权限；<br>• 检查是否触发了集群节点或用户目录的 Inode 配额上限。 |
 | **`INTERRUPTED`** | **任务被外部意外中断**<br>• 集群调度系统（SLURM/SGE/PBS）因超时或超限发送 SIGKILL / SIGTERM<br>• 人为使用 `Ctrl+C` 或 `kill` 终止作业 | • 检查集群作业管理系统的任务日志（如 `slurm-<jobid>.out`），确认是否发生节点超限强制杀死；<br>• 确认原作业彻底停止后，检查日志确认已完成的检查点，按需重新投递。 |
 | **`INTERNAL`** | **未知 Python 运行时异常**<br>• 未被预期捕获的边界情况或代码逻辑异常 | • 记录控制台显示的 12 位 `Error ID`；<br>• 打开 `logs/errors.jsonl` 提取完整的 `traceback` 与环境信息进行深入排查。 |
+
+### 明细错误码速查（Detail Error Codes）
+
+`rna mkref` 与 `atac mkref` 会在参考清单中记录 `genome_sha256` / `gtf_sha256` 校验摘要并在比对前自动核验。当底层报错命中已知场景时，终端与 `logs/errors.jsonl` 会附带明细错误码及修复建议：
+
+| 明细码 | 触发场景 | 建议排查与修复操作 |
+| :--- | :--- | :--- |
+| **`REF-001`** | GTF 行或属性校验失败 | 修复报错行与属性格式（或改用 Ensembl/GENCODE GTF）后重新执行 `mkref` |
+| **`REF-002`** | STAR 索引目录不完整 | 重新运行 `dnbc4tools rna mkref` 构建完整 RNA 参考目录 |
+| **`REF-003`** | 参考目录 FASTA / GTF 校验失败（SHA-256 摘要不匹配或文件损坏） | 恢复原始未修改的 FASTA/GTF 文件，或使用 `mkref` 重建参考目录 |
+| **`INPUT-001`** | FASTQ 路径缺失、R1/R2 配对命名异常或无读取权限 | 检查 FASTQ 路径、配对命名规则及文件读写权限 |
+| **`INPUT-002`** | `consistent_cells` 条形码长度或格式与当前样本矩阵不匹配 | 核对传入的细胞条形码文件来源与格式 |
+| **`CFG-001`** | CLI 参数或 `multi.csv` 配置冲突（如同时设置互斥的 `no_bam` 与旧 `need_bam`） | 移除冲突参数或配置文件字段后重试 |
+| **`SYS-001`** | 计算节点打开文件数超限（`Too many open files`） | 在计算节点提高句柄上限（如 `ulimit -n 65536` 或更高）后重试 |
 
 ---
 

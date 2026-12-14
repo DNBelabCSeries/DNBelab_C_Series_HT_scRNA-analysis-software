@@ -19,6 +19,7 @@
 | **染色质可及性产物**<br>• `outs/atac/` | `目录结构` | 完整的 scATAC 输出目录，包含过滤与未过滤的峰定量矩阵（MEX / H5）、高质量细胞片段文件（`filtered.fragments.tsv.gz` 及 Tabix 索引）、TSS 富集统计与元数据。 |
 | **T 细胞受体库产物**<br>• `outs/vdj-t/` | `目录结构` | 完整的 TCR 免疫组库输出，包含高置信度重叠群注释（`filtered_contig_annotations.csv`）、FASTA 序列、克隆型丰度统计（`clonotypes.csv`）及国际 AIRR 标准注释文件（`airr_annotations.tsv`）。 |
 | **B 细胞受体库产物**<br>• `outs/vdj-b/` | `目录结构` | 完整的 BCR 免疫组库输出，包含重链/轻链配对重叠群注释、共识序列（`consensus.fasta`）、克隆型统计及 AIRR 标准格式文件。 |
+| **CRISPR 扰动产物（可选）**<br>• `outs/crispr/` | `目录结构` | 搭配 C6 `[samples]` RNA 启用 `[crispr]` 时输出，包含全局与逐样本 guide 矩阵（MEX / H5）、Protospacer calling、sSeq 扰动差异分析及独立 `crispr_report.html`。 |
 | **流水线运行清单**<br>• `logs/run_manifest.json` | `JSON` | 记录各模态的执行耗时与完成状态（`success`、`success_existing` 缓存复用或 `failed`），便于自动化生产运维与审计溯源。 |
 
 ---

@@ -1,6 +1,6 @@
 # 文库结构
 
-DNBelab C4 系列单细胞测序技术包含 **scRNA-seq（转录组）**、**scATAC-seq（染色质开放度）** 与 **scVDJ（免疫组库）** 三大组学平台。不同文库在物理结构、接头组成、条形码（Cell Barcode）以及分子标识符（UMI）的设计上各有针对性。
+DNBelab C 系列单细胞测序技术包含 **scRNA-seq（转录组）**、**scATAC-seq（染色质开放度）**、**scVDJ（免疫组库）** 与 **C6 多样本 RNA / CRISPR 扰动捕获** 平台。不同文库在物理结构、接头组成、条形码（Cell Barcode）以及分子标识符（UMI）的设计上各有针对性。
 
 本文档汇总展示各组学的物理文库全貌、碱基坐标区间、固定接头序列及 `--customize` 提取参数配置。
 
@@ -134,7 +134,23 @@ DNBelab C4 单细胞免疫组库测序基于 5' 转录组建库与针对 TCR（T
 
 ---
 
-## 4. 全技术文库特征与配置速查
+## 4. C6 多样本 RNA 与 CRISPR 文库结构 <a id="c6-crispr"></a>
+
+C6 混合建库（`scRNAC6`）与 C6 CRISPR 扰动捕获复用一致的 3 段式细胞条形码、UMI 与样本探针（Probe）结构，物理双端测序**默认采用 `read_order = R2R1`**（即物理 Read 2 携带 Barcode / UMI / Probe，物理 Read 1 携带 cDNA 或 CRISPR Guide 序列；若测序未交换可在配置中设 `read_order,R1R2`）。
+
+下表坐标基于**逻辑 R1**（经 `read_order` 映射后的 Barcode 端，1-based 闭区间）：
+
+| 暗反应模式 | Cell Barcode (3 段共 30 bp) | UMI (10 bp) | Sample Probe (10 bp) |
+| :--- | :--- | :--- | :--- |
+| **无暗反应 (`unset`)** | `1–10`、`14–23`、`27–36` | `43–52` | `85–94` |
+| **暗反应 (`R1`)** | `1–10`、`11–20`、`21–30` | `31–40` | `41–50` |
+
+* **C6 Oligo 文库**：逻辑 R1 提取 3 段 Cell Barcode（`1–10`、`14–23`、`27–36`）与 UMI（`43–52`）；逻辑 R2 提取双端 UMI 与微珠标签（`1–10`、`17–26`、`30–39`、`43–52`）。
+* **C6 CRISPR 文库**：逻辑 R2 携带 guide protospacer 与 scaffold 序列，默认匹配模式为 `(BC)GTTTTAGAGCTAGAAATAGC`，支持通过 `guides.csv` 的 `pattern` 列逐条自定义前后侧翼与变长 guide。
+
+---
+
+## 5. 全技术文库特征与配置速查
 
 | 组学平台 | 文库类型 | 条形码 (CB) | UMI 长度 | 主要固定接头序列 | 暗反应支持 | 典型 `--customize` 配置示例 (无暗反应) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

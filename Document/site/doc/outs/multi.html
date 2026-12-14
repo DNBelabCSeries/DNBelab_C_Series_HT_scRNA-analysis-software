@@ -1806,6 +1806,11 @@
 <td style="text-align: left;">完整的 BCR 免疫组库输出，包含重链/轻链配对重叠群注释、共识序列（<code>consensus.fasta</code>）、克隆型统计及 AIRR 标准格式文件。</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>CRISPR 扰动产物（可选）</strong><br>• <code>outs/crispr/</code></td>
+<td style="text-align: left;"><code>目录结构</code></td>
+<td style="text-align: left;">搭配 C6 <code>[samples]</code> RNA 启用 <code>[crispr]</code> 时输出，包含全局与逐样本 guide 矩阵（MEX / H5）、Protospacer calling、sSeq 扰动差异分析及独立 <code>crispr_report.html</code>。</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>流水线运行清单</strong><br>• <code>logs/run_manifest.json</code></td>
 <td style="text-align: left;"><code>JSON</code></td>
 <td style="text-align: left;">记录各模态的执行耗时与完成状态（<code>success</code>、<code>success_existing</code> 缓存复用或 <code>failed</code>），便于自动化生产运维与审计溯源。</td>
@@ -2044,7 +2049,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

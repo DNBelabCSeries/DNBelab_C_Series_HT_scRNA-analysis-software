@@ -812,23 +812,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Run command">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#complete-cli-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Complete CLI Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1493,23 +1476,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Run command">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#complete-cli-help" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Complete CLI Help
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1606,7 +1572,8 @@ For high-throughput single-cell RNA analysis based on Sample Barcode multiplexin
 </tr>
 </tbody>
 </table>
-<h3 id="complete-cli-help">Complete CLI Help<a class="headerlink" href="#complete-cli-help" title="Permanent link">&para;</a></h3>
+<details>
+<summary>Show full CLI help (<code>dnbc4tools multi run --help</code>)</summary>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dnbc4tools<span class="w"> </span>multi<span class="w"> </span>run<span class="w"> </span>--help
 dnbc4tools<span class="w"> </span><span class="m">3</span>.2
 
@@ -1627,6 +1594,7 @@ Basic<span class="w"> </span>Settings:
 <span class="w">  </span>--outdir<span class="w"> </span>&lt;DIR&gt;<span class="w">   </span>Output<span class="w"> </span>directory<span class="w"> </span>path<span class="w"> </span><span class="k">for</span><span class="w"> </span>analysis<span class="w"> </span>results.
 <span class="w">  </span>--threads<span class="w"> </span>&lt;INT&gt;<span class="w">  </span>Number<span class="w"> </span>of<span class="w"> </span>CPU<span class="w"> </span>threads<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span><span class="o">[</span>default:<span class="w"> </span>all<span class="w"> </span>available<span class="w"> </span>cores<span class="o">]</span>.
 </code></pre></div>
+</details>
 <p><code>rna multi</code> and <code>atac multi</code> only generate per-sample scripts. <code>multi run</code> executes analysis.</p>
 <h2 id="csv-configuration-rules">CSV configuration rules <a id="csv-config-specification"></a><a class="headerlink" href="#csv-configuration-rules" title="Permanent link">&para;</a></h2>
 <p>Modality sections use <code>key,value</code> rows. <code>[libraries]</code> is a table with headers.</p>
@@ -1649,6 +1617,10 @@ Basic<span class="w"> </span>Settings:
 <tr>
 <td style="text-align: left;"><code>[vdj-t]</code> / <code>[vdj-b]</code></td>
 <td style="text-align: left;">TCR / BCR reference and assembly</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[crispr]</code></td>
+<td style="text-align: left;">C6 CRISPR guide capture reference and calling (requires <code>[samples]</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[libraries]</code></td>
@@ -1702,13 +1674,18 @@ fastqs,feature_types
 </tr>
 <tr>
 <td style="text-align: left;"><code>[atac]</code></td>
-<td style="text-align: left;"><code>genomeDir</code>, <code>darkreaction</code>, <code>forcecells</code>, <code>frags_cutoff</code>, <code>tss_cutoff</code>, <code>jaccard_cutoff</code>, <code>merge_cutoff</code>, <code>need_bam</code>, <code>sample_read_pairs</code></td>
+<td style="text-align: left;"><code>genomeDir</code>, <code>darkreaction</code>, <code>forcecells</code>, <code>frags_cutoff</code>, <code>tss_cutoff</code>, <code>jaccard_cutoff</code>, <code>merge_cutoff</code>, <code>peak_fragments</code>, <code>peak_signal</code>, <code>peak_snr_filter</code>, <code>matrix_count_mode</code>, <code>no_bam</code>, <code>sample_read_pairs</code></td>
 <td style="text-align: left;"><a href="scATAC.html">ATAC</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[vdj-t]</code> / <code>[vdj-b]</code></td>
 <td style="text-align: left;"><code>ref</code>, <code>beadstrans</code>, <code>darkreaction</code>, <code>customize</code>, <code>keep_all_cells</code>, <code>r2_only</code>, <code>enrichment_primers</code>, <code>sample_read_pairs</code></td>
 <td style="text-align: left;"><a href="scVDJ.html">VDJ</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[crispr]</code></td>
+<td style="text-align: left;"><code>ref</code>, <code>darkreaction</code>, <code>read_order</code>, <code>min_crispr_umi</code>, <code>no_bam</code></td>
+<td style="text-align: left;"><a href="c6.html#crispr-settings">C6 &amp; CRISPR</a></td>
 </tr>
 </tbody>
 </table>
@@ -1748,7 +1725,7 @@ fastqs,feature_types
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   

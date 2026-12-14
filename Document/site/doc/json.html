@@ -1561,13 +1561,19 @@
 
 
 <h1 id="json">JSON 配置说明<a class="headerlink" href="#json" title="Permanent link">&para;</a></h1>
-<p>本文档用于说明 <code>dnbc4tools</code> 中用于定义文库结构的 JSON 配置格式。</p>
+<blockquote>
+<p><strong>版本提示</strong>：本文档介绍早期的 JSON 文库结构配置格式（用于 <code>scRNAv2HT</code> 等兼容场景）。3.2 版本的日常命令行自定义推荐直接使用 <code>--customize</code> 参数，完整文库坐标与示意图请参阅 <a href="library_structure.html">文库结构</a>。</p>
+</blockquote>
 <h2 id="_1">文库结构<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>该配置用于描述 <code>scRNAv2HT</code> 试剂盒文库结构。</p>
 <h4 id="cdna">cDNA 文库结构<a class="headerlink" href="#cdna" title="Permanent link">&para;</a></h4>
-<p><img src="./images/cDNA_library.jpg" alt="cDNA Library Structure"></p>
+<div style="text-align: center; margin: 16px 0;">
+<p><img src="./images/cDNA_library.jpg" alt="cDNA Library Structure" style="max-width: 100%; border-radius: 8px;"></p>
+</div>
 <h4 id="oligo">Oligo 文库结构<a class="headerlink" href="#oligo" title="Permanent link">&para;</a></h4>
-<p><img src="./images/oligo_library.jpg" alt="Oligo Library Structure"></p>
+<div style="text-align: center; margin: 16px 0;">
+<p><img src="./images/oligo_library.jpg" alt="Oligo Library Structure" style="max-width: 100%; border-radius: 8px;"></p>
+</div>
 <h2 id="json_1">JSON 字段解释<a class="headerlink" href="#json_1" title="Permanent link">&para;</a></h2>
 <p>JSON 配置用于定义如何从 FASTQ 中解析 barcode、UMI 和有效序列。核心说明如下：</p>
 <ul>
@@ -1689,7 +1695,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-10-23
+      Copyright &copy; 2026 MGI Tech Bioinformatics.<br>Documentation 3.2 · Updated 2026-12-13
     </div>
   
   
